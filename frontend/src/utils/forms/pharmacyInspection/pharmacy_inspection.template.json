@@ -1,0 +1,318 @@
+{
+  "basic_info": {
+    "inspection_date": "",
+    "inspector_name": "",
+    "pharmacy_name": "",
+    "pharmacy_license": "",
+    "pharmacy_address": ""
+  },
+  "facility_conditions": {
+    "cleanliness": "good",
+    "temperature_control": true,
+    "lighting": "adequate",
+    "ventilation": "adequate",
+    "security_measures": true
+  },
+  "staff_compliance": {
+    "qualified_pharmacist": true,
+    "staff_training": "good",
+    "uniform_compliance": true,
+    "hygiene_practices": "good"
+  },
+  "inventory_management": {
+    "proper_storage": true,
+    "expiry_date_monitoring": true,
+    "inventory_records": "complete",
+    "controlled_substances": true
+  },
+  "documentation": {
+    "prescription_records": true,
+    "dispensing_logs": true,
+    "regulatory_compliance": "compliant"
+  },
+  "overall_assessment": {
+    "overall_score": 85,
+    "compliance_status": "compliant",
+    "recommendations": "",
+    "follow_up_required": false,
+    "follow_up_date": ""
+  },
+  "sections": [
+    {
+      "id": "basic_info",
+      "title": "اطلاعات پایه",
+      "fields": [
+        {
+          "name": "inspection_date",
+          "label": "تاریخ بازرسی",
+          "type": "date",
+          "required": true,
+          "validation": {
+            "required": "تاریخ بازرسی الزامی است"
+          }
+        },
+        {
+          "name": "inspector_name",
+          "label": "نام بازرس",
+          "type": "inspector_select",
+          "required": true,
+          "validation": {
+            "required": "انتخاب بازرس الزامی است"
+          }
+        },
+        {
+          "name": "pharmacy_name",
+          "label": "نام داروخانه",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "required": "نام داروخانه الزامی است"
+          }
+        },
+        {
+          "name": "pharmacy_license",
+          "label": "شماره پروانه داروخانه",
+          "type": "text",
+          "required": true,
+          "validation": {
+            "required": "شماره پروانه الزامی است",
+            "pattern": {
+              "value": "^[A-Z0-9]{6,20}$",
+              "message": "شماره پروانه باید بین 6 تا 20 کاراکتر و شامل حروف بزرگ و اعداد باشد"
+            }
+          }
+        },
+        {
+          "name": "pharmacy_address",
+          "label": "آدرس داروخانه",
+          "type": "textarea",
+          "required": true,
+          "validation": {
+            "required": "آدرس داروخانه الزامی است",
+            "minLength": {
+              "value": 10,
+              "message": "آدرس باید حداقل 10 کاراکتر باشد"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "facility_conditions",
+      "title": "شرایط محیطی",
+      "fields": [
+        {
+          "name": "cleanliness",
+          "label": "نظافت محیط",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "excellent", "label": "عالی" },
+            { "value": "good", "label": "خوب" },
+            { "value": "fair", "label": "متوسط" },
+            { "value": "poor", "label": "ضعیف" }
+          ]
+        },
+        {
+          "name": "temperature_control",
+          "label": "سیستم کنترل دما",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "lighting",
+          "label": "روشنایی",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "adequate", "label": "مناسب" },
+            { "value": "inadequate", "label": "نامناسب" }
+          ]
+        },
+        {
+          "name": "ventilation",
+          "label": "تهویه هوا",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "adequate", "label": "مناسب" },
+            { "value": "inadequate", "label": "نامناسب" }
+          ]
+        },
+        {
+          "name": "security_measures",
+          "label": "تدابیر امنیتی",
+          "type": "checkbox",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "staff_compliance",
+      "title": "انطباق پرسنل",
+      "fields": [
+        {
+          "name": "qualified_pharmacist",
+          "label": "حضور داروساز واجد شرایط",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "staff_training",
+          "label": "سطح آموزش پرسنل",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "excellent", "label": "عالی" },
+            { "value": "good", "label": "خوب" },
+            { "value": "needs_improvement", "label": "نیاز به بهبود" }
+          ]
+        },
+        {
+          "name": "uniform_compliance",
+          "label": "رعایت لباس فرم",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "hygiene_practices",
+          "label": "رعایت بهداشت",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "excellent", "label": "عالی" },
+            { "value": "good", "label": "خوب" },
+            { "value": "fair", "label": "متوسط" },
+            { "value": "poor", "label": "ضعیف" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory_management",
+      "title": "مدیریت موجودی",
+      "fields": [
+        {
+          "name": "proper_storage",
+          "label": "نگهداری صحیح داروها",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "expiry_date_monitoring",
+          "label": "نظارت بر تاریخ انقضا",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "inventory_records",
+          "label": "سوابق موجودی",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "complete", "label": "کامل" },
+            { "value": "incomplete", "label": "ناقص" },
+            { "value": "missing", "label": "موجود نیست" }
+          ]
+        },
+        {
+          "name": "controlled_substances",
+          "label": "نگهداری ایمن مواد کنترل شده",
+          "type": "checkbox",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "documentation",
+      "title": "مستندسازی",
+      "fields": [
+        {
+          "name": "prescription_records",
+          "label": "نگهداری سوابق نسخه",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "dispensing_logs",
+          "label": "لاگ‌های تحویل دارو",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "regulatory_compliance",
+          "label": "انطباق با مقررات",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "compliant", "label": "منطبق" },
+            { "value": "minor_issues", "label": "مسائل جزئی" },
+            { "value": "major_issues", "label": "مسائل عمده" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overall_assessment",
+      "title": "ارزیابی کلی",
+      "fields": [
+        {
+          "name": "overall_score",
+          "label": "امتیاز کلی (0-100)",
+          "type": "number",
+          "required": true,
+          "validation": {
+            "required": "امتیاز کلی الزامی است",
+            "min": {
+              "value": 0,
+              "message": "امتیاز نمی‌تواند کمتر از 0 باشد"
+            },
+            "max": {
+              "value": 100,
+              "message": "امتیاز نمی‌تواند بیشتر از 100 باشد"
+            }
+          }
+        },
+        {
+          "name": "compliance_status",
+          "label": "وضعیت انطباق",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "compliant", "label": "منطبق" },
+            { "value": "conditional", "label": "مشروط" },
+            { "value": "non_compliant", "label": "غیر منطبق" }
+          ]
+        },
+        {
+          "name": "recommendations",
+          "label": "توصیه‌ها",
+          "type": "textarea",
+          "required": false,
+          "validation": {
+            "maxLength": {
+              "value": 1000,
+              "message": "توصیه‌ها نمی‌تواند بیشتر از 1000 کاراکتر باشد"
+            }
+          }
+        },
+        {
+          "name": "follow_up_required",
+          "label": "نیاز به بازرسی مجدد",
+          "type": "checkbox",
+          "required": true
+        },
+        {
+          "name": "follow_up_date",
+          "label": "تاریخ بازرسی مجدد",
+          "type": "date",
+          "required": false,
+          "conditional": {
+            "field": "follow_up_required",
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

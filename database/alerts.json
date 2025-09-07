@@ -1,0 +1,80 @@
+[
+    {
+        "id": "alert_001",
+        "title": "هشدار فوری: داروی آلوده در بازار",
+        "message": "داروی اسیتامینوفن تولیدی شرکت XYZ با شماره سری ABC123 به دلیل آلودگی میکروبی از بازار جمع‌آوری می‌شود. داروخانه‌ها موظف به توقف فروش فوری این محصول هستند.",
+        "type": "critical",
+        "priority": "high",
+        "status": "active",
+        "target_audience": "all_pharmacies",
+        "expiry_date": "2025-02-15",
+        "created_by": "admin_001",
+        "created_at": "2025-01-17 08:00:00",
+        "updated_at": "2025-01-17 08:00:00"
+    },
+    {
+        "id": "alert_002",
+        "title": "تغییر ساعات کاری اداره نظارت",
+        "message": "به اطلاع می‌رساند ساعات کاری اداره نظارت بر داروخانه‌ها از تاریخ 20 دی ماه به صورت شنبه تا چهارشنبه 8 الی 16 و پنج‌شنبه 8 الی 13 خواهد بود.",
+        "type": "info",
+        "priority": "medium",
+        "status": "active",
+        "target_audience": "all_users",
+        "expiry_date": "2025-03-01",
+        "created_by": "admin_001",
+        "created_at": "2025-01-15 14:30:00",
+        "updated_at": "2025-01-15 14:30:00"
+    },
+    {
+        "id": "alert_003",
+        "title": "به‌روزرسانی سیستم",
+        "message": "سیستم مدیریت داروخانه‌ها در تاریخ 25 دی ماه از ساعت 2 تا 4 صبح به دلیل به‌روزرسانی در دسترس نخواهد بود.",
+        "type": "warning",
+        "priority": "medium",
+        "status": "active",
+        "target_audience": "all_users",
+        "expiry_date": "2025-01-26",
+        "created_by": "admin_001",
+        "created_at": "2025-01-14 10:15:00",
+        "updated_at": "2025-01-14 10:15:00"
+    },
+    {
+        "id": "alert_004",
+        "title": "دوره آموزشی بازرسان",
+        "message": "دوره آموزشی ویژه بازرسان داروخانه در تاریخ 30 دی ماه در سالن کنفرانس اداره کل برگزار می‌شود. حضور تمام بازرسان الزامی است.",
+        "type": "info",
+        "priority": "high",
+        "status": "active",
+        "target_audience": "inspectors",
+        "expiry_date": "2025-01-30",
+        "created_by": "admin_001",
+        "created_at": "2025-01-12 09:00:00",
+        "updated_at": "2025-01-12 09:00:00"
+    },
+    {
+        "id": "alert_005",
+        "title": "کمبود دارو در بازار",
+        "message": "به دلیل مشکلات تولید، داروی انسولین در بازار کمیاب شده است. داروخانه‌ها موظف به گزارش موجودی خود و مدیریت صحیح توزیع هستند.",
+        "type": "warning",
+        "priority": "high",
+        "status": "active",
+        "target_audience": "all_pharmacies",
+        "expiry_date": "2025-02-28",
+        "created_by": "admin_001",
+        "created_at": "2025-01-10 16:20:00",
+        "updated_at": "2025-01-10 16:20:00"
+    },
+    {
+        "id": "alert_006",
+        "title": "تعطیلات نوروز",
+        "message": "اداره نظارت بر داروخانه‌ها از تاریخ 29 اسفند تا 6 فروردین تعطیل خواهد بود. در مواقع اضطراری با شماره 021-12345678 تماس حاصل فرمایید.",
+        "type": "info",
+        "priority": "low",
+        "status": "inactive",
+        "target_audience": "all_users",
+        "expiry_date": "2024-04-07",
+        "created_by": "admin_001",
+        "created_at": "2024-03-15 11:30:00",
+        "updated_at": "2024-04-08 08:00:00"
+    }
+]

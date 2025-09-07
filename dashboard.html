@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مدیریت داروخانه‌ها</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 1.5rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .logout-btn:hover {
+            background: #e53e3e;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .action-btn.danger {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        .action-btn.success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .action-btn.warning {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table th {
+            background: #f7fafc;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .data-table tr:hover {
+            background: #f7fafc;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #c6f6d5;
+            color: #276749;
+        }
+        
+        .status-pending {
+            background: #fef5e7;
+            color: #975a16;
+        }
+        
+        .status-inactive {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #4facfe;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #c6f6d5;
+            color: #276749;
+            border: 1px solid #9ae6b4;
+        }
+        
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏥 داشبورد مدیریت داروخانه‌ها</h1>
+        <div class="user-info">
+            <span id="userWelcome">خوش آمدید</span>
+            <button class="logout-btn" onclick="logout()">خروج</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- آمار کلی -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-number" id="totalPharmacies">-</div>
+                <div class="stat-label">کل داروخانه‌ها</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔍</div>
+                <div class="stat-number" id="totalInspections">-</div>
+                <div class="stat-label">بازرسی‌های انجام شده</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-number" id="totalViolations">-</div>
+                <div class="stat-label">تخلفات ثبت شده</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-number" id="totalComplaints">-</div>
+                <div class="stat-label">شکایات دریافتی</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- مدیریت داروخانه‌ها -->
+            <div class="section">
+                <h2>🏪 مدیریت داروخانه‌ها</h2>
+                <div class="action-buttons">
+                    <button class="action-btn success" onclick="showAddPharmacyModal()">
+                        ➕ افزودن داروخانه جدید
+                    </button>
+                    <button class="action-btn" onclick="loadPharmacies()">
+                        📋 مشاهده لیست داروخانه‌ها
+                    </button>
+                </div>
+                
+                <div id="pharmaciesTable" class="loading">
+                    <div class="spinner"></div>
+                    <p>در حال بارگذاری...</p>
+                </div>
+            </div>
+            
+            <!-- عملیات بازرسی -->
+            <div class="section">
+                <h2>🔍 عملیات بازرسی</h2>
+                <div class="action-buttons">
+                    <button class="action-btn warning" onclick="showNewInspectionModal()">
+                        🆕 بازرسی جدید
+                    </button>
+                    <button class="action-btn" onclick="loadInspections()">
+                        📊 گزارش بازرسی‌ها
+                    </button>
+                </div>
+                
+                <div id="inspectionsTable" class="loading">
+                    <div class="spinner"></div>
+                    <p>در حال بارگذاری...</p>
+                </div>
+            </div>
+            
+            <!-- مدیریت تخلفات -->
+            <div class="section">
+                <h2>⚠️ مدیریت تخلفات</h2>
+                <div class="action-buttons">
+                    <button class="action-btn danger" onclick="showNewViolationModal()">
+                        🚨 ثبت تخلف جدید
+                    </button>
+                    <button class="action-btn" onclick="loadViolations()">
+                        📈 آمار تخلفات
+                    </button>
+                </div>
+                
+                <div id="violationsTable" class="loading">
+                    <div class="spinner"></div>
+                    <p>در حال بارگذاری...</p>
+                </div>
+            </div>
+            
+            <!-- مدیریت شکایات -->
+            <div class="section">
+                <h2>📝 مدیریت شکایات</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="loadComplaints()">
+                        📬 شکایات جدید
+                    </button>
+                    <button class="action-btn success" onclick="loadResolvedComplaints()">
+                        ✅ شکایات حل شده
+                    </button>
+                </div>
+                
+                <div id="complaintsTable" class="loading">
+                    <div class="spinner"></div>
+                    <p>در حال بارگذاری...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal افزودن داروخانه -->
+    <div id="addPharmacyModal" class="modal">
+        <div class="modal-content">
+            <h2>➕ افزودن داروخانه جدید</h2>
+            <div id="alertContainer"></div>
+            <form id="addPharmacyForm">
+                <div class="form-group">
+                    <label>نام داروخانه:</label>
+                    <input type="text" id="pharmacyName" required>
+                </div>
+                <div class="form-group">
+                    <label>کد مجوز:</label>
+                    <input type="text" id="licenseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>نام مالک:</label>
+                    <input type="text" id="ownerName" required>
+                </div>
+                <div class="form-group">
+                    <label>نام مدیر فنی:</label>
+                    <input type="text" id="managerName" required>
+                </div>
+                <div class="form-group">
+                    <label>آدرس:</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>شهر:</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                    <label>شماره تلفن:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>ایمیل:</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addPharmacyModal')">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ذخیره</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal بازرسی جدید -->
+    <div id="newInspectionModal" class="modal">
+        <div class="modal-content">
+            <h2>🔍 بازرسی جدید</h2>
+            <div id="inspectionAlertContainer"></div>
+            <form id="newInspectionForm">
+                <div class="form-group">
+                    <label>انتخاب داروخانه:</label>
+                    <select id="inspectionPharmacy" required>
+                        <option value="">انتخاب کنید...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نوع بازرسی:</label>
+                    <select id="inspectionType" required>
+                        <option value="routine">معمولی</option>
+                        <option value="complaint">بر اساس شکایت</option>
+                        <option value="follow_up">پیگیری</option>
+                        <option value="emergency">اضطراری</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تاریخ برنامه‌ریزی:</label>
+                    <input type="date" id="scheduledDate" required>
+                </div>
+                <div class="form-group">
+                    <label>زمان برنامه‌ریزی:</label>
+                    <input type="time" id="scheduledTime" required>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات:</label>
+                    <textarea id="inspectionNotes" rows="3"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('newInspectionModal')">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ایجاد بازرسی</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal ثبت تخلف -->
+    <div id="newViolationModal" class="modal">
+        <div class="modal-content">
+            <h2>🚨 ثبت تخلف جدید</h2>
+            <div id="violationAlertContainer"></div>
+            <form id="newViolationForm">
+                <div class="form-group">
+                    <label>انتخاب داروخانه:</label>
+                    <select id="violationPharmacy" required>
+                        <option value="">انتخاب کنید...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>عنوان تخلف:</label>
+                    <input type="text" id="violationTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>نوع تخلف:</label>
+                    <select id="violationType" required>
+                        <option value="hygiene">بهداشت</option>
+                        <option value="storage">نگهداری</option>
+                        <option value="documentation">مستندسازی</option>
+                        <option value="licensing">مجوزها</option>
+                        <option value="personnel">پرسنل</option>
+                        <option value="equipment">تجهیزات</option>
+                        <option value="prescription">نسخه‌پیچی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>شدت تخلف:</label>
+                    <select id="violationSeverity" required>
+                        <option value="minor">جزئی</option>
+                        <option value="major">مهم</option>
+                        <option value="critical">بحرانی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>شرح تخلف:</label>
+                    <textarea id="violationDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('newViolationModal')">انصراف</button>
+                    <button type="submit" class="btn btn-primary">ثبت تخلف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // متغیرهای سراسری
+        let currentUser = null;
+        let authToken = null;
+        
+        // بارگذاری اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadDashboardData();
+        });
+        
+        // بررسی احراز هویت
+        function checkAuth() {
+            authToken = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+            
+            if (!authToken || !userData) {
+                window.location.href = '/';
+                return;
+            }
+            
+            try {
+                currentUser = JSON.parse(userData);
+                document.getElementById('userWelcome').textContent = `خوش آمدید ${currentUser.first_name} ${currentUser.last_name}`;
+            } catch (e) {
+                console.error('خطا در پردازش اطلاعات کاربر:', e);
+                logout();
+            }
+        }
+        
+        // خروج از سیستم
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+        
+        // بارگذاری داده‌های داشبورد
+        async function loadDashboardData() {
+            try {
+                // بارگذاری آمار کلی
+                await loadStats();
+                
+                // بارگذاری داده‌های اولیه
+                await loadPharmacies();
+                await loadInspections();
+                await loadViolations();
+                await loadComplaints();
+                
+                // بارگذاری لیست داروخانه‌ها برای فرم‌ها
+                await loadPharmacyOptions();
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری داده‌های داشبورد:', error);
+                showAlert('خطا در بارگذاری داده‌ها', 'error');
+            }
+        }
+        
+        // بارگذاری آمار کلی
+        async function loadStats() {
+            try {
+                const [pharmacies, inspections, violations, complaints] = await Promise.all([
+                    apiCall('/api/pharmacies'),
+                    apiCall('/api/inspections'),
+                    apiCall('/api/violations'),
+                    apiCall('/api/complaints')
+                ]);
+                
+                document.getElementById('totalPharmacies').textContent = pharmacies.pharmacies?.length || 0;
+                document.getElementById('totalInspections').textContent = inspections.inspections?.length || 0;
+                document.getElementById('totalViolations').textContent = violations.violations?.length || 0;
+                document.getElementById('totalComplaints').textContent = complaints.complaints?.length || 0;
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری آمار:', error);
+            }
+        }
+        
+        // بارگذاری داروخانه‌ها
+        async function loadPharmacies() {
+            const container = document.getElementById('pharmaciesTable');
+            container.style.display = 'block';
+            container.innerHTML = '<div class="spinner"></div><p>در حال بارگذاری...</p>';
+            
+            try {
+                const response = await apiCall('/api/pharmacies');
+                const pharmacies = response.pharmacies || [];
+                
+                if (pharmacies.length === 0) {
+                    container.innerHTML = '<p>هیچ داروخانه‌ای ثبت نشده است.</p>';
+                    return;
+                }
+                
+                let tableHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>نام داروخانه</th>
+                                <th>کد مجوز</th>
+                                <th>شهر</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                pharmacies.forEach(pharmacy => {
+                    const statusClass = pharmacy.status === 'active' ? 'status-active' : 'status-inactive';
+                    const statusText = pharmacy.status === 'active' ? 'فعال' : 'غیرفعال';
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${pharmacy.name}</td>
+                            <td>${pharmacy.license_number}</td>
+                            <td>${pharmacy.city}</td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewPharmacy('${pharmacy.id}')">مشاهده</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری داروخانه‌ها:', error);
+                container.innerHTML = '<p>خطا در بارگذاری داده‌ها</p>';
+            }
+        }
+        
+        // بارگذاری بازرسی‌ها
+        async function loadInspections() {
+            const container = document.getElementById('inspectionsTable');
+            container.style.display = 'block';
+            container.innerHTML = '<div class="spinner"></div><p>در حال بارگذاری...</p>';
+            
+            try {
+                const response = await apiCall('/api/inspections');
+                const inspections = response.inspections || [];
+                
+                if (inspections.length === 0) {
+                    container.innerHTML = '<p>هیچ بازرسی‌ای ثبت نشده است.</p>';
+                    return;
+                }
+                
+                let tableHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>تاریخ</th>
+                                <th>نوع</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                inspections.slice(0, 5).forEach(inspection => {
+                    const statusClass = inspection.status === 'completed' ? 'status-active' : 'status-pending';
+                    const statusText = inspection.status === 'completed' ? 'تکمیل شده' : 'در انتظار';
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${inspection.scheduled_date}</td>
+                            <td>${getInspectionTypeText(inspection.type)}</td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewInspection('${inspection.id}')">مشاهده</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری بازرسی‌ها:', error);
+                container.innerHTML = '<p>خطا در بارگذاری داده‌ها</p>';
+            }
+        }
+        
+        // بارگذاری تخلفات
+        async function loadViolations() {
+            const container = document.getElementById('violationsTable');
+            container.style.display = 'block';
+            container.innerHTML = '<div class="spinner"></div><p>در حال بارگذاری...</p>';
+            
+            try {
+                const response = await apiCall('/api/violations');
+                const violations = response.violations || [];
+                
+                if (violations.length === 0) {
+                    container.innerHTML = '<p>هیچ تخلفی ثبت نشده است.</p>';
+                    return;
+                }
+                
+                let tableHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>عنوان</th>
+                                <th>نوع</th>
+                                <th>شدت</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                violations.slice(0, 5).forEach(violation => {
+                    const statusClass = violation.status === 'resolved' ? 'status-active' : 'status-pending';
+                    const statusText = violation.status === 'resolved' ? 'حل شده' : 'در انتظار';
+                    const severityClass = violation.severity === 'critical' ? 'status-inactive' : 
+                                         violation.severity === 'major' ? 'status-pending' : 'status-active';
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${violation.title}</td>
+                            <td>${getViolationTypeText(violation.type)}</td>
+                            <td><span class="status-badge ${severityClass}">${getSeverityText(violation.severity)}</span></td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewViolation('${violation.id}')">مشاهده</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری تخلفات:', error);
+                container.innerHTML = '<p>خطا در بارگذاری داده‌ها</p>';
+            }
+        }
+        
+        // بارگذاری شکایات
+        async function loadComplaints() {
+            const container = document.getElementById('complaintsTable');
+            container.style.display = 'block';
+            container.innerHTML = '<div class="spinner"></div><p>در حال بارگذاری...</p>';
+            
+            try {
+                const response = await apiCall('/api/complaints');
+                const complaints = response.complaints || [];
+                
+                if (complaints.length === 0) {
+                    container.innerHTML = '<p>هیچ شکایتی ثبت نشده است.</p>';
+                    return;
+                }
+                
+                let tableHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>موضوع</th>
+                                <th>دسته‌بندی</th>
+                                <th>وضعیت</th>
+                                <th>تاریخ</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                complaints.slice(0, 5).forEach(complaint => {
+                    const statusClass = complaint.status === 'resolved' ? 'status-active' : 'status-pending';
+                    const statusText = complaint.status === 'resolved' ? 'حل شده' : 'در انتظار';
+                    
+                    tableHTML += `
+                        <tr>
+                            <td>${complaint.subject}</td>
+                            <td>${getComplaintCategoryText(complaint.category)}</td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>${complaint.created_at}</td>
+                            <td>
+                                <button class="btn btn-primary" onclick="viewComplaint('${complaint.id}')">مشاهده</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table>';
+                container.innerHTML = tableHTML;
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری شکایات:', error);
+                container.innerHTML = '<p>خطا در بارگذاری داده‌ها</p>';
+            }
+        }
+        
+        // بارگذاری گزینه‌های داروخانه برای فرم‌ها
+        async function loadPharmacyOptions() {
+            try {
+                const response = await apiCall('/api/pharmacies');
+                const pharmacies = response.pharmacies || [];
+                
+                const selects = ['inspectionPharmacy', 'violationPharmacy'];
+                selects.forEach(selectId => {
+                    const select = document.getElementById(selectId);
+                    if (select) {
+                        select.innerHTML = '<option value="">انتخاب کنید...</option>';
+                        pharmacies.forEach(pharmacy => {
+                            select.innerHTML += `<option value="${pharmacy.id}">${pharmacy.name}</option>`;
+                        });
+                    }
+                });
+                
+            } catch (error) {
+                console.error('خطا در بارگذاری گزینه‌های داروخانه:', error);
+            }
+        }
+        
+        // نمایش modal
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        
+        // بستن modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // نمایش modal افزودن داروخانه
+        function showAddPharmacyModal() {
+            showModal('addPharmacyModal');
+        }
+        
+        // نمایش modal بازرسی جدید
+        function showNewInspectionModal() {
+            showModal('newInspectionModal');
+        }
+        
+        // نمایش modal ثبت تخلف
+        function showNewViolationModal() {
+            showModal('newViolationModal');
+        }
+        
+        // مدیریت فرم افزودن داروخانه
+        document.getElementById('addPharmacyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('pharmacyName').value,
+                license_number: document.getElementById('licenseNumber').value,
+                owner_name: document.getElementById('ownerName').value,
+                manager_name: document.getElementById('managerName').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                type: 'general',
+                latitude: 35.6892,
+                longitude: 51.3890
+            };
+            
+            try {
+                const response = await apiCall('/api/pharmacies', 'POST', formData);
+                
+                if (response.success) {
+                    showAlert('داروخانه با موفقیت اضافه شد', 'success', 'alertContainer');
+                    document.getElementById('addPharmacyForm').reset();
+                    setTimeout(() => {
+                        closeModal('addPharmacyModal');
+                        loadPharmacies();
+                        loadStats();
+                        loadPharmacyOptions();
+                    }, 2000);
+                } else {
+                    showAlert(response.message || 'خطا در افزودن داروخانه', 'error', 'alertContainer');
+                }
+            } catch (error) {
+                console.error('خطا در افزودن داروخانه:', error);
+                showAlert('خطا در ارتباط با سرور', 'error', 'alertContainer');
+            }
+        });
+        
+        // مدیریت فرم بازرسی جدید
+        document.getElementById('newInspectionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                pharmacy_id: document.getElementById('inspectionPharmacy').value,
+                type: document.getElementById('inspectionType').value,
+                scheduled_date: document.getElementById('scheduledDate').value,
+                scheduled_time: document.getElementById('scheduledTime').value,
+                notes: document.getElementById('inspectionNotes').value,
+                checklist_items: [
+                    {
+                        category: 'hygiene',
+                        item: 'نظافت محیط',
+                        required: true
+                    },
+                    {
+                        category: 'storage',
+                        item: 'شرایط نگهداری دارو',
+                        required: true
+                    },
+                    {
+                        category: 'documentation',
+                        item: 'مستندات و سوابق',
+                        required: true
+                    }
+                ]
+            };
+            
+            try {
+                const response = await apiCall('/api/inspections', 'POST', formData);
+                
+                if (response.success) {
+                    showAlert('بازرسی با موفقیت ایجاد شد', 'success', 'inspectionAlertContainer');
+                    document.getElementById('newInspectionForm').reset();
+                    setTimeout(() => {
+                        closeModal('newInspectionModal');
+                        loadInspections();
+                        loadStats();
+                    }, 2000);
+                } else {
+                    showAlert(response.message || 'خطا در ایجاد بازرسی', 'error', 'inspectionAlertContainer');
+                }
+            } catch (error) {
+                console.error('خطا در ایجاد بازرسی:', error);
+                showAlert('خطا در ارتباط با سرور', 'error', 'inspectionAlertContainer');
+            }
+        });
+        
+        // مدیریت فرم ثبت تخلف
+        document.getElementById('newViolationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                pharmacy_id: document.getElementById('violationPharmacy').value,
+                title: document.getElementById('violationTitle').value,
+                type: document.getElementById('violationType').value,
+                severity: document.getElementById('violationSeverity').value,
+                description: document.getElementById('violationDescription').value
+            };
+            
+            try {
+                const response = await apiCall('/api/violations', 'POST', formData);
+                
+                if (response.success) {
+                    showAlert('تخلف با موفقیت ثبت شد', 'success', 'violationAlertContainer');
+                    document.getElementById('newViolationForm').reset();
+                    setTimeout(() => {
+                        closeModal('newViolationModal');
+                        loadViolations();
+                        loadStats();
+                    }, 2000);
+                } else {
+                    showAlert(response.message || 'خطا در ثبت تخلف', 'error', 'violationAlertContainer');
+                }
+            } catch (error) {
+                console.error('خطا در ثبت تخلف:', error);
+                showAlert('خطا در ارتباط با سرور', 'error', 'violationAlertContainer');
+            }
+        });
+        
+        // تابع کمکی برای فراخوانی API
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                }
+            };
+            
+            if (data && method !== 'GET') {
+                options.body = JSON.stringify(data);
+            }
+            
+            const response = await fetch(endpoint, options);
+            
+            if (response.status === 401) {
+                logout();
+                return;
+            }
+            
+            return await response.json();
+        }
+        
+        // نمایش پیام
+        function showAlert(message, type = 'success', containerId = 'alertContainer') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+            container.querySelector('.alert').style.display = 'block';
+            
+            setTimeout(() => {
+                if (container.querySelector('.alert')) {
+                    container.querySelector('.alert').style.display = 'none';
+                }
+            }, 5000);
+        }
+        
+        // توابع کمکی برای متن‌ها
+        function getInspectionTypeText(type) {
+            const types = {
+                'routine': 'معمولی',
+                'complaint': 'بر اساس شکایت',
+                'follow_up': 'پیگیری',
+                'emergency': 'اضطراری'
+            };
+            return types[type] || type;
+        }
+        
+        function getViolationTypeText(type) {
+            const types = {
+                'hygiene': 'بهداشت',
+                'storage': 'نگهداری',
+                'documentation': 'مستندسازی',
+                'licensing': 'مجوزها',
+                'personnel': 'پرسنل',
+                'equipment': 'تجهیزات',
+                'prescription': 'نسخه‌پیچی'
+            };
+            return types[type] || type;
+        }
+        
+        function getSeverityText(severity) {
+            const severities = {
+                'minor': 'جزئی',
+                'major': 'مهم',
+                'critical': 'بحرانی'
+            };
+            return severities[severity] || severity;
+        }
+        
+        function getComplaintCategoryText(category) {
+            const categories = {
+                'service_quality': 'کیفیت خدمات',
+                'drug_quality': 'کیفیت دارو',
+                'pricing': 'قیمت‌گذاری',
+                'staff_behavior': 'رفتار پرسنل',
+                'facility_condition': 'وضعیت محیط',
+                'other': 'سایر'
+            };
+            return categories[category] || category;
+        }
+        
+        // توابع مشاهده جزئیات (placeholder)
+        function viewPharmacy(id) {
+            alert(`مشاهده جزئیات داروخانه: ${id}`);
+        }
+        
+        function viewInspection(id) {
+            alert(`مشاهده جزئیات بازرسی: ${id}`);
+        }
+        
+        function viewViolation(id) {
+            alert(`مشاهده جزئیات تخلف: ${id}`);
+        }
+        
+        function viewComplaint(id) {
+            alert(`مشاهده جزئیات شکایت: ${id}`);
+        }
+        
+        function loadResolvedComplaints() {
+            alert('بارگذاری شکایات حل شده');
+        }
+        
+        // بستن modal با کلیک خارج از آن
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

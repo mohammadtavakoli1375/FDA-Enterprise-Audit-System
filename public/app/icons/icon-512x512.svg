@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#2563eb" rx="64"/>
+  <g fill="white">
+    <rect x="128" y="128" width="256" height="32" rx="16"/>
+    <rect x="128" y="192" width="192" height="32" rx="16"/>
+    <rect x="128" y="256" width="128" height="32" rx="16"/>
+    <circle cx="416" cy="160" r="24"/>
+    <path d="M384 224h64v128h-64z" rx="8"/>
+    <rect x="128" y="320" width="256" height="64" rx="32" fill="#3b82f6"/>
+    <text x="256" y="360" text-anchor="middle" font-family="Arial" font-size="24" fill="white">FDA</text>
+  </g>
+</svg>

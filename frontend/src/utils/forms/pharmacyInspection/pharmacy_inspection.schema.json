@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Pharmacy Inspection Form Schema",
+  "description": "Schema for pharmacy inspection form validation",
+  "properties": {
+    "basic_info": {
+      "type": "object",
+      "title": "Basic Information",
+      "properties": {
+        "inspection_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Inspection Date"
+        },
+        "inspector_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "title": "Inspector Name"
+        },
+        "pharmacy_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "title": "Pharmacy Name"
+        },
+        "pharmacy_license": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{6,20}$",
+          "title": "Pharmacy License Number"
+        },
+        "pharmacy_address": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "title": "Pharmacy Address"
+        }
+      },
+      "required": ["inspection_date", "inspector_name", "pharmacy_name", "pharmacy_license", "pharmacy_address"]
+    },
+    "facility_conditions": {
+      "type": "object",
+      "title": "Facility Conditions",
+      "properties": {
+        "cleanliness": {
+          "type": "string",
+          "enum": ["excellent", "good", "fair", "poor"],
+          "title": "Cleanliness"
+        },
+        "temperature_control": {
+          "type": "boolean",
+          "title": "Temperature Control System"
+        },
+        "lighting": {
+          "type": "string",
+          "enum": ["adequate", "inadequate"],
+          "title": "Lighting Conditions"
+        },
+        "ventilation": {
+          "type": "string",
+          "enum": ["adequate", "inadequate"],
+          "title": "Ventilation System"
+        },
+        "security_measures": {
+          "type": "boolean",
+          "title": "Security Measures in Place"
+        }
+      },
+      "required": ["cleanliness", "temperature_control", "lighting", "ventilation", "security_measures"]
+    },
+    "staff_compliance": {
+      "type": "object",
+      "title": "Staff Compliance",
+      "properties": {
+        "qualified_pharmacist": {
+          "type": "boolean",
+          "title": "Qualified Pharmacist Present"
+        },
+        "staff_training": {
+          "type": "string",
+          "enum": ["excellent", "good", "needs_improvement"],
+          "title": "Staff Training Level"
+        },
+        "uniform_compliance": {
+          "type": "boolean",
+          "title": "Proper Uniform Compliance"
+        },
+        "hygiene_practices": {
+          "type": "string",
+          "enum": ["excellent", "good", "fair", "poor"],
+          "title": "Hygiene Practices"
+        }
+      },
+      "required": ["qualified_pharmacist", "staff_training", "uniform_compliance", "hygiene_practices"]
+    },
+    "inventory_management": {
+      "type": "object",
+      "title": "Inventory Management",
+      "properties": {
+        "proper_storage": {
+          "type": "boolean",
+          "title": "Proper Drug Storage"
+        },
+        "expiry_date_monitoring": {
+          "type": "boolean",
+          "title": "Expiry Date Monitoring"
+        },
+        "inventory_records": {
+          "type": "string",
+          "enum": ["complete", "incomplete", "missing"],
+          "title": "Inventory Records"
+        },
+        "controlled_substances": {
+          "type": "boolean",
+          "title": "Controlled Substances Properly Secured"
+        }
+      },
+      "required": ["proper_storage", "expiry_date_monitoring", "inventory_records", "controlled_substances"]
+    },
+    "documentation": {
+      "type": "object",
+      "title": "Documentation",
+      "properties": {
+        "prescription_records": {
+          "type": "boolean",
+          "title": "Prescription Records Maintained"
+        },
+        "dispensing_logs": {
+          "type": "boolean",
+          "title": "Dispensing Logs Available"
+        },
+        "regulatory_compliance": {
+          "type": "string",
+          "enum": ["compliant", "minor_issues", "major_issues"],
+          "title": "Regulatory Compliance"
+        }
+      },
+      "required": ["prescription_records", "dispensing_logs", "regulatory_compliance"]
+    },
+    "overall_assessment": {
+      "type": "object",
+      "title": "Overall Assessment",
+      "properties": {
+        "overall_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "title": "Overall Score (0-100)"
+        },
+        "compliance_status": {
+          "type": "string",
+          "enum": ["compliant", "conditional", "non_compliant"],
+          "title": "Compliance Status"
+        },
+        "recommendations": {
+          "type": "string",
+          "maxLength": 1000,
+          "title": "Recommendations"
+        },
+        "follow_up_required": {
+          "type": "boolean",
+          "title": "Follow-up Inspection Required"
+        },
+        "follow_up_date": {
+          "type": "string",
+          "format": "date",
+          "title": "Follow-up Date"
+        }
+      },
+      "required": ["overall_score", "compliance_status", "follow_up_required"]
+    }
+  },
+  "required": ["basic_info", "facility_conditions", "staff_compliance", "inventory_management", "documentation", "overall_assessment"]
+}

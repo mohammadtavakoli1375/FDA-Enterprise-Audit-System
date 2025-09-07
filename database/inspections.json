@@ -1,0 +1,287 @@
+[
+    {
+        "id": "inspection_001",
+        "pharmacy_id": "pharmacy_001",
+        "pharmacy_name": "داروخانه دکتر احمدی",
+        "inspector_id": "inspector_001",
+        "inspector_name": "احمد محمدی",
+        "inspection_date": "1403-09-20 10:00:00",
+        "status": "completed",
+        "result": "passed",
+        "score": 92,
+        "notes": "داروخانه در وضعیت مطلوبی قرار دارد. تمام استانداردها رعایت شده است.",
+        "form_data": {
+            "basic_info": {
+                "inspection_date": "1403-09-20",
+                "inspector_name": "احمد محمدی",
+                "pharmacy_name": "داروخانه دکتر احمدی",
+                "pharmacy_license": "PH2024001",
+                "pharmacy_address": "تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک 1234"
+            },
+            "facility_conditions": {
+                "cleanliness": "excellent",
+                "temperature_control": true,
+                "lighting": "adequate",
+                "ventilation": "adequate",
+                "security_measures": true
+            },
+            "staff_compliance": {
+                "qualified_pharmacist": true,
+                "staff_training": "excellent",
+                "uniform_compliance": true,
+                "hygiene_practices": "excellent"
+            },
+            "inventory_management": {
+                "proper_storage": true,
+                "expiry_date_monitoring": true,
+                "inventory_records": "complete",
+                "controlled_substances": true
+            },
+            "documentation": {
+                "prescription_records": true,
+                "dispensing_logs": true,
+                "regulatory_compliance": "compliant"
+            },
+            "overall_assessment": {
+                "overall_score": 92,
+                "compliance_status": "compliant",
+                "recommendations": "ادامه روند فعلی و حفظ استانداردهای موجود",
+                "follow_up_required": false,
+                "follow_up_date": ""
+            }
+        },
+        "created_at": "2024-12-10 10:00:00",
+        "updated_at": "2024-12-10 14:20:00"
+    },
+    {
+        "id": "inspection_002",
+        "pharmacy_id": "pharmacy_002",
+        "pharmacy_name": "داروخانه شبانه‌روزی پارس",
+        "inspector_id": "inspector_002",
+        "inspector_name": "فاطمه احمدی",
+        "inspection_date": "2024-11-25 14:30:00",
+        "status": "completed",
+        "result": "passed",
+        "score": 88,
+        "notes": "وضعیت کلی مناسب، نیاز به بهبود در سیستم نگهداری سوابق",
+        "form_data": {
+            "basic_info": {
+                "inspection_date": "2024-11-25",
+                "inspector_name": "فاطمه احمدی",
+                "pharmacy_name": "داروخانه شبانه‌روزی پارس",
+                "pharmacy_license": "PH2024002",
+                "pharmacy_address": "تهران، خیابان کریمخان زند، نبش کوچه شهید باهنر، پلاک 567"
+            },
+            "facility_conditions": {
+                "cleanliness": "good",
+                "temperature_control": true,
+                "lighting": "adequate",
+                "ventilation": "adequate",
+                "security_measures": true
+            },
+            "staff_compliance": {
+                "qualified_pharmacist": true,
+                "staff_training": "good",
+                "uniform_compliance": true,
+                "hygiene_practices": "good"
+            },
+            "inventory_management": {
+                "proper_storage": true,
+                "expiry_date_monitoring": true,
+                "inventory_records": "incomplete",
+                "controlled_substances": true
+            },
+            "documentation": {
+                "prescription_records": true,
+                "dispensing_logs": false,
+                "regulatory_compliance": "minor_issues"
+            },
+            "overall_assessment": {
+                "overall_score": 88,
+                "compliance_status": "compliant",
+                "recommendations": "تکمیل سیستم ثبت لاگ‌های تحویل دارو و بهبود نگهداری سوابق",
+                "follow_up_required": true,
+                "follow_up_date": "2025-02-25"
+            }
+        },
+        "created_at": "2024-11-25 14:30:00",
+        "updated_at": "2024-11-25 16:45:00"
+    },
+    {
+        "id": "inspection_003",
+        "pharmacy_id": "pharmacy_003",
+        "pharmacy_name": "داروخانه مهر",
+        "inspector_id": "inspector_001",
+        "inspector_name": "احمد محمدی",
+        "inspection_date": "2024-10-15 09:00:00",
+        "status": "completed",
+        "result": "passed",
+        "score": 95,
+        "notes": "عملکرد بسیار مطلوب، الگویی برای سایر داروخانه‌ها",
+        "form_data": {
+            "basic_info": {
+                "inspection_date": "2024-10-15",
+                "inspector_name": "احمد محمدی",
+                "pharmacy_name": "داروخانه مهر",
+                "pharmacy_license": "PH2024003",
+                "pharmacy_address": "اصفهان، خیابان چهارباغ عباسی، مجتمع تجاری کوثر، طبقه همکف"
+            },
+            "facility_conditions": {
+                "cleanliness": "excellent",
+                "temperature_control": true,
+                "lighting": "adequate",
+                "ventilation": "adequate",
+                "security_measures": true
+            },
+            "staff_compliance": {
+                "qualified_pharmacist": true,
+                "staff_training": "excellent",
+                "uniform_compliance": true,
+                "hygiene_practices": "excellent"
+            },
+            "inventory_management": {
+                "proper_storage": true,
+                "expiry_date_monitoring": true,
+                "inventory_records": "complete",
+                "controlled_substances": true
+            },
+            "documentation": {
+                "prescription_records": true,
+                "dispensing_logs": true,
+                "regulatory_compliance": "compliant"
+            },
+            "overall_assessment": {
+                "overall_score": 95,
+                "compliance_status": "compliant",
+                "recommendations": "ادامه عملکرد مطلوب فعلی",
+                "follow_up_required": false,
+                "follow_up_date": ""
+            }
+        },
+        "created_at": "2024-10-15 09:00:00",
+        "updated_at": "2024-10-15 13:30:00"
+    },
+    {
+        "id": "inspection_004",
+        "pharmacy_id": "pharmacy_004",
+        "pharmacy_name": "داروخانه سلامت",
+        "inspector_id": "inspector_002",
+        "inspector_name": "فاطمه احمدی",
+        "inspection_date": "2024-09-20 11:00:00",
+        "status": "completed",
+        "result": "conditional",
+        "score": 65,
+        "notes": "مشکلات جدی در نگهداری داروها و عدم رعایت استانداردهای بهداشتی",
+        "form_data": {
+            "basic_info": {
+                "inspection_date": "2024-09-20",
+                "inspector_name": "فاطمه احمدی",
+                "pharmacy_name": "داروخانه سلامت",
+                "pharmacy_license": "PH2024004",
+                "pharmacy_address": "شیراز، خیابان زند، نرسیده به چهارراه نمازی، پلاک 890"
+            },
+            "facility_conditions": {
+                "cleanliness": "fair",
+                "temperature_control": false,
+                "lighting": "inadequate",
+                "ventilation": "inadequate",
+                "security_measures": false
+            },
+            "staff_compliance": {
+                "qualified_pharmacist": true,
+                "staff_training": "needs_improvement",
+                "uniform_compliance": false,
+                "hygiene_practices": "fair"
+            },
+            "inventory_management": {
+                "proper_storage": false,
+                "expiry_date_monitoring": false,
+                "inventory_records": "incomplete",
+                "controlled_substances": true
+            },
+            "documentation": {
+                "prescription_records": false,
+                "dispensing_logs": false,
+                "regulatory_compliance": "major_issues"
+            },
+            "overall_assessment": {
+                "overall_score": 65,
+                "compliance_status": "conditional",
+                "recommendations": "نصب سیستم کنترل دما، بهبود روشنایی، آموزش مجدد پرسنل، تکمیل سیستم نگهداری سوابق",
+                "follow_up_required": true,
+                "follow_up_date": "2025-01-20"
+            }
+        },
+        "created_at": "2024-09-20 11:00:00",
+        "updated_at": "2024-09-20 15:30:00"
+    },
+    {
+        "id": "inspection_005",
+        "pharmacy_id": "pharmacy_005",
+        "pharmacy_name": "داروخانه دانشگاه",
+        "inspector_id": "inspector_001",
+        "inspector_name": "احمد محمدی",
+        "inspection_date": "2024-12-05 08:30:00",
+        "status": "completed",
+        "result": "passed",
+        "score": 98,
+        "notes": "عملکرد فوق‌العاده، استاندارد طلایی",
+        "form_data": {
+            "basic_info": {
+                "inspection_date": "2024-12-05",
+                "inspector_name": "احمد محمدی",
+                "pharmacy_name": "داروخانه دانشگاه",
+                "pharmacy_license": "PH2024005",
+                "pharmacy_address": "مشهد، خیابان دانشگاه، دانشگاه فردوسی، ساختمان پزشکی، طبقه اول"
+            },
+            "facility_conditions": {
+                "cleanliness": "excellent",
+                "temperature_control": true,
+                "lighting": "adequate",
+                "ventilation": "adequate",
+                "security_measures": true
+            },
+            "staff_compliance": {
+                "qualified_pharmacist": true,
+                "staff_training": "excellent",
+                "uniform_compliance": true,
+                "hygiene_practices": "excellent"
+            },
+            "inventory_management": {
+                "proper_storage": true,
+                "expiry_date_monitoring": true,
+                "inventory_records": "complete",
+                "controlled_substances": true
+            },
+            "documentation": {
+                "prescription_records": true,
+                "dispensing_logs": true,
+                "regulatory_compliance": "compliant"
+            },
+            "overall_assessment": {
+                "overall_score": 98,
+                "compliance_status": "compliant",
+                "recommendations": "ادامه عملکرد استثنایی فعلی و به اشتراک‌گذاری تجربیات با سایر داروخانه‌ها",
+                "follow_up_required": false,
+                "follow_up_date": ""
+            }
+        },
+        "created_at": "2024-12-05 08:30:00",
+        "updated_at": "2024-12-05 11:10:00"
+    },
+    {
+        "id": "inspection_006",
+        "pharmacy_id": "pharmacy_001",
+        "pharmacy_name": "داروخانه دکتر احمدی",
+        "inspector_id": "inspector_002",
+        "inspector_name": "فاطمه احمدی",
+        "inspection_date": "2025-01-20 10:00:00",
+        "status": "scheduled",
+        "result": null,
+        "score": null,
+        "notes": "بازرسی برنامه‌ریزی شده برای بررسی دوره‌ای",
+        "form_data": null,
+        "created_at": "2025-01-17 14:00:00",
+        "updated_at": "2025-01-17 14:00:00"
+    }
+]

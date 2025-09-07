@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#grad1)" stroke="#1e40af" stroke-width="8"/>
+  
+  <!-- Medical Cross -->
+  <rect x="226" y="156" width="60" height="200" fill="white" rx="8"/>
+  <rect x="156" y="226" width="200" height="60" fill="white" rx="8"/>
+  
+  <!-- Pharmacy Symbol (Mortar and Pestle) -->
+  <ellipse cx="256" cy="320" rx="80" ry="25" fill="#f3f4f6" opacity="0.8"/>
+  <path d="M200 300 Q200 280 220 280 L292 280 Q312 280 312 300 L312 320 Q312 340 292 340 L220 340 Q200 340 200 320 Z" fill="#e5e7eb"/>
+  
+  <!-- Pestle -->
+  <ellipse cx="280" cy="240" rx="12" ry="40" fill="#9ca3af" transform="rotate(45 280 240)"/>
+  <circle cx="295" cy="225" r="8" fill="#6b7280"/>
+  
+  <!-- Pills/Capsules -->
+  <ellipse cx="200" cy="180" rx="8" ry="16" fill="#ef4444" transform="rotate(20 200 180)"/>
+  <ellipse cx="320" cy="180" rx="8" ry="16" fill="#10b981" transform="rotate(-20 320 180)"/>
+  <ellipse cx="180" cy="220" rx="8" ry="16" fill="#f59e0b" transform="rotate(45 180 220)"/>
+  <ellipse cx="340" cy="220" rx="8" ry="16" fill="#8b5cf6" transform="rotate(-45 340 220)"/>
+  
+  <!-- FDA Text -->
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="white">FDA</text>
+  <text x="256" y="450" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#e5e7eb">سیستم داروخانه</text>
+</svg>

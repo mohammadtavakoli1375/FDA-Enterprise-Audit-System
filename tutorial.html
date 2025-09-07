@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش استفاده از سیستم مدیریت داروخانه‌ها</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.8;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-start {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-start h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .login-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem 1rem;
+            color: white;
+        }
+        
+        .sidebar h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .section h4 {
+            font-size: 1.2rem;
+            color: #667eea;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: 'کد نمونه';
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            background: #667eea;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .endpoint {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-right: 4px solid #38a169;
+        }
+        
+        .endpoint-method {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        
+        .method-get { background: #48bb78; color: white; }
+        .method-post { background: #4299e1; color: white; }
+        .method-put { background: #ed8936; color: white; }
+        .method-delete { background: #f56565; color: white; }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-right: 4px solid;
+        }
+        
+        .alert-info {
+            background: #ebf8ff;
+            border-color: #3182ce;
+            color: #2c5282;
+        }
+        
+        .alert-warning {
+            background: #fffbeb;
+            border-color: #d69e2e;
+            color: #975a16;
+        }
+        
+        .alert-success {
+            background: #f0fff4;
+            border-color: #38a169;
+            color: #276749;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-active { background: #c6f6d5; color: #276749; }
+        .status-pending { background: #fef5e7; color: #975a16; }
+        .status-error { background: #fed7d7; color: #c53030; }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 آموزش سیستم مدیریت داروخانه‌ها</h1>
+            <p>راهنمای کامل استفاده از سیستم Progressive Web App</p>
+            
+            <div class="quick-start">
+                <h3>🚀 شروع سریع</h3>
+                <p><strong>آدرس سیستم:</strong> <code>http://localhost:8000</code></p>
+                
+                <div class="login-info">
+                    <div class="login-card">
+                        <h4>👨‍💼 مدیر کل</h4>
+                        <p><strong>نام کاربری:</strong> admin</p>
+                        <p><strong>رمز عبور:</strong> password</p>
+                    </div>
+                    <div class="login-card">
+                        <h4>🔍 بازرس</h4>
+                        <p><strong>نام کاربری:</strong> inspector1</p>
+                        <p><strong>رمز عبور:</strong> password</p>
+                    </div>
+                    <div class="login-card">
+                        <h4>💊 اپراتور داروخانه</h4>
+                        <p><strong>نام کاربری:</strong> pharmacy1</p>
+                        <p><strong>رمز عبور:</strong> password</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="sidebar">
+                <h3>📋 فهرست مطالب</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('overview')">🏠 نمای کلی</a></li>
+                    <li><a href="#" onclick="showSection('auth')">🔐 احراز هویت</a></li>
+                    <li><a href="#" onclick="showSection('pharmacies')">🏥 مدیریت داروخانه‌ها</a></li>
+                    <li><a href="#" onclick="showSection('inspections')">🔍 سیستم بازرسی</a></li>
+                    <li><a href="#" onclick="showSection('violations')">⚠️ مدیریت تخلفات</a></li>
+                    <li><a href="#" onclick="showSection('complaints')">📝 مدیریت شکایات</a></li>
+                    <li><a href="#" onclick="showSection('alerts')">🚨 سیستم هشدارها</a></li>
+                    <li><a href="#" onclick="showSection('reports')">📊 گزارش‌گیری</a></li>
+                    <li><a href="#" onclick="showSection('pwa')">📱 PWA</a></li>
+                    <li><a href="#" onclick="showSection('troubleshooting')">🔧 عیب‌یابی</a></li>
+                </ul>
+                
+                <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.3);">
+                    <button class="btn" onclick="window.open('http://localhost:8000', '_blank')">🌐 باز کردن سیستم</button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <!-- نمای کلی -->
+                <div id="overview" class="section active">
+                    <h2>🏠 نمای کلی سیستم</h2>
+                    
+                    <div class="alert alert-info">
+                        <strong>💡 نکته:</strong> این سیستم یک Progressive Web App کامل برای مدیریت و بازرسی داروخانه‌هاست که شامل تمام ویژگی‌های مدرن وب است.
+                    </div>
+                    
+                    <h3>ویژگی‌های کلیدی</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🏥</div>
+                            <h4>مدیریت داروخانه‌ها</h4>
+                            <p>ثبت، ویرایش و مدیریت کامل اطلاعات داروخانه‌ها</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h4>سیستم بازرسی</h4>
+                            <p>بازرسی دیجیتال با چک‌لیست و امضای الکترونیکی</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚠️</div>
+                            <h4>مدیریت تخلفات</h4>
+                            <p>ثبت، پیگیری و حل تخلفات با سیستم هشدار</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📝</div>
+                            <h4>شکایات مردمی</h4>
+                            <p>دریافت و پاسخ‌گویی به شکایات با کد پیگیری</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h4>گزارش‌گیری</h4>
+                            <p>تولید گزارش‌های تحلیلی و آماری</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📱</div>
+                            <h4>PWA</h4>
+                            <p>قابلیت نصب و استفاده آفلاین</p>
+                        </div>
+                    </div>
+                    
+                    <h3>وضعیت سیستم</h3>
+                    <p>سرور: <span class="status-badge status-active">فعال</span></p>
+                    <p>پایگاه داده: <span class="status-badge status-active">متصل</span></p>
+                    <p>API: <span class="status-badge status-active">در دسترس</span></p>
+                </div>
+                
+                <!-- احراز هویت -->
+                <div id="auth" class="section">
+                    <h2>🔐 سیستم احراز هویت</h2>
+                    
+                    <h3>ورود به سیستم</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/auth/login</code>
+                    </div>
+                    
+                    <div class="code-block">
+{
+  "username": "admin",
+  "password": "password"
+}
+                    </div>
+                    
+                    <h4>پاسخ موفق:</h4>
+                    <div class="code-block">
+{
+  "success": true,
+  "token": "JWT_TOKEN",
+  "refresh_token": "REFRESH_TOKEN",
+  "user": {
+    "id": "admin_001",
+    "username": "admin",
+    "role": "admin",
+    "first_name": "مدیر",
+    "last_name": "سیستم"
+  }
+}
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <strong>⚠️ هشدار:</strong> حتماً رمزهای پیش‌فرض را در محیط تولید تغییر دهید.
+                    </div>
+                    
+                    <h3>سایر عملیات احراز هویت</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/auth/refresh</code> - تجدید توکن
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/auth/logout</code> - خروج از سیستم
+                    </div>
+                </div>
+                
+                <!-- مدیریت داروخانه‌ها -->
+                <div id="pharmacies" class="section">
+                    <h2>🏥 مدیریت داروخانه‌ها</h2>
+                    
+                    <h3>عملیات اصلی</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/pharmacies</code> - لیست داروخانه‌ها
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/pharmacies</code> - ایجاد داروخانه جدید
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-put">PUT</span>
+                        <code>/api/pharmacies/{id}</code> - ویرایش داروخانه
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/pharmacies/nearby</code> - جستجوی داروخانه‌های نزدیک
+                    </div>
+                    
+                    <h3>نمونه ایجاد داروخانه</h3>
+                    <div class="code-block">
+{
+  "name": "داروخانه مرکزی",
+  "license_number": "12345",
+  "owner_name": "احمد احمدی",
+  "manager_name": "دکتر علی علوی",
+  "address": "تهران، خیابان ولیعصر",
+  "city": "تهران",
+  "phone": "02112345678",
+  "email": "info@pharmacy.com",
+  "type": "general",
+  "latitude": 35.6892,
+  "longitude": 51.3890
+}
+                    </div>
+                </div>
+                
+                <!-- سیستم بازرسی -->
+                <div id="inspections" class="section">
+                    <h2>🔍 سیستم بازرسی</h2>
+                    
+                    <h3>مراحل بازرسی</h3>
+                    <ol style="font-size: 1.1rem; line-height: 2;">
+                        <li>ایجاد بازرسی جدید</li>
+                        <li>تعیین تاریخ و زمان</li>
+                        <li>شروع بازرسی</li>
+                        <li>تکمیل چک‌لیست</li>
+                        <li>ثبت تخلفات (در صورت وجود)</li>
+                        <li>امضای دیجیتال</li>
+                        <li>تکمیل بازرسی</li>
+                    </ol>
+                    
+                    <h3>API های بازرسی</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/inspections</code> - لیست بازرسی‌ها
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/inspections</code> - ایجاد بازرسی جدید
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/inspections/{id}/start</code> - شروع بازرسی
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/inspections/{id}/complete</code> - تکمیل بازرسی
+                    </div>
+                    
+                    <div class="alert alert-success">
+                        <strong>✅ نکته:</strong> تمام بازرسی‌ها دارای امضای دیجیتال و timestamp هستند.
+                    </div>
+                </div>
+                
+                <!-- مدیریت تخلفات -->
+                <div id="violations" class="section">
+                    <h2>⚠️ مدیریت تخلفات</h2>
+                    
+                    <h3>انواع تخلفات</h3>
+                    <ul style="font-size: 1.1rem; line-height: 2;">
+                        <li><strong>بهداشت:</strong> مسائل مربوط به نظافت و بهداشت</li>
+                        <li><strong>نگهداری:</strong> شرایط نگهداری دارو</li>
+                        <li><strong>مستندسازی:</strong> کمبود مدارک و سوابق</li>
+                        <li><strong>مجوزها:</strong> مشکلات مربوط به مجوزها</li>
+                        <li><strong>پرسنل:</strong> مسائل پرسنلی</li>
+                        <li><strong>تجهیزات:</strong> مشکلات تجهیزات</li>
+                        <li><strong>نسخه‌پیچی:</strong> خطاهای نسخه‌پیچی</li>
+                    </ul>
+                    
+                    <h3>سطوح شدت</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card" style="background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);">
+                            <div class="feature-icon">🔴</div>
+                            <h4>بحرانی</h4>
+                            <p>نیاز به اقدام فوری</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #fef5e7 0%, #fbd38d 100%);">
+                            <div class="feature-icon">🟡</div>
+                            <h4>مهم</h4>
+                            <p>نیاز به اقدام در کوتاه‌مدت</p>
+                        </div>
+                        <div class="feature-card" style="background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);">
+                            <div class="feature-icon">🟢</div>
+                            <h4>جزئی</h4>
+                            <p>قابل برطرف شدن در بلندمدت</p>
+                        </div>
+                    </div>
+                    
+                    <h3>API های تخلفات</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/violations</code> - لیست تخلفات
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/violations</code> - ثبت تخلف جدید
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-put">PUT</span>
+                        <code>/api/violations/{id}/status</code> - تغییر وضعیت
+                    </div>
+                </div>
+                
+                <!-- مدیریت شکایات -->
+                <div id="complaints" class="section">
+                    <h2>📝 مدیریت شکایات</h2>
+                    
+                    <div class="alert alert-info">
+                        <strong>💡 نکته:</strong> شکایات می‌توانند به صورت ناشناس یا با هویت ثبت شوند.
+                    </div>
+                    
+                    <h3>مراحل پردازش شکایت</h3>
+                    <ol style="font-size: 1.1rem; line-height: 2;">
+                        <li>دریافت شکایت</li>
+                        <li>تولید کد پیگیری</li>
+                        <li>بررسی اولیه</li>
+                        <li>تخصیص به بازرس</li>
+                        <li>بررسی تخصصی</li>
+                        <li>ارائه پاسخ</li>
+                        <li>بستن پرونده</li>
+                    </ol>
+                    
+                    <h3>API های شکایات</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/complaints</code> - ثبت شکایت (عمومی)
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/complaints/track</code> - پیگیری شکایت
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-put">PUT</span>
+                        <code>/api/complaints/{id}/assign</code> - تخصیص شکایت
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-post">POST</span>
+                        <code>/api/complaints/{id}/response</code> - پاسخ به شکایت
+                    </div>
+                </div>
+                
+                <!-- سیستم هشدارها -->
+                <div id="alerts" class="section">
+                    <h2>🚨 سیستم هشدارهای هوشمند</h2>
+                    
+                    <h3>انواع هشدارهای خودکار</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">⏰</div>
+                            <h4>تخلفات منقضی</h4>
+                            <p>هشدار برای تخلفات حل نشده</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📅</div>
+                            <h4>بازرسی سررسید</h4>
+                            <p>یادآوری بازرسی‌های برنامه‌ریزی شده</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📄</div>
+                            <h4>انقضای مجوز</h4>
+                            <p>هشدار نزدیک شدن به انقضای مجوز</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🚨</div>
+                            <h4>شکایات فوری</h4>
+                            <p>هشدار برای شکایات بدون پاسخ</p>
+                        </div>
+                    </div>
+                    
+                    <h3>کانال‌های ارسال هشدار</h3>
+                    <ul style="font-size: 1.1rem; line-height: 2;">
+                        <li>📧 ایمیل</li>
+                        <li>📱 پیامک</li>
+                        <li>🔔 اعلان سیستمی</li>
+                        <li>💻 نمایش در داشبورد</li>
+                    </ul>
+                </div>
+                
+                <!-- گزارش‌گیری -->
+                <div id="reports" class="section">
+                    <h2>📊 گزارش‌گیری و آمار</h2>
+                    
+                    <h3>انواع گزارش‌ها</h3>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/reports/dashboard</code> - داشبورد مدیریتی
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/violations/reports?action=summary</code> - خلاصه تخلفات
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/violations/reports?action=trends</code> - روندهای تخلفات
+                    </div>
+                    <div class="endpoint">
+                        <span class="endpoint-method method-get">GET</span>
+                        <code>/api/violations/reports?action=export&format=csv</code> - صادرات CSV
+                    </div>
+                    
+                    <div class="alert alert-success">
+                        <strong>✅ قابلیت:</strong> تمام گزارش‌ها قابل صادرات در فرمت‌های JSON و CSV هستند.
+                    </div>
+                </div>
+                
+                <!-- PWA -->
+                <div id="pwa" class="section">
+                    <h2>📱 Progressive Web App</h2>
+                    
+                    <h3>مزایای PWA</h3>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📱</div>
+                            <h4>قابل نصب</h4>
+                            <p>نصب روی موبایل و دسکتاپ</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h4>آفلاین</h4>
+                            <p>کارکرد بدون اینترنت</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔔</div>
+                            <h4>اعلان‌ها</h4>
+                            <p>دریافت اعلان‌های Push</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h4>سریع</h4>
+                            <p>بارگذاری فوری با کش</p>
+                        </div>
+                    </div>
+                    
+                    <h3>نحوه نصب</h3>
+                    <h4>روی دسکتاپ (Chrome):</h4>
+                    <ol>
+                        <li>وارد سایت شوید</li>
+                        <li>روی آیکون نصب در نوار آدرس کلیک کنید</li>
+                        <li>"نصب" را انتخاب کنید</li>
+                    </ol>
+                    
+                    <h4>روی موبایل (Android):</h4>
+                    <ol>
+                        <li>وارد سایت شوید</li>
+                        <li>منو مرورگر → "افزودن به صفحه اصلی"</li>
+                        <li>"افزودن" را تأیید کنید</li>
+                    </ol>
+                </div>
+                
+                <!-- عیب‌یابی -->
+                <div id="troubleshooting" class="section">
+                    <h2>🔧 عیب‌یابی و حل مشکلات</h2>
+                    
+                    <h3>مشکلات رایج</h3>
+                    
+                    <h4>❌ خطای 404 برای فایل‌های استاتیک</h4>
+                    <div class="alert alert-warning">
+                        <strong>علت:</strong> مسیریابی فایل‌های CSS/JS<br>
+                        <strong>راه‌حل:</strong> بررسی وجود فایل‌ها در پوشه assets/
+                    </div>
+                    
+                    <h4>🔐 خطای احراز هویت</h4>
+                    <div class="alert alert-warning">
+                        <strong>علت:</strong> توکن منقضی شده<br>
+                        <strong>راه‌حل:</strong> استفاده از refresh token یا ورود مجدد
+                    </div>
+                    
+                    <h4>💾 خطای اتصال به پایگاه داده</h4>
+                    <div class="alert alert-warning">
+                        <strong>علت:</strong> فایل‌های JSON خراب یا غیرقابل دسترس<br>
+                        <strong>راه‌حل:</strong> بررسی مجوزهای پوشه database/
+                    </div>
+                    
+                    <h3>بررسی وضعیت سیستم</h3>
+                    <div class="code-block">
+# بررسی وضعیت سرور
+curl http://localhost:8000/api/health
+
+# بررسی آمار عملکرد
+curl http://localhost:8000/api/stats
+                    </div>
+                    
+                    <h3>اطلاعات پشتیبانی</h3>
+                    <p>📧 <strong>ایمیل:</strong> support@fda-system.ir</p>
+                    <p>📞 <strong>تلفن:</strong> 021-12345678</p>
+                    <p>🕐 <strong>ساعات کاری:</strong> شنبه تا چهارشنبه، 8 تا 17</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="scroll-top" onclick="scrollToTop()">
+        ↑
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // مخفی کردن تمام بخش‌ها
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // نمایش بخش انتخاب شده
+            document.getElementById(sectionId).classList.add('active');
+            
+            // اسکرول به بالا
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+        
+        function scrollToTop() {
+            document.querySelector('.main-content').scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // نمایش دکمه اسکرول به بالا
+        document.querySelector('.main-content').addEventListener('scroll', function() {
+            const scrollTop = this.scrollTop;
+            const scrollButton = document.querySelector('.scroll-top');
+            
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // انیمیشن ورود
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

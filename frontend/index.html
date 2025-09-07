@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>سیستم مدیریت و بازرسی داروخانه‌ها</title>
+    <meta name="title" content="سیستم مدیریت و بازرسی داروخانه‌ها" />
+    <meta name="description" content="Progressive Web App برای نظارت بر داروخانه‌ها، بازرسی، ثبت شکایات و مدیریت کامل فرآیند نظارت" />
+    <meta name="keywords" content="داروخانه، بازرسی، شکایت، نظارت، سلامت، دارو، FDA" />
+    <meta name="author" content="Trae AI" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Persian" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fda-system.ir/" />
+    <meta property="og:title" content="سیستم مدیریت و بازرسی داروخانه‌ها" />
+    <meta property="og:description" content="Progressive Web App برای نظارت بر داروخانه‌ها، بازرسی، ثبت شکایات و مدیریت کامل فرآیند نظارت" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="سیستم FDA" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://fda-system.ir/" />
+    <meta property="twitter:title" content="سیستم مدیریت و بازرسی داروخانه‌ها" />
+    <meta property="twitter:description" content="Progressive Web App برای نظارت بر داروخانه‌ها، بازرسی، ثبت شکایات و مدیریت کامل فرآیند نظارت" />
+    <meta property="twitter:image" content="/og-image.png" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="background-color" content="#ffffff" />
+    <meta name="display" content="standalone" />
+    <meta name="orientation" content="portrait" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FDA System" />
+    <meta name="msapplication-TileColor" content="#2563eb" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2563eb" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></noscript>
+    
+    <!-- Security Headers (Note: These should be set via HTTP headers in production) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "سیستم مدیریت و بازرسی داروخانه‌ها",
+      "description": "Progressive Web App برای نظارت بر داروخانه‌ها، بازرسی، ثبت شکایات و مدیریت کامل فرآیند نظارت",
+      "url": "https://fda-system.ir",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "softwareVersion": "1.0.0",
+      "author": {
+        "@type": "Organization",
+        "name": "Trae AI"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IRR"
+      }
+    }
+    </script>
+    
+    <!-- Critical CSS (inline for performance) -->
+    <style>
+      /* Critical above-the-fold styles */
+      html {
+        font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+        direction: rtl;
+        scroll-behavior: smooth;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+        color: #0f172a;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      /* Loading spinner */
+      .loading-spinner {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        border: 3px solid #f3f4f6;
+        border-radius: 50%;
+        border-top-color: #2563eb;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Initial loading screen */
+      .initial-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      
+      .initial-loading h1 {
+        margin: 1rem 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1e40af;
+        text-align: center;
+      }
+      
+      .initial-loading p {
+        margin: 0.5rem 0;
+        color: #64748b;
+        text-align: center;
+      }
+      
+      /* Hide loading screen when app loads */
+      .app-loaded .initial-loading {
+        display: none;
+      }
+      
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #0f172a;
+          color: #f8fafc;
+        }
+        
+        .initial-loading {
+          background: #0f172a;
+        }
+        
+        .initial-loading h1 {
+          color: #3b82f6;
+        }
+        
+        .initial-loading p {
+          color: #94a3b8;
+        }
+      }
+      
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- Initial Loading Screen -->
+    <div class="initial-loading" id="initial-loading">
+      <div class="loading-spinner"></div>
+      <h1>🏥 سیستم مدیریت و بازرسی داروخانه‌ها</h1>
+      <p>در حال بارگذاری...</p>
+    </div>
+    
+    <!-- React App Root -->
+    <div id="root"></div>
+    
+    <!-- No Script Fallback -->
+    <noscript>
+      <div style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        font-family: 'Vazirmatn', system-ui, sans-serif;
+        direction: rtl;
+      ">
+        <h1 style="color: #1e40af; margin-bottom: 1rem;">JavaScript مورد نیاز است</h1>
+        <p style="color: #64748b; margin-bottom: 1rem;">
+          برای استفاده از این اپلیکیشن، لطفاً JavaScript را در مرورگر خود فعال کنید.
+        </p>
+        <p style="color: #64748b;">
+          <strong>سیستم مدیریت و بازرسی داروخانه‌ها</strong><br>
+          Progressive Web App برای نظارت بر داروخانه‌ها
+        </p>
+      </div>
+    </noscript>
+    
+    <!-- Module Script -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Hide initial loading when app loads -->
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loading = document.getElementById('initial-loading');
+          if (loading) {
+            loading.style.opacity = '0';
+            loading.style.transition = 'opacity 0.3s ease-out';
+            setTimeout(function() {
+              loading.style.display = 'none';
+              document.body.classList.add('app-loaded');
+            }, 300);
+          }
+        }, 1000);
+      });
+    </script>
+    
+    <!-- Browser compatibility check -->
+    <script>
+      // Check for modern browser features
+      if (!window.fetch || !window.Promise || !window.Map || !window.Set) {
+        document.body.innerHTML = `
+          <div style="
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            font-family: system-ui, sans-serif;
+            direction: rtl;
+          ">
+            <h1 style="color: #dc2626; margin-bottom: 1rem;">مرورگر شما پشتیبانی نمی‌شود</h1>
+            <p style="color: #64748b; margin-bottom: 1rem;">
+              لطفاً از نسخه جدیدتری از مرورگر خود استفاده کنید.
+            </p>
+            <p style="color: #64748b;">
+              مرورگرهای پیشنهادی: Chrome 80+، Firefox 75+، Safari 13+، Edge 80+
+            </p>
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>

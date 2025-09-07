@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "title": "FDA Pharmacy Management System - Sample Data Schema",
+    "description": "مجموعه کامل داده‌های نمونه سیستم مدیریت و بازرسی داروخانه‌ها",
+    "version": "1.0.0",
+    "created_at": "1403-10-28",
+    "last_updated": "1403-10-28"
+  },
+
+  "pharmacies": {
+    "description": "اطلاعات داروخانه‌ها",
+    "structure": {
+      "pharmacy_id": {
+        "id": "string - شناسه یکتا داروخانه",
+        "name": "string - نام داروخانه",
+        "license_number": "string - شماره پروانه (مثال: PH2024001)",
+        "owner_name": "string - نام مالک",
+        "manager_name": "string - نام مدیر مسئول",
+        "phone": "string - شماره تلفن (021-22334455)",
+        "email": "string - آدرس ایمیل",
+        "address": "string - آدرس کامل",
+        "city": "string - شهر",
+        "status": "enum - وضعیت (active, inactive, suspended)",
+        "type": "string - نوع داروخانه (شبانه‌روزی، تمام‌وقت، نیمه‌وقت، کشیک، بیمارستانی، آنلاین)",
+        "established_date": "string - تاریخ تأسیس (1399-12-25)",
+        "last_inspection": "string - آخرین بازرسی (1403-09-20)",
+        "inspection_score": "number - امتیاز بازرسی (0-100)",
+        "created_at": "string - تاریخ ایجاد (1402-10-25 10:30:00)",
+        "updated_at": "string - تاریخ به‌روزرسانی (1403-09-20 14:20:00)"
+      }
+    },
+    "sample_data": {
+      "pharmacy_001": {
+        "id": "pharmacy_001",
+        "name": "داروخانه دکتر احمدی",
+        "license_number": "PH2024001",
+        "owner_name": "دکتر محمد احمدی",
+        "manager_name": "دکتر سارا محمدی",
+        "phone": "021-22334455",
+        "email": "info@ahmadi-pharmacy.ir",
+        "address": "تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک 1234",
+        "city": "تهران",
+        "status": "active",
+        "type": "داروخانه تمام‌وقت (روزانه در ساعات مشخص)",
+        "established_date": "1399-12-25",
+        "last_inspection": "1403-09-20",
+        "inspection_score": 92,
+        "created_at": "1402-10-25 10:30:00",
+        "updated_at": "1403-09-20 14:20:00"
+      }
+    }
+  },
+
+  "inspections": {
+    "description": "اطلاعات بازرسی‌ها",
+    "structure": {
+      "id": "string - شناسه یکتا بازرسی",
+      "pharmacy_id": "string - شناسه داروخانه",
+      "pharmacy_name": "string - نام داروخانه",
+      "inspector_name": "string - نام بازرس",
+      "inspection_date": "string - تاریخ بازرسی (1403-09-20 10:00:00)",
+      "status": "enum - وضعیت (scheduled, in_progress, completed, cancelled)",
+      "result": "enum - نتیجه (passed, failed, conditional)",
+      "score": "number - امتیاز (0-100)",
+      "notes": "string - یادداشت‌ها",
+      "form_data": {
+        "basic_info": {
+          "inspection_date": "string - تاریخ بازرسی",
+          "inspector_name": "string - نام بازرس",
+          "pharmacy_name": "string - نام داروخانه",
+          "pharmacy_license": "string - شماره پروانه",
+          "pharmacy_address": "string - آدرس داروخانه"
+        },
+        "facility_conditions": {
+          "cleanliness": "enum - نظافت (poor, fair, good, excellent)",
+          "temperature_control": "boolean - کنترل دما",
+          "lighting": "enum - روشنایی (poor, adequate, good)",
+          "ventilation": "enum - تهویه (poor, adequate, good)",
+          "security_measures": "boolean - تدابیر امنیتی"
+        },
+        "staff_compliance": {
+          "qualified_pharmacist": "boolean - داروساز واجد شرایط",
+          "staff_training": "enum - آموزش پرسنل (poor, fair, good, excellent)",
+          "uniform_compliance": "boolean - رعایت لباس فرم",
+          "hygiene_practices": "enum - رعایت بهداشت (poor, fair, good, excellent)"
+        },
+        "inventory_management": {
+          "proper_storage": "boolean - نگهداری صحیح",
+          "expiry_date_monitoring": "boolean - کنترل تاریخ انقضا",
+          "inventory_records": "enum - سوابق موجودی (incomplete, partial, complete)",
+          "controlled_substances": "boolean - داروهای کنترل شده"
+        },
+        "documentation": {
+          "prescription_records": "boolean - سوابق نسخه",
+          "dispensing_logs": "boolean - لاگ توزیع",
+          "regulatory_compliance": "enum - انطباق قانونی (non_compliant, partial, compliant)"
+        }
+      }
+    },
+    "sample_data": {
+      "id": "inspection_001",
+      "pharmacy_id": "pharmacy_001",
+      "pharmacy_name": "داروخانه دکتر احمدی",
+      "inspector_name": "احمد محمدی",
+      "inspection_date": "1403-09-20 10:00:00",
+      "status": "completed",
+      "result": "passed",
+      "score": 92,
+      "notes": "داروخانه در وضعیت مطلوبی قرار دارد. تمام استانداردها رعایت شده است."
+    }
+  },
+
+  "complaints": {
+    "description": "اطلاعات شکایات",
+    "structure": {
+      "id": "string - شناسه یکتا شکایت",
+      "complaint_code": "string - کد شکایت (C25011701)",
+      "complainant_name": "string - نام شاکی",
+      "complainant_phone": "string - تلفن شاکی",
+      "pharmacy_id": "string - شناسه داروخانه",
+      "pharmacy_name": "string - نام داروخانه",
+      "subject": "string - موضوع شکایت",
+      "description": "string - شرح شکایت",
+      "priority": "enum - اولویت (low, medium, high)",
+      "status": "enum - وضعیت (open, in_review, resolved, closed)",
+      "assigned_to": "string - مسئول رسیدگی",
+      "resolution": "string - نحوه حل (null اگر حل نشده)",
+      "created_at": "string - تاریخ ایجاد (1403-10-25 10:30:00)",
+      "updated_at": "string - تاریخ به‌روزرسانی (1403-10-26 14:20:00)"
+    },
+    "sample_data": {
+      "id": "complaint_001",
+      "complaint_code": "C25011701",
+      "complainant_name": "علی احمدی",
+      "complainant_phone": "09121234567",
+      "pharmacy_id": "pharmacy_002",
+      "pharmacy_name": "داروخانه شبانه‌روزی پارس",
+      "subject": "فروش داروی منقضی شده",
+      "description": "در تاریخ 15 دی ماه از این داروخانه دارویی خریداری کردم که متوجه شدم تاریخ انقضای آن گذشته است.",
+      "priority": "high",
+      "status": "in_review",
+      "assigned_to": "فاطمه احمدی",
+      "resolution": null,
+      "created_at": "1403-10-25 10:30:00",
+      "updated_at": "1403-10-26 14:20:00"
+    }
+  },
+
+  "users": {
+    "description": "اطلاعات کاربران سیستم",
+    "structure": {
+      "user_id": {
+        "id": "string - شناسه یکتا کاربر",
+        "first_name": "string - نام",
+        "last_name": "string - نام خانوادگی",
+        "username": "string - نام کاربری",
+        "email": "string - ایمیل",
+        "password": "string - رمز عبور هش شده",
+        "role": "enum - نقش (admin, inspector, operator)",
+        "status": "enum - وضعیت (active, inactive, suspended)",
+        "phone": "string - شماره تلفن",
+        "national_id": "string - کد ملی",
+        "last_login": "string - آخرین ورود (1404-05-27 20:39:33)",
+        "login_attempts": "number - تعداد تلاش ورود",
+        "created_at": "string - تاریخ ایجاد (1402-10-11 00:00:00)",
+        "updated_at": "string - تاریخ به‌روزرسانی (1404-05-27 20:39:33)"
+      }
+    },
+    "sample_data": {
+      "admin_001": {
+        "id": "admin_001",
+        "first_name": "مدیر",
+        "last_name": "سیستم",
+        "username": "admin",
+        "email": "admin@fda.gov.ir",
+        "password": "$2y$10$8.6xHKeNfZANCu7pGynBI.DlnLYfYSw3kwC1YtaI/bvhi./oVqIDy",
+        "role": "admin",
+        "status": "active",
+        "phone": "021-12345678",
+        "national_id": "1234567890",
+        "last_login": "1404-05-27 20:39:33",
+        "login_attempts": 0,
+        "created_at": "1402-10-11 00:00:00",
+        "updated_at": "1404-05-27 20:39:33"
+      }
+    }
+  },
+
+  "violations": {
+    "description": "اطلاعات تخلفات",
+    "structure": {
+      "id": "string - شناسه یکتا تخلف",
+      "pharmacy_id": "string - شناسه داروخانه",
+      "pharmacy_name": "string - نام داروخانه",
+      "violation_type": "string - نوع تخلف",
+      "description": "string - شرح تخلف",
+      "severity": "enum - شدت (low, medium, high, critical)",
+      "detected_date": "string - تاریخ تشخیص (2025-01-03 14:30:00)",
+      "inspector_name": "string - نام بازرس",
+      "status": "enum - وضعیت (pending, under_investigation, resolved, closed)",
+      "fine_amount": "number - مبلغ جریمه (null اگر تعیین نشده)",
+      "action_taken": "string - اقدام انجام شده",
+      "follow_up_date": "string - تاریخ پیگیری (2025-02-03)",
+      "created_at": "string - تاریخ ایجاد (2025-01-03 14:30:00)",
+      "updated_at": "string - تاریخ به‌روزرسانی (2025-01-07 16:20:00)"
+    },
+    "sample_data": {
+      "id": "violation_001",
+      "pharmacy_id": "pharmacy_004",
+      "pharmacy_name": "داروخانه سلامت",
+      "violation_type": "فروش دارو بدون نسخه",
+      "description": "فروش داروهای تجویزی بدون ارائه نسخه پزشک",
+      "severity": "high",
+      "detected_date": "2025-01-03 14:30:00",
+      "inspector_name": "احمد محمدی",
+      "status": "resolved",
+      "fine_amount": 5000000,
+      "action_taken": "اخطار جدی و جریمه نقدی",
+      "follow_up_date": "2025-02-03",
+      "created_at": "2025-01-03 14:30:00",
+      "updated_at": "2025-01-07 16:20:00"
+    }
+  },
+
+  "alerts": {
+    "description": "اطلاعات هشدارها و اعلانات",
+    "structure": {
+      "id": "string - شناسه یکتا هشدار",
+      "title": "string - عنوان هشدار",
+      "message": "string - متن پیام",
+      "type": "enum - نوع (info, warning, critical)",
+      "priority": "enum - اولویت (low, medium, high)",
+      "status": "enum - وضعیت (active, inactive, expired)",
+      "target_audience": "enum - مخاطب (all_users, all_pharmacies, inspectors, admins)",
+      "expiry_date": "string - تاریخ انقضا (2025-02-15)",
+      "created_by": "string - ایجاد شده توسط",
+      "created_at": "string - تاریخ ایجاد (2025-01-17 08:00:00)",
+      "updated_at": "string - تاریخ به‌روزرسانی (2025-01-17 08:00:00)"
+    },
+    "sample_data": {
+      "id": "alert_001",
+      "title": "هشدار فوری: داروی آلوده در بازار",
+      "message": "داروی اسیتامینوفن تولیدی شرکت XYZ با شماره سری ABC123 به دلیل آلودگی میکروبی از بازار جمع‌آوری می‌شود.",
+      "type": "critical",
+      "priority": "high",
+      "status": "active",
+      "target_audience": "all_pharmacies",
+      "expiry_date": "2025-02-15",
+      "created_by": "admin_001",
+      "created_at": "2025-01-17 08:00:00",
+      "updated_at": "2025-01-17 08:00:00"
+    }
+  },
+
+  "enums": {
+    "description": "مقادیر ثابت و enum های سیستم",
+    "pharmacy_status": ["active", "inactive", "suspended"],
+    "pharmacy_types": [
+      "داروخانه شبانه‌روزی (۲۴ ساعته)",
+      "داروخانه تمام‌وقت (روزانه در ساعات مشخص)",
+      "داروخانه نیمه‌وقت یا پاره‌وقت",
+      "داروخانه کشیک یا نوبتی",
+      "داروخانه بیمارستانی",
+      "داروخانه آنلاین (اینترنتی)"
+    ],
+    "inspection_status": ["scheduled", "in_progress", "completed", "cancelled"],
+    "inspection_result": ["passed", "failed", "conditional"],
+    "complaint_status": ["open", "in_review", "resolved", "closed"],
+    "complaint_priority": ["low", "medium", "high"],
+    "user_roles": ["admin", "inspector", "operator"],
+    "user_status": ["active", "inactive", "suspended"],
+    "violation_severity": ["low", "medium", "high", "critical"],
+    "violation_status": ["pending", "under_investigation", "resolved", "closed"],
+    "alert_types": ["info", "warning", "critical"],
+    "alert_priority": ["low", "medium", "high"],
+    "alert_status": ["active", "inactive", "expired"],
+    "target_audience": ["all_users", "all_pharmacies", "inspectors", "admins"],
+    "quality_levels": ["poor", "fair", "good", "excellent"],
+    "adequacy_levels": ["poor", "adequate", "good"],
+    "completeness_levels": ["incomplete", "partial", "complete"],
+    "compliance_levels": ["non_compliant", "partial", "compliant"]
+  },
+
+  "date_formats": {
+    "description": "فرمت‌های تاریخ استفاده شده در سیستم",
+    "persian_date": "YYYY-MM-DD (مثال: 1403-09-20)",
+    "persian_datetime": "YYYY-MM-DD HH:MM:SS (مثال: 1403-09-20 10:30:00)",
+    "gregorian_date": "YYYY-MM-DD (مثال: 2025-01-17)",
+    "gregorian_datetime": "YYYY-MM-DD HH:MM:SS (مثال: 2025-01-17 08:00:00)"
+  },
+
+  "validation_rules": {
+    "description": "قوانین اعتبارسنجی داده‌ها",
+    "phone_number": "11 رقم شروع با 0 (مثال: 09121234567 یا 021-22334455)",
+    "national_id": "10 رقم کد ملی معتبر",
+    "license_number": "فرمت: PH + سال + شماره سریال (مثال: PH2024001)",
+    "complaint_code": "فرمت: C + سال (2 رقم) + ماه (2 رقم) + روز (2 رقم) + شماره سریال (2 رقم)",
+    "email": "فرمت استاندارد ایمیل",
+    "password": "حداقل 8 کاراکتر، هش شده با bcrypt",
+    "score": "عدد بین 0 تا 100",
+    "fine_amount": "عدد مثبت به ریال"
+  },
+
+  "api_endpoints": {
+    "description": "نقاط پایانی API سیستم",
+    "pharmacies": "/api/pharmacies",
+    "inspections": "/api/inspections",
+    "complaints": "/api/complaints",
+    "users": "/api/users",
+    "violations": "/api/violations",
+    "alerts": "/api/alerts",
+    "auth": "/api/auth",
+    "reports": "/api/reports"
+  },
+
+  "notes": {
+    "description": "نکات مهم در مورد داده‌ها",
+    "items": [
+      "تمام تاریخ‌ها در فرمت شمسی ذخیره می‌شوند",
+      "رمزهای عبور با الگوریتم bcrypt هش می‌شوند",
+      "شناسه‌ها باید یکتا و غیرقابل تغییر باشند",
+      "فیلدهای created_at و updated_at به صورت خودکار مدیریت می‌شوند",
+      "وضعیت‌ها (status) باید از enum های تعریف شده استفاده کنند",
+      "شماره تلفن‌ها باید فرمت ایرانی داشته باشند",
+      "امتیازات بازرسی بین 0 تا 100 هستند",
+      "مبالغ جریمه به ریال محاسبه می‌شوند"
+    ]
+  }
+}

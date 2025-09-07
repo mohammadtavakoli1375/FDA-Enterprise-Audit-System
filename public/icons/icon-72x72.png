@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <rect width="72" height="72" fill="#2563eb" rx="8"/>
+  <g fill="white">
+    <rect x="32" y="18" width="8" height="36" rx="2"/>
+    <rect x="18" y="32" width="36" height="8" rx="2"/>
+    <text x="36" y="62" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle">FDA</text>
+  </g>
+</svg>
