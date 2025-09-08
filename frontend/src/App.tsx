@@ -42,6 +42,12 @@ const UsersPage = React.lazy(() => import('@/pages/users/UsersPage'))
 const ProfilePage = React.lazy(() => import('@/pages/profile/ProfilePage'))
 const SettingsPage = React.lazy(() => import('@/pages/settings/SettingsPage'))
 const NotFoundPage = React.lazy(() => import('@/pages/NotFoundPage'))
+const ForbiddenPage = React.lazy(() => import('@/pages/ForbiddenPage'))
+
+// Citizen Components
+const CitizenLayout = React.lazy(() => import('@/views/citizen/Layout'))
+const ComplaintNew = React.lazy(() => import('@/views/citizen/ComplaintNew'))
+const ComplaintTrack = React.lazy(() => import('@/views/citizen/ComplaintTrack'))
 
 // Create React Query client
 const queryClient = new QueryClient({
@@ -279,6 +285,23 @@ function App() {
                     } />
                   </Route>
                   
+                  {/* Citizen Panel - Only for citizen role */}
+                  <Route element={<ProtectedRoute roles={['citizen']} />}>
+                    <Route path="/citizen" element={<CitizenLayout />}>
+                      <Route index element={<Navigate to="/citizen/complaints/new" replace />} />
+                      <Route path="complaints/new" element={
+                        <PageTransition>
+                          <ComplaintNew />
+                        </PageTransition>
+                      } />
+                      <Route path="complaints/track" element={
+                        <PageTransition>
+                          <ComplaintTrack />
+                        </PageTransition>
+                      } />
+                    </Route>
+                  </Route>
+                  
                   {/* Profile & Settings */}
                   <Route element={<ProtectedRoute />}>
                     <Route path="/profile" element={
@@ -297,6 +320,13 @@ function App() {
                       </DashboardLayout>
                     } />
                   </Route>
+                  
+                  {/* 403 Forbidden Page */}
+                  <Route path="/403" element={
+                    <PageTransition>
+                      <ForbiddenPage />
+                    </PageTransition>
+                  } />
                   
                   {/* 404 Page */}
                   <Route path="*" element={

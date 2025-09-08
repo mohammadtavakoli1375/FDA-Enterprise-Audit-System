@@ -22,7 +22,7 @@ export default function ProtectedRoute({ roles }: ProtectedRouteProps) {
     
     // بررسی نقش‌های مجاز
     if (!roles.includes(user.role)) {
-      return <Navigate to="/dashboard" replace />
+      return <Navigate to="/403" replace />
     }
   }
 
