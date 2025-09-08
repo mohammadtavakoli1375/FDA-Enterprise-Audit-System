@@ -24,7 +24,7 @@ export interface User {
 
 // Login credentials
 export interface LoginCredentials {
-  username: string
+  login: string // پذیرش email یا username
   password: string
   remember_me?: boolean
 }

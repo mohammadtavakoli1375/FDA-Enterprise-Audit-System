@@ -2,7 +2,7 @@
 require_once '../../backend/config.php';
 require_once '../../backend/models/User.php';
 require_once '../../backend/utils/JWT.php';
-require_once '../../backend/middleware/Auth.php';
+require_once '../../backend/middleware/AuthMiddleware.php';
 
 /**
  * API احراز هویت - مسیریابی

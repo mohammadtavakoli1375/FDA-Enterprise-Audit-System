@@ -1,0 +1,73 @@
+parameters:
+    level: max
+    paths:
+        - backend
+        - api
+    excludePaths:
+        - backend/cache/*
+        - backend/logs/*
+    
+    # Report file
+    reportUnmatchedIgnoredErrors: false
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+    
+    # Memory limit
+    memoryLimitFile: .phpstan-memory-limit
+    
+    # Ignore patterns
+    ignoreErrors:
+        # Allow mixed types for legacy code during transition
+        - '#Parameter .* of .* has no typehint specified#'
+        - '#Method .* has no return typehint specified#'
+        - '#Property .* has no typehint specified#'
+        
+        # Allow dynamic properties for models during transition
+        - '#Access to an undefined property#'
+        
+        # Allow some database-related dynamic calls
+        - '#Call to an undefined method PDO::#'
+        
+    # Bootstrap file for constants and functions
+    bootstrapFiles:
+        - backend/config.php
+    
+    # Extensions
+    extensions:
+        - phpstan/extension-installer
+    
+    # Stub files for better analysis
+    stubFiles: []
+    
+    # Custom rules
+    rules:
+        - phpstan/phpstan-strict-rules
+    
+    # Output format
+    errorFormat: table
+    
+    # Parallel processing
+    parallel:
+        jobSize: 20
+        maximumNumberOfProcesses: 32
+        minimumNumberOfJobsPerProcess: 2
+    
+    # Cache
+    tmpDir: .phpstan-cache
+    
+    # Additional checks
+    checkAlwaysTrueCheckTypeFunctionCall: true
+    checkAlwaysTrueInstanceof: true
+    checkAlwaysTrueStrictComparison: true
+    checkExplicitMixedMissingReturn: true
+    checkFunctionNameCase: true
+    checkInternalClassCaseSensitivity: true
+    checkMissingCallableSignature: true
+    checkMissingVarDocTypeHint: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    checkUninitializedProperties: true
+    checkDynamicProperties: true
+    
+includes:
+    # Include extension config files
+    - phar://phpstan.phar/conf/bleedingEdge.neon

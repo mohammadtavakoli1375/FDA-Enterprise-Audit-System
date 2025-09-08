@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="3" assertions="63" errors="0" failures="0" skipped="0" time="0.158833">
+    <testsuite name="FDA\Tests\Performance\ApiPerformanceTest" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" tests="3" assertions="63" errors="0" failures="0" skipped="0" time="0.158833">
+      <testcase name="testLoginApiPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="9" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="11" time="0.154308"/>
+      <testcase name="testDatabaseQueryPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="25" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="51" time="0.004206"/>
+      <testcase name="testMemoryUsage" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="50" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="1" time="0.000320"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

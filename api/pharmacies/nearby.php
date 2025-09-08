@@ -1,7 +1,7 @@
 <?php
 require_once '../../backend/config.php';
 require_once '../../backend/models/Pharmacy.php';
-require_once '../../backend/middleware/Auth.php';
+require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
 
 /**
  * API جستجوی داروخانه‌های نزدیک

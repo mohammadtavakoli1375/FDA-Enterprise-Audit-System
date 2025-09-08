@@ -4,7 +4,7 @@ require_once '../../backend/models/User.php';
 require_once '../../backend/models/Pharmacy.php';
 require_once '../../backend/models/Inspection.php';
 require_once '../../backend/models/Complaint.php';
-require_once '../../backend/middleware/Auth.php';
+require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
 
 /**
  * API داشبورد مدیریتی - آمار و گزارش‌های کلی

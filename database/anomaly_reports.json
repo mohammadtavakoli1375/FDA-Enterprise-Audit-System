@@ -1,0 +1,342 @@
+[
+    {
+        "timestamp": "2025-09-08 21:49:16",
+        "overall_risk_score": 90,
+        "risk_level": "بحرانی",
+        "anomalies": {
+            "pharmacies": {
+                "pharmacy_001": {
+                    "pharmacy_name": "داروخانه دکتر احمدی",
+                    "anomalies": [
+                        {
+                            "type": "inspection_score_drop",
+                            "severity": "critical",
+                            "description": "کاهش 92 امتیازی در نمره بازرسی",
+                            "details": {
+                                "previous_score": 92,
+                                "current_score": null,
+                                "drop_amount": 92,
+                                "previous_date": "1403-09-20 10:00:00",
+                                "current_date": "2025-01-20 10:00:00"
+                            }
+                        },
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227170.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-09-20",
+                                "days_overdue": 227171,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 50
+                },
+                "pharmacy_002": {
+                    "pharmacy_name": "داروخانه شبانه‌روزی پارس",
+                    "anomalies": [
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227185.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-09-05",
+                                "days_overdue": 227186,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 25
+                },
+                "pharmacy_003": {
+                    "pharmacy_name": "داروخانه مهر",
+                    "anomalies": [
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227228.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-07-24",
+                                "days_overdue": 227229,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 25
+                },
+                "pharmacy_004": {
+                    "pharmacy_name": "داروخانه سلامت",
+                    "anomalies": [
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227252.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-06-30",
+                                "days_overdue": 227253,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 25
+                },
+                "pharmacy_005": {
+                    "pharmacy_name": "داروخانه دانشگاه",
+                    "anomalies": [
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227175.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-09-15",
+                                "days_overdue": 227176,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 25
+                },
+                "pharmacy_006": {
+                    "pharmacy_name": "داروخانه آریا",
+                    "anomalies": [
+                        {
+                            "type": "overdue_inspection",
+                            "severity": "critical",
+                            "description": "عدم بازرسی به مدت 227293.86300926 روز",
+                            "details": {
+                                "last_inspection_date": "1403-05-20",
+                                "days_overdue": 227294,
+                                "recommended_action": "برنامه‌ریزی فوری بازرسی"
+                            }
+                        }
+                    ],
+                    "risk_score": 25
+                }
+            },
+            "inspections": {
+                "timing_patterns": [
+                    {
+                        "type": "weekend_inspections",
+                        "severity": "low",
+                        "description": "1 بازرسی در تعطیلات",
+                        "details": [
+                            {
+                                "id": "inspection_004",
+                                "pharmacy_id": "pharmacy_004",
+                                "pharmacy_name": "داروخانه سلامت",
+                                "inspector_id": "inspector_002",
+                                "inspector_name": "فاطمه احمدی",
+                                "inspection_date": "2024-09-20 11:00:00",
+                                "status": "completed",
+                                "result": "conditional",
+                                "score": 65,
+                                "notes": "مشکلات جدی در نگهداری داروها و عدم رعایت استانداردهای بهداشتی",
+                                "form_data": {
+                                    "basic_info": {
+                                        "inspection_date": "2024-09-20",
+                                        "inspector_name": "فاطمه احمدی",
+                                        "pharmacy_name": "داروخانه سلامت",
+                                        "pharmacy_license": "PH2024004",
+                                        "pharmacy_address": "شیراز، خیابان زند، نرسیده به چهارراه نمازی، پلاک 890"
+                                    },
+                                    "facility_conditions": {
+                                        "cleanliness": "fair",
+                                        "temperature_control": false,
+                                        "lighting": "inadequate",
+                                        "ventilation": "inadequate",
+                                        "security_measures": false
+                                    },
+                                    "staff_compliance": {
+                                        "qualified_pharmacist": true,
+                                        "staff_training": "needs_improvement",
+                                        "uniform_compliance": false,
+                                        "hygiene_practices": "fair"
+                                    },
+                                    "inventory_management": {
+                                        "proper_storage": false,
+                                        "expiry_date_monitoring": false,
+                                        "inventory_records": "incomplete",
+                                        "controlled_substances": true
+                                    },
+                                    "documentation": {
+                                        "prescription_records": false,
+                                        "dispensing_logs": false,
+                                        "regulatory_compliance": "major_issues"
+                                    },
+                                    "overall_assessment": {
+                                        "overall_score": 65,
+                                        "compliance_status": "conditional",
+                                        "recommendations": "نصب سیستم کنترل دما، بهبود روشنایی، آموزش مجدد پرسنل، تکمیل سیستم نگهداری سوابق",
+                                        "follow_up_required": true,
+                                        "follow_up_date": "2025-01-20"
+                                    }
+                                },
+                                "created_at": "2024-09-20 11:00:00",
+                                "updated_at": "2024-09-20 15:30:00"
+                            }
+                        ]
+                    }
+                ],
+                "result_patterns": [
+                    {
+                        "type": "unusual_inspection_score",
+                        "severity": "medium",
+                        "description": "نمره غیرعادی:  (میانگین: 73)",
+                        "details": {
+                            "inspection_id": "inspection_006",
+                            "pharmacy_name": "داروخانه دکتر احمدی",
+                            "score": null,
+                            "average_score": 73,
+                            "deviation": 73
+                        }
+                    }
+                ]
+            },
+            "complaints": {
+                "patterns": [
+                    {
+                        "type": "high_category_complaints",
+                        "severity": "medium",
+                        "description": "فراوانی بالای شکایات در دسته 'other': 8",
+                        "details": {
+                            "category": "other",
+                            "count": 8,
+                            "recent_complaints": [
+                                {
+                                    "id": "complaint_001",
+                                    "complaint_code": "C25011701",
+                                    "complainant_name": "علی احمدی",
+                                    "complainant_phone": "09121234567",
+                                    "pharmacy_id": "pharmacy_002",
+                                    "pharmacy_name": "داروخانه شبانه‌روزی پارس",
+                                    "subject": "فروش داروی منقضی شده",
+                                    "description": "در تاریخ 15 دی ماه از این داروخانه دارویی خریداری کردم که متوجه شدم تاریخ انقضای آن گذشته است. این موضوع باعث نگرانی من شده و درخواست پیگیری دارم.",
+                                    "priority": "high",
+                                    "status": "in_review",
+                                    "assigned_to": "فاطمه احمدی",
+                                    "user_id": "user_001",
+                                    "resolution": null,
+                                    "created_at": "1403-10-25 10:30:00",
+                                    "updated_at": "1403-10-26 14:20:00"
+                                },
+                                {
+                                    "id": "complaint_002",
+                                    "complaint_code": "C25011402",
+                                    "complainant_name": "مریم کریمی",
+                                    "complainant_phone": "09139876543",
+                                    "pharmacy_id": "pharmacy_004",
+                                    "pharmacy_name": "داروخانه سلامت",
+                                    "subject": "عدم رعایت بهداشت توسط پرسنل",
+                                    "description": "پرسنل داروخانه دستکش نمی‌پوشند و ماسک هم استفاده نمی‌کنند. محیط داروخانه نیز تمیز نیست و بوی نامطبوع دارد.",
+                                    "priority": "medium",
+                                    "status": "resolved",
+                                    "assigned_to": "احمد محمدی",
+                                    "user_id": "user_002",
+                                    "resolution": "بازرسی انجام شد و مشکلات شناسایی شده برطرف گردید. داروخانه موظف به رعایت کامل پروتکل‌های بهداشتی شد.",
+                                    "created_at": "2025-01-14 09:15:00",
+                                    "updated_at": "2025-01-16 16:45:00"
+                                },
+                                {
+                                    "id": "complaint_003",
+                                    "complaint_code": "C25011203",
+                                    "complainant_name": "حسن رضایی",
+                                    "complainant_phone": "09187654321",
+                                    "pharmacy_id": "pharmacy_001",
+                                    "pharmacy_name": "داروخانه دکتر احمدی",
+                                    "subject": "قیمت‌گذاری نادرست",
+                                    "description": "قیمت داروهای این داروخانه بالاتر از نرخ مصوب است. چندین بار این موضوع را با آنها مطرح کردم اما توجهی نشده.",
+                                    "priority": "medium",
+                                    "status": "open",
+                                    "assigned_to": null,
+                                    "user_id": "user_001",
+                                    "resolution": null,
+                                    "created_at": "2025-01-12 14:20:00",
+                                    "updated_at": "2025-01-12 14:20:00"
+                                },
+                                {
+                                    "id": "complaint_004",
+                                    "complaint_code": "C25011004",
+                                    "complainant_name": "زهرا موسوی",
+                                    "complainant_phone": "09151122334",
+                                    "pharmacy_id": "pharmacy_006",
+                                    "pharmacy_name": "داروخانه آریا",
+                                    "subject": "عدم موجودی داروهای ضروری",
+                                    "description": "این داروخانه اکثر اوقات داروهای ضروری و پرمصرف را در انبار ندارد و مجبور می‌شوم به داروخانه‌های دیگر مراجعه کنم.",
+                                    "priority": "low",
+                                    "status": "resolved",
+                                    "assigned_to": "فاطمه احمدی",
+                                    "user_id": "user_002",
+                                    "resolution": "با مدیر داروخانه صحبت شد و متعهد شد که موجودی داروهای ضروری را همیشه در انبار نگه دارد.",
+                                    "created_at": "2025-01-10 11:30:00",
+                                    "updated_at": "2025-01-14 09:15:00"
+                                },
+                                {
+                                    "id": "complaint_005",
+                                    "complaint_code": "C25010805",
+                                    "complainant_name": "محمد نوری",
+                                    "complainant_phone": "09123334455",
+                                    "pharmacy_id": "pharmacy_003",
+                                    "pharmacy_name": "داروخانه مهر",
+                                    "subject": "ساعات کاری نامناسب",
+                                    "description": "داروخانه زودتر از ساعت اعلام شده تعطیل می‌شود و این باعث مشکل برای بیماران می‌شود.",
+                                    "priority": "low",
+                                    "status": "resolved",
+                                    "assigned_to": "احمد محمدی",
+                                    "user_id": "user_001",
+                                    "resolution": "با مدیر داروخانه صحبت شد و متعهد شد ساعات کاری را طبق مقررات رعایت کند.",
+                                    "created_at": "2025-01-08 16:45:00",
+                                    "updated_at": "2025-01-12 10:30:00"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "temporal_patterns": [
+                {
+                    "type": "increasing_complaint_trend",
+                    "severity": "high",
+                    "description": "روند افزایشی شکایات: +2.5 شکایت در ماه",
+                    "details": {
+                        "trend_slope": 2.5,
+                        "monthly_data": {
+                            "1403-10": 1,
+                            "2024-12": 1,
+                            "2025-01": 6
+                        },
+                        "period": "3 ماه گذشته"
+                    }
+                },
+                {
+                    "type": "declining_score_trend",
+                    "severity": "high",
+                    "description": "روند نزولی نمرات بازرسی: -10.51 امتیاز در هر بازرسی",
+                    "details": {
+                        "trend_slope": -10.51,
+                        "recent_scores": [
+                            92,
+                            65,
+                            95,
+                            88,
+                            98,
+                            null
+                        ],
+                        "inspection_count": 6
+                    }
+                }
+            ]
+        },
+        "recommendations": [
+            "بازرسی فوری داروخانه‌های پرریسک",
+            "بررسی مجوزهای منقضی شده",
+            "بازنگری در فرآیند بازرسی",
+            "آموزش مجدد بازرسان",
+            "تحقیق در علل افزایش شکایات",
+            "بهبود فرآیند رسیدگی به شکایات",
+            "نظارت مستمر بر روندها",
+            "تنظیم استراتژی پیشگیری"
+        ],
+        "id": "anomaly_1757360956_7339"
+    }
+]

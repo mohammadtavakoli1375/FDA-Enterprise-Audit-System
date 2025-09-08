@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="1"
+    resolveFromConfigFile="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+    findUnusedBaselineEntry="true"
+    findUnusedCode="true"
+    findUnusedVariablesAndParams="true"
+    checkForThrowsDocblock="true"
+    checkForThrowsInGlobalScope="true"
+    ensureArrayStringOffsetsExist="true"
+    ensureArrayIntOffsetsExist="true"
+    reportMixedIssues="true"
+    strictBinaryOperands="true"
+    rememberPropertyAssignmentsAfterCall="true"
+    memoizeMethodCallResults="true"
+    hoistConstants="true"
+    addParamTypehints="true"
+    addReturnTypehints="true"
+    addVoidReturnType="true"
+    hideExternalErrors="false"
+>
+    <projectFiles>
+        <directory name="backend" />
+        <directory name="api" />
+        <ignoreFiles>
+            <directory name="backend/cache" />
+            <directory name="backend/logs" />
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+    
+    <issueHandlers>
+        <!-- Allow some mixed types during transition -->
+        <MixedArgument errorLevel="info" />
+        <MixedAssignment errorLevel="info" />
+        <MixedArrayAccess errorLevel="info" />
+        <MixedArrayAssignment errorLevel="info" />
+        <MixedArrayOffset errorLevel="info" />
+        <MixedFunctionCall errorLevel="info" />
+        <MixedInferredReturnType errorLevel="info" />
+        <MixedMethodCall errorLevel="info" />
+        <MixedOperand errorLevel="info" />
+        <MixedPropertyFetch errorLevel="info" />
+        <MixedPropertyAssignment errorLevel="info" />
+        <MixedReturnStatement errorLevel="info" />
+        <MixedStringOffsetAssignment errorLevel="info" />
+        
+        <!-- Allow missing return types during transition -->
+        <MissingReturnType errorLevel="info" />
+        <MissingParamType errorLevel="info" />
+        <MissingPropertyType errorLevel="info" />
+        
+        <!-- Strict about security-related issues -->
+        <TaintedInput errorLevel="error" />
+        <TaintedSql errorLevel="error" />
+        <TaintedShell errorLevel="error" />
+        <TaintedInclude errorLevel="error" />
+        <TaintedEval errorLevel="error" />
+        
+        <!-- Allow some legacy patterns temporarily -->
+        <UndefinedGlobalVariable errorLevel="info" />
+        <UndefinedVariable errorLevel="error" />
+        <UndefinedFunction errorLevel="error" />
+        <UndefinedClass errorLevel="error" />
+        <UndefinedMethod errorLevel="error" />
+        <UndefinedPropertyFetch errorLevel="info" />
+        <UndefinedPropertyAssignment errorLevel="info" />
+        
+        <!-- Encourage best practices -->
+        <UnusedVariable errorLevel="error" />
+        <UnusedParam errorLevel="info" />
+        <UnusedMethod errorLevel="info" />
+        <UnusedProperty errorLevel="info" />
+        <UnusedClass errorLevel="info" />
+        
+        <!-- Type safety -->
+        <InvalidReturnType errorLevel="error" />
+        <InvalidReturnStatement errorLevel="error" />
+        <InvalidArgument errorLevel="error" />
+        <InvalidArrayAccess errorLevel="error" />
+        <InvalidArrayAssignment errorLevel="error" />
+        <InvalidArrayOffset errorLevel="error" />
+        <InvalidClone errorLevel="error" />
+        <InvalidFunctionCall errorLevel="error" />
+        <InvalidMethodCall errorLevel="error" />
+        <InvalidOperand errorLevel="error" />
+        <InvalidPropertyAssignment errorLevel="error" />
+        <InvalidPropertyFetch errorLevel="error" />
+        <InvalidScalarArgument errorLevel="error" />
+        <InvalidStringClass errorLevel="error" />
+        
+        <!-- Null safety -->
+        <NullReference errorLevel="error" />
+        <PossiblyNullReference errorLevel="error" />
+        <PossiblyNullArgument errorLevel="error" />
+        <PossiblyNullArrayAccess errorLevel="error" />
+        <PossiblyNullArrayAssignment errorLevel="error" />
+        <PossiblyNullArrayOffset errorLevel="error" />
+        <PossiblyNullFunctionCall errorLevel="error" />
+        <PossiblyNullIterator errorLevel="error" />
+        <PossiblyNullMethodCall errorLevel="error" />
+        <PossiblyNullOperand errorLevel="error" />
+        <PossiblyNullPropertyAssignment errorLevel="error" />
+        <PossiblyNullPropertyFetch errorLevel="error" />
+    </issueHandlers>
+    
+    <plugins>
+        <pluginClass class="Psalm\PhpUnitPlugin\Plugin"/>
+    </plugins>
+    
+    <forbiddenFunctions>
+        <function name="var_dump" />
+        <function name="print_r" />
+        <function name="debug_print_backtrace" />
+        <function name="debug_backtrace" />
+        <function name="eval" />
+        <function name="exec" />
+        <function name="shell_exec" />
+        <function name="system" />
+        <function name="passthru" />
+        <function name="file_get_contents" />
+        <function name="file_put_contents" />
+        <function name="fopen" />
+        <function name="fwrite" />
+        <function name="fputs" />
+    </forbiddenFunctions>
+    
+</psalm>

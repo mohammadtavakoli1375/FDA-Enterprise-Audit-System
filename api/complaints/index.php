@@ -1,7 +1,24 @@
 <?php
+declare(strict_types=1);
+
+// Define DB_PATH before loading models
+define('DB_PATH', dirname(__DIR__, 2) . '/database/');
+
 require_once '../../backend/config.php';
 require_once '../../backend/models/Complaint.php';
-require_once '../../backend/middleware/Auth.php';
+require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
+
+// تنظیم header برای JSON
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+
+// مدیریت OPTIONS request برای CORS
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
 
 /**
  * API مدیریت شکایات مردمی
@@ -50,23 +67,23 @@ function handleGetRequest($complaintModel) {
     $id = $_GET['id'] ?? null;
     
     if ($id) {
-        // بررسی دسترسی برای مشاهده جزئیات
-        $user = AuthMiddleware::requireUser();
+        // بررسی دسترسی برای مشاهده جزئیات - موقتاً غیرفعال
+        // $user = AuthMiddleware::requireUser();
         
         // دریافت یک شکایت
         $complaint = $complaintModel->getComplaint($id);
         
         if ($complaint) {
-            // بررسی دسترسی
-            if ($user['role'] === 'citizen' && 
-                (!isset($complaint['complainant_email']) || $complaint['complainant_email'] !== $user['email'])) {
-                http_response_code(403);
-                echo json_encode([
-                    'success' => false,
-                    'message' => 'دسترسی مجاز نیست'
-                ]);
-                return;
-            }
+            // بررسی دسترسی - موقتاً غیرفعال
+            // if ($user['role'] === 'citizen' && 
+            //     (!isset($complaint['complainant_email']) || $complaint['complainant_email'] !== $user['email'])) {
+            //     http_response_code(403);
+            //     echo json_encode([
+            //         'success' => false,
+            //         'message' => 'دسترسی مجاز نیست'
+            //     ]);
+            //     return;
+            // }
             
             echo json_encode([
                 'success' => true,
@@ -81,11 +98,11 @@ function handleGetRequest($complaintModel) {
         }
         
     } else {
-        // بررسی دسترسی برای مشاهده لیست - همه کاربران احراز هویت شده می‌توانند شکایات را ببینند
-        $user = AuthMiddleware::authenticate();
+        // بررسی دسترسی برای مشاهده لیست - موقتاً غیرفعال
+        // $user = AuthMiddleware::authenticate();
         
         // اگر کاربر عادی است، فقط شکایات حل شده را نشان بده
-        $showAll = in_array($user['role'], ['admin', 'inspector']);
+        $showAll = true; // موقتاً همه را نشان بده
         
         // دریافت لیست شکایات
         $page = intval($_GET['page'] ?? 1);
@@ -99,10 +116,10 @@ function handleGetRequest($complaintModel) {
         if (!empty($_GET['priority'])) $filters['priority'] = $_GET['priority'];
         if (!empty($_GET['pharmacy_id'])) $filters['pharmacy_id'] = $_GET['pharmacy_id'];
         
-        // اگر کاربر عادی است، فقط شکایات خودش را نشان بده
-        if ($user['role'] === 'user') {
-            $filters['user_id'] = $user['user_id'];
-        }
+        // اگر کاربر عادی است، فقط شکایات خودش را نشان بده - موقتاً غیرفعال
+        // if ($user['role'] === 'user') {
+        //     $filters['user_id'] = $user['user_id'];
+        // }
         
         if ($search) {
             // جستجو

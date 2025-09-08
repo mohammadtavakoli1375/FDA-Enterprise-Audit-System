@@ -1,9 +1,13 @@
 /**
  * Service Worker برای Progressive Web App
  * سیستم مدیریت و بازرسی داروخانه‌ها
+ * Version 2.0.0 - Enhanced with Offline Support and Push Notifications
  */
 
-const CACHE_NAME = 'fda-system-v1.0.0';
+const CACHE_NAME = 'fda-system-v2.0.0';
+const STATIC_CACHE = 'fda-static-v2';
+const DYNAMIC_CACHE = 'fda-dynamic-v2';
+const API_CACHE = 'fda-api-v2';
 const OFFLINE_URL = '/offline.html';
 
 // فایل‌های اصلی برای کش کردن
@@ -23,19 +27,33 @@ const CACHEABLE_APIS = [
     '/api/pharmacies',
     '/api/inspections',
     '/api/complaints',
-    '/api/reports'
+    '/api/reports',
+    '/api/health.php'
 ];
 
 // نصب Service Worker
 self.addEventListener('install', event => {
-    console.log('[SW] Installing Service Worker');
+    console.log('[SW] Installing Service Worker v2.0.0');
     
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('[SW] Caching core assets');
+        Promise.all([
+            caches.open(STATIC_CACHE).then(cache => {
+                console.log('[SW] Caching static assets');
                 return cache.addAll(CORE_ASSETS);
+            }),
+            caches.open(API_CACHE).then(cache => {
+                console.log('[SW] Pre-caching API endpoints');
+                return Promise.allSettled(
+                    CACHEABLE_APIS.map(url => 
+                        fetch(url).then(response => {
+                            if (response.ok) {
+                                return cache.put(url, response.clone());
+                            }
+                        }).catch(() => console.log(`[SW] Failed to cache ${url}`))
+                    )
+                );
             })
+        ])
             .then(() => {
                 console.log('[SW] Core assets cached successfully');
                 return self.skipWaiting();
@@ -48,54 +66,36 @@ self.addEventListener('install', event => {
 
 // فعال‌سازی Service Worker
 self.addEventListener('activate', event => {
-    console.log('[SW] Activating Service Worker');
+    console.log('[SW] Activating Service Worker v2.0.0');
     
     event.waitUntil(
-        caches.keys()
-            .then(cacheNames => {
+        Promise.all([
+            // Clean up old caches
+            caches.keys().then(cacheNames => {
                 return Promise.all(
                     cacheNames.map(cacheName => {
-                        if (cacheName !== CACHE_NAME) {
+                        if (![
+                            STATIC_CACHE,
+                            DYNAMIC_CACHE,
+                            API_CACHE,
+                            CACHE_NAME
+                        ].includes(cacheName)) {
                             console.log('[SW] Deleting old cache:', cacheName);
                             return caches.delete(cacheName);
                         }
                     })
                 );
-            })
+            }),
+            // Take control of all clients
+            self.clients.claim()
+        ])
             .then(() => {
                 console.log('[SW] Service Worker activated');
-                return self.clients.claim();
             })
     );
 });
 
-// رهگیری درخواست‌ها
-self.addEventListener('fetch', event => {
-    const { request } = event;
-    const url = new URL(request.url);
-    
-    // نادیده گرفتن درخواست‌های غیر HTTP
-    if (!request.url.startsWith('http')) {
-        return;
-    }
-    
-    // استراتژی‌های مختلف برای انواع مختلف درخواست‌ها
-    if (request.method === 'GET') {
-        if (isApiRequest(url.pathname)) {
-            // استراتژی Network First برای API
-            event.respondWith(networkFirstStrategy(request));
-        } else if (isStaticAsset(url.pathname)) {
-            // استراتژی Cache First برای فایل‌های استاتیک
-            event.respondWith(cacheFirstStrategy(request));
-        } else {
-            // استراتژی Stale While Revalidate برای صفحات HTML
-            event.respondWith(staleWhileRevalidateStrategy(request));
-        }
-    } else {
-        // درخواست‌های POST, PUT, DELETE - فقط از شبکه
-        event.respondWith(networkOnlyStrategy(request));
-    }
-});
+
 
 // بررسی اینکه آیا درخواست مربوط به API است
 function isApiRequest(pathname) {
@@ -270,36 +270,56 @@ function createOfflineHTML() {
 
 // مدیریت پیام‌ها از اپلیکیشن اصلی
 self.addEventListener('message', event => {
-    const { type, data } = event.data;
+    console.log('[SW] Message received:', event.data);
+    
+    const { type, data } = event.data || {};
     
     switch (type) {
         case 'SKIP_WAITING':
             self.skipWaiting();
             break;
             
+        case 'GET_VERSION':
+            if (event.ports && event.ports[0]) {
+                event.ports[0].postMessage({ version: '2.0.0' });
+            }
+            break;
+            
         case 'CACHE_DATA':
             // کش کردن داده‌های خاص
-            caches.open(CACHE_NAME)
+            caches.open(DYNAMIC_CACHE)
                 .then(cache => {
                     const response = new Response(JSON.stringify(data.content));
                     return cache.put(data.url, response);
                 })
                 .then(() => {
-                    event.ports[0].postMessage({ success: true });
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ success: true });
+                    }
                 })
                 .catch(error => {
-                    event.ports[0].postMessage({ success: false, error: error.message });
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ success: false, error: error.message });
+                    }
                 });
             break;
             
         case 'CLEAR_CACHE':
             // پاک کردن کش
-            caches.delete(CACHE_NAME)
+            Promise.all([
+                caches.delete(STATIC_CACHE),
+                caches.delete(DYNAMIC_CACHE),
+                caches.delete(API_CACHE)
+            ])
                 .then(() => {
-                    event.ports[0].postMessage({ success: true });
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ success: true });
+                    }
                 })
                 .catch(error => {
-                    event.ports[0].postMessage({ success: false, error: error.message });
+                    if (event.ports && event.ports[0]) {
+                        event.ports[0].postMessage({ success: false, error: error.message });
+                    }
                 });
             break;
     }
@@ -307,7 +327,13 @@ self.addEventListener('message', event => {
 
 // مدیریت همگام‌سازی در پس‌زمینه
 self.addEventListener('sync', event => {
-    if (event.tag === 'background-sync') {
+    console.log('[SW] Background sync:', event.tag);
+    
+    if (event.tag === 'sync-inspections') {
+        event.waitUntil(syncInspections());
+    } else if (event.tag === 'sync-complaints') {
+        event.waitUntil(syncComplaints());
+    } else if (event.tag === 'background-sync') {
         event.waitUntil(doBackgroundSync());
     }
 });
@@ -318,6 +344,75 @@ function doBackgroundSync() {
     
     // اینجا می‌توانید داده‌های ذخیره شده در IndexedDB را همگام‌سازی کنید
     return Promise.resolve();
+}
+
+// Sync pending inspections
+async function syncInspections() {
+    try {
+        console.log('[SW] Syncing pending inspections');
+        
+        // Get pending inspections from IndexedDB
+        const pendingInspections = await getPendingData('inspections');
+        
+        for (const inspection of pendingInspections) {
+            try {
+                const response = await fetch('/api/inspections', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(inspection.data)
+                });
+                
+                if (response.ok) {
+                    await removePendingData('inspections', inspection.id);
+                    console.log('[SW] Synced inspection:', inspection.id);
+                }
+            } catch (error) {
+                console.log('[SW] Failed to sync inspection:', inspection.id, error);
+            }
+        }
+    } catch (error) {
+        console.log('[SW] Sync inspections failed:', error);
+    }
+}
+
+// Sync pending complaints
+async function syncComplaints() {
+    try {
+        console.log('[SW] Syncing pending complaints');
+        
+        const pendingComplaints = await getPendingData('complaints');
+        
+        for (const complaint of pendingComplaints) {
+            try {
+                const response = await fetch('/api/complaints', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(complaint.data)
+                });
+                
+                if (response.ok) {
+                    await removePendingData('complaints', complaint.id);
+                    console.log('[SW] Synced complaint:', complaint.id);
+                }
+            } catch (error) {
+                console.log('[SW] Failed to sync complaint:', complaint.id, error);
+            }
+        }
+    } catch (error) {
+        console.log('[SW] Sync complaints failed:', error);
+    }
+}
+
+// Helper functions for IndexedDB operations
+async function getPendingData(type) {
+    // This would integrate with IndexedDB to get pending data
+    // For now, return empty array
+    return [];
+}
+
+async function removePendingData(type, id) {
+    // This would remove synced data from IndexedDB
+    console.log(`[SW] Removing pending ${type} data:`, id);
 }
 
 // مدیریت اعلان‌ها
@@ -379,4 +474,47 @@ self.addEventListener('notificationclick', event => {
     }
 });
 
-console.log('[SW] Service Worker loaded successfully');
+console.log('[SW] Service Worker v2.0.0 loaded successfully with enhanced offline and push notification support');
+
+// Performance monitoring
+self.addEventListener('fetch', event => {
+    const startTime = performance.now();
+    
+    event.respondWith(
+        (async () => {
+            const response = await handleFetchEvent(event);
+            const endTime = performance.now();
+            
+            // Log performance metrics
+            if (endTime - startTime > 1000) {
+                console.log(`[SW] Slow request detected: ${event.request.url} took ${endTime - startTime}ms`);
+            }
+            
+            return response;
+        })()
+    );
+});
+
+// Handle fetch events with enhanced strategy
+async function handleFetchEvent(event) {
+    const { request } = event;
+    const url = new URL(request.url);
+    
+    // Skip non-HTTP requests
+    if (!request.url.startsWith('http')) {
+        return fetch(request);
+    }
+    
+    // Handle different request types
+    if (request.method === 'GET') {
+        if (isApiRequest(url.pathname)) {
+            return networkFirstStrategy(request);
+        } else if (isStaticAsset(url.pathname)) {
+            return cacheFirstStrategy(request);
+        } else {
+            return staleWhileRevalidateStrategy(request);
+        }
+    } else {
+        return networkOnlyStrategy(request);
+    }
+}

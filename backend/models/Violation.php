@@ -1,5 +1,5 @@
 <?php
-require_once 'Database.php';
+require_once 'JsonDatabase.php';
 
 /**
  * کلاس مدیریت تخلفات
@@ -30,7 +30,7 @@ class Violation {
     const TYPE_OTHER = 'other';
     
     public function __construct() {
-        $this->db = new Database();
+        $this->db = new JsonDatabase();
     }
     
     /**

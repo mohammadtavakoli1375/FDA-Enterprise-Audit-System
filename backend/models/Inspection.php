@@ -1,5 +1,5 @@
 <?php
-require_once 'Database.php';
+require_once 'JsonDatabase.php';
 
 /**
  * کلاس مدیریت بازرسی‌ها
@@ -27,7 +27,7 @@ class Inspection {
     const RESULT_CRITICAL_VIOLATIONS = 'critical_violations';
     
     public function __construct() {
-        $this->db = new Database();
+        $this->db = new JsonDatabase();
     }
     
     /**

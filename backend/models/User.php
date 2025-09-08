@@ -1,12 +1,15 @@
 <?php
-require_once 'Database.php';
+require_once __DIR__ . '/JsonDatabase.php';
+require_once __DIR__ . '/../utils/PasswordPolicy.php';
+require_once __DIR__ . '/../utils/SessionManager.php';
+require_once __DIR__ . '/../utils/MFA.php';
 
 /**
  * کلاس مدیریت کاربران
  */
 class User {
-    private $db;
     private $table = 'users';
+    private $db;
     
     // نقش‌های کاربری
     const ROLE_ADMIN = 'admin';
@@ -20,7 +23,7 @@ class User {
     const STATUS_SUSPENDED = 'suspended';
     
     public function __construct() {
-        $this->db = new Database();
+        $this->db = new JsonDatabase();
     }
     
     /**
@@ -42,14 +45,23 @@ class User {
             return ['success' => false, 'errors' => ['username' => 'این نام کاربری قبلاً ثبت شده است']];
         }
         
+        // اعتبارسنجی رمز عبور با PasswordPolicy
+        $passwordValidation = PasswordPolicy::validate($data['password']);
+        if (!$passwordValidation['valid']) {
+            return ['success' => false, 'errors' => ['password' => $passwordValidation['errors']]];
+        }
+        
         // رمزگذاری پسورد
         $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
+        $data['password_changed_at'] = date('Y-m-d H:i:s');
         $data['status'] = self::STATUS_ACTIVE;
         $data['last_login'] = null;
         $data['login_attempts'] = 0;
+        $data['mfa_enabled'] = false;
+        $data['mfa_method'] = 'sms';
         
         // ثبت کاربر
-        $user = $this->db->insert($this->table, $data);
+        $user = Database::insert($this->table, $data);
         
         if ($user) {
             // حذف پسورد از پاسخ
@@ -65,17 +77,19 @@ class User {
      */
     public function login($username, $password) {
         // جستجوی کاربر
-        $users = $this->db->search($this->table, ['username' => $username]);
+        $users = $this->db->read($this->table);
+        $user = null;
         
-        if (empty($users)) {
-            $users = $this->db->search($this->table, ['email' => $username]);
+        foreach ($users as $u) {
+            if ($u['username'] === $username || $u['email'] === $username) {
+                $user = $u;
+                break;
+            }
         }
         
-        if (empty($users)) {
+        if (!$user) {
             return ['success' => false, 'message' => 'نام کاربری یا رمز عبور اشتباه است'];
         }
-        
-        $user = array_values($users)[0];
         
         // بررسی وضعیت کاربر
         if ($user['status'] !== self::STATUS_ACTIVE) {
@@ -83,37 +97,70 @@ class User {
         }
         
         // بررسی تعداد تلاش‌های ناموفق
-        if ($user['login_attempts'] >= 5) {
+        if (isset($user['login_attempts']) && $user['login_attempts'] >= 5) {
             return ['success' => false, 'message' => 'حساب کاربری به دلیل تلاش‌های ناموفق مسدود شده است'];
         }
         
         // بررسی رمز عبور
         if (!password_verify($password, $user['password'])) {
             // افزایش تعداد تلاش‌های ناموفق
-            $this->db->update($this->table, $user['id'], [
-                'login_attempts' => $user['login_attempts'] + 1
-            ]);
+            $user['login_attempts'] = ($user['login_attempts'] ?? 0) + 1;
+            $this->db->write($this->table, [$user['id'] => $user]);
             
             return ['success' => false, 'message' => 'نام کاربری یا رمز عبور اشتباه است'];
         }
         
+        // بررسی انقضای رمز عبور
+        if (isset($user['password_changed_at']) && 
+            PasswordPolicy::isExpired($user['password_changed_at'])) {
+            return [
+                'success' => false, 
+                'message' => 'رمز عبور منقضی شده است',
+                'requires_password_change' => true
+            ];
+        }
+        
+        // ایجاد جلسه
+        SessionManager::init();
+        $sessionId = SessionManager::createSession(
+            $user['id'],
+            $_SERVER['HTTP_USER_AGENT'] ?? 'unknown',
+            $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+        );
+        
+        // بررسی MFA
+        $requiresMfa = isset($user['mfa_enabled']) && $user['mfa_enabled'];
+        
         // به‌روزرسانی اطلاعات ورود
-        $this->db->update($this->table, $user['id'], [
-            'last_login' => date('Y-m-d H:i:s'),
-            'login_attempts' => 0
-        ]);
+        $user['last_login'] = date('Y-m-d H:i:s');
+        $user['login_attempts'] = 0;
+        $this->db->write($this->table, [$user['id'] => $user]);
         
         // حذف پسورد از پاسخ
         unset($user['password']);
         
-        return ['success' => true, 'user' => $user];
+        $response = [
+            'success' => true, 
+            'user' => $user,
+            'session_id' => $sessionId
+        ];
+        
+        // اگر MFA فعال است، کد ارسال کن
+        if ($requiresMfa) {
+            MFA::init();
+            $mfaResult = MFA::generateCode($user['id'], $user['mfa_method'] ?? 'sms');
+            $response['requires_mfa'] = true;
+            $response['mfa_method'] = $user['mfa_method'] ?? 'sms';
+        }
+        
+        return $response;
     }
     
     /**
      * دریافت اطلاعات کاربر
      */
     public function getUser($id) {
-        $user = $this->db->read($this->table, $id);
+        $user = Database::find($this->table, $id);
         
         if ($user) {
             unset($user['password']);
@@ -126,15 +173,10 @@ class User {
      * دریافت همه کاربران
      */
     public function getAllUsers($filters = []) {
-        $users = $this->db->read($this->table);
-        
-        // اعمال فیلترها
         if (!empty($filters)) {
-            foreach ($filters as $field => $value) {
-                $users = array_filter($users, function($user) use ($field, $value) {
-                    return isset($user[$field]) && $user[$field] === $value;
-                });
-            }
+            $users = Database::where($this->table, $filters);
+        } else {
+            $users = Database::read($this->table);
         }
         
         // حذف پسوردها
@@ -142,21 +184,21 @@ class User {
             unset($user['password']);
         }
         
-        return array_values($users);
+        return $users;
     }
     
     /**
      * دریافت کاربران بر اساس نقش
      */
     public function getUsersByRole($role) {
-        $users = $this->db->search($this->table, ['role' => $role]);
+        $users = Database::where($this->table, ['role' => $role]);
         
         // حذف پسوردها
         foreach ($users as &$user) {
             unset($user['password']);
         }
         
-        return array_values($users);
+        return $users;
     }
     
     /**
@@ -176,7 +218,7 @@ class User {
             unset($data['password']);
         }
         
-        $result = $this->db->update($this->table, $id, $data);
+        $result = Database::update($this->table, $id, $data);
         
         if ($result) {
             $user = $this->getUser($id);
@@ -190,7 +232,7 @@ class User {
      * حذف کاربر
      */
     public function deleteUser($id) {
-        return $this->db->delete($this->table, $id);
+        return Database::delete($this->table, $id);
     }
     
     /**
@@ -203,7 +245,7 @@ class User {
             return ['success' => false, 'message' => 'وضعیت نامعتبر'];
         }
         
-        $result = $this->db->update($this->table, $id, ['status' => $status]);
+        $result = Database::update($this->table, $id, ['status' => $status]);
         
         return ['success' => $result, 'message' => $result ? 'وضعیت کاربر تغییر یافت' : 'خطا در تغییر وضعیت'];
     }
@@ -212,10 +254,12 @@ class User {
      * بررسی وجود ایمیل
      */
     private function emailExists($email, $excludeId = null) {
-        $users = $this->db->search($this->table, ['email' => $email]);
+        $users = Database::where($this->table, ['email' => $email]);
         
-        if ($excludeId) {
-            unset($users[$excludeId]);
+        if ($excludeId && !empty($users)) {
+            $users = array_filter($users, function($user) use ($excludeId) {
+                return $user['id'] !== $excludeId;
+            });
         }
         
         return !empty($users);
@@ -225,10 +269,12 @@ class User {
      * بررسی وجود نام کاربری
      */
     private function usernameExists($username, $excludeId = null) {
-        $users = $this->db->search($this->table, ['username' => $username]);
+        $users = Database::where($this->table, ['username' => $username]);
         
-        if ($excludeId) {
-            unset($users[$excludeId]);
+        if ($excludeId && !empty($users)) {
+            $users = array_filter($users, function($user) use ($excludeId) {
+                return $user['id'] !== $excludeId;
+            });
         }
         
         return !empty($users);
@@ -290,32 +336,18 @@ class User {
      * دریافت آمار کاربران
      */
     public function getStats() {
-        $users = $this->db->read($this->table);
-        
         $stats = [
-            'total' => count($users),
-            'active' => 0,
-            'inactive' => 0,
-            'suspended' => 0,
+            'total' => Database::count($this->table),
+            'active' => Database::count($this->table, ['status' => self::STATUS_ACTIVE]),
+            'inactive' => Database::count($this->table, ['status' => self::STATUS_INACTIVE]),
+            'suspended' => Database::count($this->table, ['status' => self::STATUS_SUSPENDED]),
             'by_role' => [
-                self::ROLE_ADMIN => 0,
-                self::ROLE_INSPECTOR => 0,
-                self::ROLE_PHARMACY_OPERATOR => 0,
-                self::ROLE_CITIZEN => 0
+                self::ROLE_ADMIN => Database::count($this->table, ['role' => self::ROLE_ADMIN]),
+                self::ROLE_INSPECTOR => Database::count($this->table, ['role' => self::ROLE_INSPECTOR]),
+                self::ROLE_PHARMACY_OPERATOR => Database::count($this->table, ['role' => self::ROLE_PHARMACY_OPERATOR]),
+                self::ROLE_CITIZEN => Database::count($this->table, ['role' => self::ROLE_CITIZEN])
             ]
         ];
-        
-        foreach ($users as $user) {
-            // آمار وضعیت
-            if (isset($stats[$user['status']])) {
-                $stats[$user['status']]++;
-            }
-            
-            // آمار نقش
-            if (isset($stats['by_role'][$user['role']])) {
-                $stats['by_role'][$user['role']]++;
-            }
-        }
         
         return $stats;
     }

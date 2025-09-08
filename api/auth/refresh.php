@@ -1,7 +1,7 @@
 <?php
 require_once '../../backend/config.php';
 require_once '../../backend/utils/JWT.php';
-require_once '../../backend/middleware/Auth.php';
+require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
 
 /**
  * API تجدید JWT Token

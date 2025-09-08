@@ -4,11 +4,14 @@ import type { LoginCredentials } from '@/types/auth'
 export const authService = {
   async login(credentials: LoginCredentials) {
     const { data } = await api.post('/auth/login', credentials)
-    // *** هماهنگ با پاسخ سرور ***
+    // *** هماهنگ با پاسخ جدید سرور ***
+    if (!data.ok) {
+      throw new Error(data.error || 'Login failed')
+    }
     return {
-      token: data.token,
+      token: null, // JWT در حال حاضر پیاده‌سازی نشده
       user: data.user,
-      expiresIn: data.expires_in
+      expiresIn: 3600 // پیش‌فرض 1 ساعت
     }
   },
   

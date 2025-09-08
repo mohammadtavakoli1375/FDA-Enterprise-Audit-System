@@ -9,7 +9,7 @@ import { useAuthStore } from '@/store/authStore'
 
 
 interface LoginFormData {
-  username: string
+  login: string
   password: string
   remember_me: boolean
 }
@@ -35,7 +35,7 @@ const LoginPage: React.FC = () => {
     setError
   } = useForm<LoginFormData>({
     defaultValues: {
-      username: '',
+      login: '',
       password: '',
       remember_me: false
     }
@@ -76,28 +76,28 @@ const LoginPage: React.FC = () => {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Username Field */}
         <div className="space-y-2">
-          <label htmlFor="username" className="text-sm font-medium text-foreground">
+          <label htmlFor="login" className="text-sm font-medium text-foreground">
             نام کاربری یا ایمیل
           </label>
           <input
-            id="username"
+            id="login"
             type="text"
             autoComplete="username"
             className={`w-full px-3 py-2 border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors ${
-              errors.username ? 'border-destructive' : 'border-border'
+              errors.login ? 'border-destructive' : 'border-border'
             }`}
             placeholder="نام کاربری یا ایمیل خود را وارد کنید"
-            {...register('username', {
-              required: 'نام کاربری الزامی است',
+            {...register('login', {
+              required: 'نام کاربری یا ایمیل الزامی است',
               minLength: {
                 value: 3,
-                message: 'نام کاربری باید حداقل 3 کاراکتر باشد'
+                message: 'نام کاربری یا ایمیل باید حداقل 3 کاراکتر باشد'
               }
             })}
           />
-          {errors.username && (
+          {errors.login && (
             <p className="text-sm text-destructive">
-              {errors.username.message}
+              {errors.login.message}
             </p>
           )}
         </div>

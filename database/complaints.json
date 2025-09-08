@@ -1,16 +1,28 @@
 {
-  "complaints": [
-    {
-      "id": "complaint_001",
-      "citizen_id": "citizen_001",
-      "title": "فروش داروی منقضی شده",
-      "description": "در تاریخ 15 دی ماه از این داروخانه دارویی خریداری کردم که متوجه شدم تاریخ انقضای آن گذشته است. این موضوع باعث نگرانی من شده و درخواست پیگیری دارم.",
-      "category": "expired_medicine",
-      "attachments": [],
-      "status": "submitted",
-      "tracking_code": "FD-A1B2C3D4",
-      "created_at": "2025-01-08T20:30:00Z",
-      "updated_at": "2025-01-08T20:30:00Z"
+    "complaints": [
+        {
+            "id": "complaint_001",
+            "citizen_id": "citizen_001",
+            "title": "فروش داروی منقضی شده",
+            "description": "در تاریخ 15 دی ماه از این داروخانه دارویی خریداری کردم که متوجه شدم تاریخ انقضای آن گذشته است. این موضوع باعث نگرانی من شده و درخواست پیگیری دارم.",
+            "category": "expired_medicine",
+            "attachments": [],
+            "status": "submitted",
+            "tracking_code": "FD-A1B2C3D4",
+            "created_at": "2025-01-08T20:30:00Z",
+            "updated_at": "2025-01-08T20:30:00Z"
+        }
+    ],
+    "0": {
+        "id": "complaint_1757365227_1932",
+        "citizen_id": "citizen_001",
+        "title": "??? ?????",
+        "description": "??? ?? ??? ???",
+        "category": "other",
+        "attachments": [],
+        "status": "submitted",
+        "tracking_code": "FD-87155812",
+        "created_at": "2025-09-09T00:30:27+03:30",
+        "updated_at": "2025-09-09T00:30:27+03:30"
     }
-  ]
 }

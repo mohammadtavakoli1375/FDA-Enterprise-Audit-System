@@ -1,0 +1,5 @@
+Api Performance (FDA\Tests\Performance\ApiPerformance)
+ [x] Login api performance
+ [x] Database query performance
+ [x] Memory usage
+

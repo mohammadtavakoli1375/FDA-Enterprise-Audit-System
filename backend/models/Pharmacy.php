@@ -1,5 +1,5 @@
 <?php
-require_once 'Database.php';
+require_once 'JsonDatabase.php';
 
 /**
  * کلاس مدیریت داروخانه‌ها
@@ -20,7 +20,7 @@ class Pharmacy {
     const TYPE_SPECIALIZED = 'specialized';
     
     public function __construct() {
-        $this->db = new Database();
+        $this->db = new JsonDatabase();
     }
     
     /**

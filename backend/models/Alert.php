@@ -1,5 +1,5 @@
 <?php
-require_once 'Database.php';
+require_once 'JsonDatabase.php';
 
 /**
  * کلاس مدیریت هشدارها
@@ -37,7 +37,7 @@ class Alert {
     const CHANNEL_SYSTEM = 'system';
     
     public function __construct() {
-        $this->db = new Database();
+        $this->db = new JsonDatabase();
     }
     
     /**

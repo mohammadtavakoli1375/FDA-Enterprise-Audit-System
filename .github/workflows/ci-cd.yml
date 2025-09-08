@@ -1,0 +1,238 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: fda_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+        extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite, pdo_mysql
+        coverage: xdebug
+    
+    - name: Cache Composer packages
+      id: composer-cache
+      uses: actions/cache@v3
+      with:
+        path: vendor
+        key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-php-
+    
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
+    
+    - name: Setup test environment
+      run: |
+        cp .env.test .env
+        mkdir -p database/test
+        chmod 755 database/test
+    
+    - name: Run PHPUnit Tests
+      run: |
+        php vendor/bin/phpunit --coverage-clover=coverage.xml --log-junit=test-results.xml
+    
+    - name: Run PHPStan Analysis
+      run: php vendor/bin/phpstan analyse --error-format=github
+    
+    - name: Run PHPCS Code Style Check
+      run: php vendor/bin/phpcs --standard=PSR12 --report=checkstyle --report-file=phpcs-report.xml backend/ api/
+    
+    - name: Upload coverage reports to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests
+        name: codecov-umbrella
+    
+    - name: Archive test results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results
+        path: |
+          test-results.xml
+          phpcs-report.xml
+          coverage.xml
+
+  frontend-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    
+    - name: Install frontend dependencies
+      working-directory: ./frontend
+      run: npm ci
+    
+    - name: Run frontend linting
+      working-directory: ./frontend
+      run: npm run lint
+    
+    - name: Run frontend type checking
+      working-directory: ./frontend
+      run: npm run type-check
+    
+    - name: Run frontend tests
+      working-directory: ./frontend
+      run: npm run test:coverage
+    
+    - name: Build frontend
+      working-directory: ./frontend
+      run: npm run build
+    
+    - name: Archive frontend build
+      uses: actions/upload-artifact@v3
+      with:
+        name: frontend-build
+        path: frontend/dist/
+
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+    
+    - name: Upload Trivy scan results to GitHub Security tab
+      uses: github/codeql-action/upload-sarif@v2
+      if: always()
+      with:
+        sarif_file: 'trivy-results.sarif'
+
+  deploy-staging:
+    needs: [test, frontend-test, security-scan]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/develop'
+    
+    environment:
+      name: staging
+      url: https://staging.fda-system.ir
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Download frontend build
+      uses: actions/download-artifact@v3
+      with:
+        name: frontend-build
+        path: frontend/dist/
+    
+    - name: Deploy to staging
+      run: |
+        echo "Deploying to staging environment..."
+        # در اینجا اسکریپت deploy واقعی قرار می‌گیرد
+        # مثال: rsync، docker deploy، یا سایر ابزارها
+    
+    - name: Run smoke tests
+      run: |
+        echo "Running smoke tests on staging..."
+        # تست‌های اولیه برای اطمینان از عملکرد staging
+
+  deploy-production:
+    needs: [test, frontend-test, security-scan]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    environment:
+      name: production
+      url: https://fda-system.ir
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Download frontend build
+      uses: actions/download-artifact@v3
+      with:
+        name: frontend-build
+        path: frontend/dist/
+    
+    - name: Create deployment package
+      run: |
+        tar -czf deployment.tar.gz \
+          --exclude='.git' \
+          --exclude='node_modules' \
+          --exclude='vendor' \
+          --exclude='tests' \
+          --exclude='.github' \
+          .
+    
+    - name: Deploy to production (Blue-Green)
+      run: |
+        echo "Starting Blue-Green deployment..."
+        # 1. Deploy to green environment
+        # 2. Run health checks
+        # 3. Switch traffic from blue to green
+        # 4. Keep blue as backup for rollback
+    
+    - name: Health check
+      run: |
+        echo "Running production health checks..."
+        # بررسی سلامت سرویس‌ها
+        curl -f https://fda-system.ir/api/health || exit 1
+    
+    - name: Notify deployment success
+      if: success()
+      run: |
+        echo "Production deployment successful!"
+        # ارسال اطلاع‌رسانی موفقیت (Slack, Email, etc.)
+    
+    - name: Rollback on failure
+      if: failure()
+      run: |
+        echo "Deployment failed, initiating rollback..."
+        # اجرای rollback به نسخه قبلی
+
+  performance-test:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/develop'
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Run Lighthouse CI
+      uses: treosh/lighthouse-ci-action@v9
+      with:
+        configPath: './lighthouse.config.js'
+        uploadArtifacts: true
+        temporaryPublicStorage: true
+    
+    - name: Run load tests
+      run: |
+        echo "Running load tests with Artillery..."
+        # npx artillery run load-test.yml

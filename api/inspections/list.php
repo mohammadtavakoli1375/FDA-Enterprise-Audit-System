@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 try {
     // Include required files
     require_once __DIR__ . '/../../backend/config.php';
-    require_once __DIR__ . '/../../backend/middleware/Auth.php';
+    require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
     require_once __DIR__ . '/../../backend/models/InspectionModel.php';
     
     // Authenticate user

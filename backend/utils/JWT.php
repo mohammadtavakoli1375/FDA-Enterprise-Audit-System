@@ -15,6 +15,13 @@ class JWT {
      * تولید JWT Token
      */
     public static function generate($payload) {
+        return self::encode($payload);
+    }
+    
+    /**
+     * Encode JWT Token
+     */
+    public static function encode($payload) {
         self::init();
         
         $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);
@@ -30,6 +37,13 @@ class JWT {
         $base64Signature = str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($signature));
         
         return $base64Header . "." . $base64Payload . "." . $base64Signature;
+    }
+    
+    /**
+     * Decode JWT Token
+     */
+    public static function decode($token) {
+        return self::validate($token);
     }
     
     private static function init() {

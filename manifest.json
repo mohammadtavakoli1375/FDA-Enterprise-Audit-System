@@ -1,7 +1,7 @@
 {
-  "name": "سیستم مدیریت و بازرسی داروخانه‌ها",
+  "name": "FDA Pharmacy Inspection System",
   "short_name": "FDA System",
-  "description": "Progressive Web App برای مدیریت، بازرسی و نظارت بر داروخانه‌های کشور",
+  "description": "سیستم نظارت و بازرسی داروخانه‌های سازمان غذا و دارو",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -10,52 +10,38 @@
   "scope": "/",
   "lang": "fa",
   "dir": "rtl",
-  "categories": ["health", "government", "productivity"],
+  "categories": ["government", "health", "productivity"],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "داشبورد اصلی سیستم"
+    },
+    {
+      "src": "screenshots/mobile-1.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "نمای موبایل داشبورد"
+    }
+  ],
   "icons": [
     {
-      "src": "/public/icons/icon-72x72.png",
-      "sizes": "72x72",
-      "type": "image/png",
+      "src": "public/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "maskable any"
     },
     {
-      "src": "/public/icons/icon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/public/icons/icon-128x128.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/public/icons/icon-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/public/icons/icon-152x152.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/public/icons/icon-192x192.png",
+      "src": "public/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-      "src": "/public/icons/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/public/icons/icon-512x512.png",
+      "src": "public/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
@@ -63,44 +49,35 @@
   ],
   "shortcuts": [
     {
-      "name": "داشبورد",
-      "short_name": "Dashboard",
-      "description": "مشاهده داشبورد مدیریتی",
-      "url": "/dashboard",
-      "icons": [
-        {
-          "src": "/public/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "بازرسی جدید",
-      "short_name": "New Inspection",
-      "description": "شروع بازرسی جدید",
+      "short_name": "بازرسی",
+      "description": "شروع بازرسی جدید داروخانه",
       "url": "/inspections/new",
-      "icons": [
-        {
-          "src": "/public/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
+      "icons": [{ "src": "public/icons/icon.svg", "sizes": "96x96" }]
     },
     {
-      "name": "ثبت شکایت",
-      "short_name": "New Complaint",
+      "name": "شکایت جدید",
+      "short_name": "شکایت",
       "description": "ثبت شکایت جدید",
       "url": "/complaints/new",
-      "icons": [
-        {
-          "src": "/public/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
+      "icons": [{ "src": "public/icons/icon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "داشبورد",
+      "short_name": "داشبورد",
+      "description": "مشاهده داشبورد اصلی",
+      "url": "/dashboard",
+      "icons": [{ "src": "public/icons/icon.svg", "sizes": "96x96" }]
     }
   ],
-  "related_applications": [],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://fda-system.ir/manifest.json"
+    }
+  ],
   "prefer_related_applications": false,
+  "display_override": ["window-controls-overlay", "standalone"],
   "edge_side_panel": {
     "preferred_width": 400
   },

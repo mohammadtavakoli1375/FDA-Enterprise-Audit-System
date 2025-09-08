@@ -1,79 +1,128 @@
 <?php
 /**
- * تنظیمات اصلی سیستم
- * این فایل فقط شامل تنظیمات عمومی است
+ * FDA Audit System - Main Configuration File
+ * Central configuration and bootstrap file
+ * 
+ * @author FDA Development Team
+ * @version 2.0.0
  */
 
-// تعریف دسترسی امن
-define('SECURE_ACCESS', true);
+// Prevent direct access
+if (!defined('FDA_SYSTEM')) {
+    define('FDA_SYSTEM', true);
+}
 
-// بارگذاری متغیرهای محیطی از .env
-function loadEnv($path) {
-    if (!file_exists($path)) {
-        return;
-    }
-    
-    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+// Error reporting
+ini_set('display_errors', $_ENV['APP_DEBUG'] ?? false ? 1 : 0);
+ini_set('display_startup_errors', $_ENV['APP_DEBUG'] ?? false ? 1 : 0);
+error_reporting($_ENV['APP_DEBUG'] ?? false ? E_ALL : E_ERROR | E_WARNING | E_PARSE);
+
+// Timezone
+date_default_timezone_set($_ENV['APP_TIMEZONE'] ?? 'Asia/Tehran');
+
+// Memory and execution limits
+ini_set('memory_limit', $_ENV['PHP_MEMORY_LIMIT'] ?? '256M');
+ini_set('max_execution_time', $_ENV['PHP_MAX_EXECUTION_TIME'] ?? '300');
+ini_set('max_input_time', $_ENV['PHP_MAX_INPUT_TIME'] ?? '300');
+
+// File upload limits
+ini_set('upload_max_filesize', $_ENV['PHP_UPLOAD_MAX_FILESIZE'] ?? '50M');
+ini_set('post_max_size', $_ENV['PHP_POST_MAX_SIZE'] ?? '50M');
+ini_set('max_file_uploads', $_ENV['PHP_MAX_FILE_UPLOADS'] ?? '20');
+
+// Session configuration
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', $_ENV['APP_ENV'] === 'production' ? 1 : 0);
+ini_set('session.cookie_samesite', 'Strict');
+ini_set('session.use_strict_mode', 1);
+ini_set('session.gc_maxlifetime', $_ENV['SESSION_LIFETIME'] ?? 7200);
+
+// Load environment variables
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
         if (strpos(trim($line), '#') === 0) {
             continue;
         }
         
-        list($name, $value) = explode('=', $line, 2);
-        $name = trim($name);
-        $value = trim($value);
-        
-        if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
-            putenv(sprintf('%s=%s', $name, $value));
-            $_ENV[$name] = $value;
-            $_SERVER[$name] = $value;
+        if (strpos($line, '=') !== false) {
+            list($name, $value) = explode('=', $line, 2);
+            $name = trim($name);
+            $value = trim($value);
+            
+            // Remove quotes if present
+            if ((substr($value, 0, 1) === '"' && substr($value, -1) === '"') ||
+                (substr($value, 0, 1) === "'" && substr($value, -1) === "'")) {
+                $value = substr($value, 1, -1);
+            }
+            
+            if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
+                putenv(sprintf('%s=%s', $name, $value));
+                $_ENV[$name] = $value;
+                $_SERVER[$name] = $value;
+            }
         }
     }
 }
 
-// بارگذاری .env
-loadEnv(__DIR__ . '/../.env');
+// Application constants
+define('APP_NAME', $_ENV['APP_NAME'] ?? 'FDA Audit System');
+define('APP_VERSION', $_ENV['APP_VERSION'] ?? '2.0.0');
+define('APP_ENV', $_ENV['APP_ENV'] ?? 'development');
+define('APP_DEBUG', filter_var($_ENV['APP_DEBUG'] ?? false, FILTER_VALIDATE_BOOLEAN));
+define('APP_URL', $_ENV['APP_URL'] ?? 'http://localhost:3000');
+define('API_URL', $_ENV['API_URL'] ?? 'http://localhost:8000');
+
+// Security constants
+if (!defined('DB_PATH')) { define('DB_PATH', 'D:/FDA/database/'); }
+if (!defined('JWT_SECRET')) { define('JWT_SECRET', $_ENV['JWT_SECRET'] ?? 'your-super-secret-jwt-key-change-this-in-production'); }
+if (!defined('JWT_ALGORITHM')) { define('JWT_ALGORITHM', $_ENV['JWT_ALGORITHM'] ?? 'HS256'); }
+if (!defined('JWT_EXPIRE')) { define('JWT_EXPIRE', $_ENV['JWT_EXPIRE'] ?? 3600); } // 1 hour
+if (!defined('JWT_EXPIRY')) { define('JWT_EXPIRY', $_ENV['JWT_EXPIRY'] ?? 3600); } // 1 hour (legacy)
+if (!defined('JWT_REFRESH_EXPIRY')) { define('JWT_REFRESH_EXPIRY', $_ENV['JWT_REFRESH_EXPIRY'] ?? 604800); } // 7 days
+
+define('ENCRYPTION_KEY', $_ENV['ENCRYPTION_KEY'] ?? 'your-32-character-encryption-key!');
+define('HASH_ALGORITHM', $_ENV['HASH_ALGORITHM'] ?? 'sha256');
+define('PASSWORD_PEPPER', $_ENV['PASSWORD_PEPPER'] ?? 'your-password-pepper-string');
+
+// Rate limiting
+define('RATE_LIMIT_REQUESTS', $_ENV['RATE_LIMIT_REQUESTS'] ?? 100);
+define('RATE_LIMIT_WINDOW', $_ENV['RATE_LIMIT_WINDOW'] ?? 3600); // 1 hour
+define('RATE_LIMIT_LOGIN_ATTEMPTS', $_ENV['RATE_LIMIT_LOGIN_ATTEMPTS'] ?? 5);
+define('RATE_LIMIT_LOGIN_WINDOW', $_ENV['RATE_LIMIT_LOGIN_WINDOW'] ?? 900); // 15 minutes
+
+// File upload configuration
+define('UPLOAD_PATH', $_ENV['UPLOAD_PATH'] ?? __DIR__ . '/../uploads');
+define('UPLOAD_MAX_SIZE', $_ENV['UPLOAD_MAX_SIZE'] ?? 52428800); // 50MB
+define('UPLOAD_ALLOWED_TYPES', $_ENV['UPLOAD_ALLOWED_TYPES'] ?? 'jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,txt,csv');
+
+// Database path for JSON files
+$dbPath = $_ENV['DB_PATH'] ?? dirname(__DIR__) . '/database/';
+// Ensure the path uses forward slashes and ends with a slash
+$dbPath = str_replace('\\', '/', $dbPath);
+if (substr($dbPath, -1) !== '/') {
+    $dbPath .= '/';
+}
+define('DB_PATH', $dbPath);
+
+// Email configuration
+define('MAIL_HOST', $_ENV['MAIL_HOST'] ?? 'localhost');
+define('MAIL_PORT', $_ENV['MAIL_PORT'] ?? 587);
+define('MAIL_USERNAME', $_ENV['MAIL_USERNAME'] ?? '');
+define('MAIL_PASSWORD', $_ENV['MAIL_PASSWORD'] ?? '');
+define('MAIL_ENCRYPTION', $_ENV['MAIL_ENCRYPTION'] ?? 'tls');
+define('MAIL_FROM_ADDRESS', $_ENV['MAIL_FROM_ADDRESS'] ?? 'noreply@fda.gov.ir');
+define('MAIL_FROM_NAME', $_ENV['MAIL_FROM_NAME'] ?? 'FDA Audit System');
+
+// Load database configuration
+require_once __DIR__ . '/config/database.php';
+
+// Include legacy database connection for backward compatibility
+require_once __DIR__ . '/utils/db.php';
 
 // Initialize Error Handler
 require_once __DIR__ . '/utils/ErrorHandler.php';
 ErrorHandler::init();
-
-// بارگذاری تنظیمات امنیتی
-if (file_exists(__DIR__ . '/config.secure.php')) {
-    require_once __DIR__ . '/config.secure.php';
-} else {
-    // تنظیمات پیش‌فرض با استفاده از متغیرهای محیطی
-    define('DB_PATH', __DIR__ . '/../database/');
-    define('DATABASE_PATH', __DIR__ . '/../database/');
-    define('UPLOADS_PATH', __DIR__ . '/../uploads/');
-    define('LOGS_PATH', __DIR__ . '/logs/');
-    define('CACHE_PATH', __DIR__ . '/cache/');
-    define('JWT_SECRET', $_ENV['JWT_SECRET'] ?? 'default-secret-key-change-in-production');
-    define('JWT_EXPIRE', (int)($_ENV['JWT_EXPIRATION'] ?? 3600 * 24 * 7));
-    define('SESSION_TIMEOUT', (int)($_ENV['SESSION_TIMEOUT'] ?? 3600 * 2));
-    define('MAX_FILE_SIZE', (int)($_ENV['MAX_FILE_SIZE'] ?? 5 * 1024 * 1024));
-    define('ALLOWED_EXTENSIONS', explode(',', $_ENV['ALLOWED_EXTENSIONS'] ?? 'jpg,jpeg,png,pdf,doc,docx'));
-    define('API_VERSION', $_ENV['API_VERSION'] ?? 'v1');
-    define('API_BASE_URL', '/api/');
-    define('ENVIRONMENT', $_ENV['ENVIRONMENT'] ?? 'development');
-    define('DEBUG_MODE', filter_var($_ENV['DEBUG_MODE'] ?? 'true', FILTER_VALIDATE_BOOLEAN));
-}
-
-// تنظیمات عمومی
-define('TIMEZONE', 'Asia/Tehran');
-define('LANGUAGE', 'fa');
-
-// تنظیم منطقه زمانی
-date_default_timezone_set(TIMEZONE);
-
-// تنظیمات خطا
-if (DEBUG_MODE) {
-    error_reporting(E_ALL);
-    ini_set('display_errors', 1);
-} else {
-    error_reporting(0);
-    ini_set('display_errors', 0);
-}
 
 // تنظیمات CORS
 header('Access-Control-Allow-Origin: *');

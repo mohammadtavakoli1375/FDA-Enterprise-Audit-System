@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آفلاین - سیستم مدیریت داروخانه‌ها</title>
+    <title>حالت آفلاین - سیستم FDA</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2563eb">
     <style>
         * {
             margin: 0;
@@ -12,169 +14,388 @@
         }
         
         body {
-            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
+            padding: 1rem;
+        }
+        
+        .offline-container {
             text-align: center;
-        }
-        
-        .container {
-            max-width: 500px;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
         
-        .icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 2rem;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
+        .offline-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
         
         h1 {
-            font-size: 2rem;
             margin-bottom: 1rem;
+            font-size: 2.5rem;
             font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
         
-        p {
-            font-size: 1.1rem;
-            line-height: 1.6;
+        .subtitle {
             margin-bottom: 2rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
             opacity: 0.9;
         }
         
-        .retry-btn {
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
             background: rgba(255, 255, 255, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
         }
         
-        .retry-btn:hover {
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff4444;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
             background: rgba(255, 255, 255, 0.3);
-            border-color: rgba(255, 255, 255, 0.5);
             transform: translateY(-2px);
         }
         
         .features {
-            margin-top: 2rem;
             text-align: right;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+        
+        .features h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
         }
         
         .feature {
             display: flex;
             align-items: center;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            opacity: 0.8;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 0.95rem;
         }
         
         .feature-icon {
-            width: 20px;
-            height: 20px;
-            margin-left: 10px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .cached-data {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+        
+        .cached-data h4 {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .data-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .stat {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
             font-size: 0.8rem;
+            opacity: 0.8;
         }
         
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
+        @media (max-width: 768px) {
+            .offline-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="icon pulse">
-            📡
-        </div>
-        
-        <h1>اتصال اینترنت قطع است</h1>
-        
-        <p>
-            در حال حاضر به اینترنت دسترسی ندارید. لطفاً اتصال خود را بررسی کرده و مجدداً تلاش کنید.
+    <div class="offline-container">
+        <div class="offline-icon">📱</div>
+        <h1>حالت آفلاین</h1>
+        <p class="subtitle">
+            اتصال اینترنت شما قطع شده است، اما همچنان می‌توانید از برخی ویژگی‌ها استفاده کنید.
         </p>
         
-        <button class="retry-btn" onclick="window.location.reload()">
-            🔄 تلاش مجدد
-        </button>
+        <div class="connection-status">
+            <div class="status-indicator"></div>
+            <span>در حال بررسی اتصال...</span>
+        </div>
+        
+        <div class="actions">
+            <button class="btn btn-primary" onclick="checkConnection()">
+                🔄 تلاش مجدد
+            </button>
+            <a href="/" class="btn btn-secondary">
+                🏠 بازگشت به خانه
+            </a>
+        </div>
         
         <div class="features">
-            <div class="feature">
-                <div class="feature-icon">💾</div>
-                <span>داده‌های کش شده در دسترس است</span>
+            <h3>ویژگی‌های در دسترس در حالت آفلاین</h3>
+            <div class="feature-grid">
+                <div class="feature">
+                    <span class="feature-icon">📋</span>
+                    <span>مشاهده داده‌های ذخیره شده</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📝</span>
+                    <span>ثبت بازرسی‌های جدید</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📊</span>
+                    <span>مشاهده گزارش‌های محلی</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🔍</span>
+                    <span>جستجو در داده‌های کش شده</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">💾</span>
+                    <span>ذخیره خودکار تغییرات</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🔄</span>
+                    <span>همگام‌سازی خودکار پس از اتصال</span>
+                </div>
             </div>
-            <div class="feature">
-                <div class="feature-icon">📱</div>
-                <span>عملکرد آفلاین محدود فعال است</span>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🔄</div>
-                <span>همگام‌سازی پس از اتصال مجدد</span>
+        </div>
+        
+        <div class="cached-data">
+            <h4>داده‌های ذخیره شده محلی</h4>
+            <div class="data-stats">
+                <div class="stat">
+                    <span class="stat-number" id="cached-pharmacies">-</span>
+                    <span class="stat-label">داروخانه</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="cached-inspections">-</span>
+                    <span class="stat-label">بازرسی</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="cached-complaints">-</span>
+                    <span class="stat-label">شکایت</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="pending-sync">-</span>
+                    <span class="stat-label">در انتظار همگام‌سازی</span>
+                </div>
             </div>
         </div>
     </div>
     
     <script>
+        let connectionCheckInterval;
+        
         // بررسی وضعیت اتصال
         function checkConnection() {
+            const statusIndicator = document.querySelector('.status-indicator');
+            const statusText = document.querySelector('.connection-status span');
+            
             if (navigator.onLine) {
-                window.location.reload();
+                statusIndicator.style.background = '#4CAF50';
+                statusText.textContent = 'اتصال برقرار شد! در حال بازگشت...';
+                
+                // تأخیر کوتاه برای نمایش پیام
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            } else {
+                statusIndicator.style.background = '#ff4444';
+                statusText.textContent = 'بدون اتصال اینترنت';
             }
+        }
+        
+        // بررسی cache های موجود
+        async function checkCachedData() {
+            try {
+                if ('caches' in window) {
+                    const cacheNames = await caches.keys();
+                    let pharmaciesCount = 0;
+                    let inspectionsCount = 0;
+                    let complaintsCount = 0;
+                    
+                    for (const cacheName of cacheNames) {
+                        const cache = await caches.open(cacheName);
+                        const requests = await cache.keys();
+                        
+                        for (const request of requests) {
+                            if (request.url.includes('/api/pharmacies')) pharmaciesCount++;
+                            if (request.url.includes('/api/inspections')) inspectionsCount++;
+                            if (request.url.includes('/api/complaints')) complaintsCount++;
+                        }
+                    }
+                    
+                    document.getElementById('cached-pharmacies').textContent = pharmaciesCount;
+                    document.getElementById('cached-inspections').textContent = inspectionsCount;
+                    document.getElementById('cached-complaints').textContent = complaintsCount;
+                }
+                
+                // بررسی داده‌های در انتظار همگام‌سازی
+                if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+                    // درخواست آمار از service worker
+                    const channel = new MessageChannel();
+                    channel.port1.onmessage = (event) => {
+                        if (event.data && event.data.pendingSync) {
+                            document.getElementById('pending-sync').textContent = event.data.pendingSync;
+                        }
+                    };
+                    
+                    navigator.serviceWorker.controller.postMessage(
+                        { type: 'GET_PENDING_SYNC_COUNT' },
+                        [channel.port2]
+                    );
+                }
+            } catch (error) {
+                console.log('Error checking cached data:', error);
+                document.getElementById('cached-pharmacies').textContent = '0';
+                document.getElementById('cached-inspections').textContent = '0';
+                document.getElementById('cached-complaints').textContent = '0';
+                document.getElementById('pending-sync').textContent = '0';
+            }
+        }
+        
+        // راه‌اندازی اولیه
+        function init() {
+            checkConnection();
+            checkCachedData();
+            
+            // بررسی دوره‌ای اتصال
+            connectionCheckInterval = setInterval(checkConnection, 5000);
         }
         
         // گوش دادن به تغییرات وضعیت اتصال
-        window.addEventListener('online', checkConnection);
+        window.addEventListener('online', () => {
+            clearInterval(connectionCheckInterval);
+            checkConnection();
+        });
         
-        // بررسی دوره‌ای اتصال
-        setInterval(checkConnection, 5000);
+        window.addEventListener('offline', () => {
+            checkConnection();
+            connectionCheckInterval = setInterval(checkConnection, 5000);
+        });
         
-        // تلاش برای دسترسی به سرور
-        async function tryReconnect() {
-            try {
-                const response = await fetch('/', { 
-                    method: 'HEAD',
-                    cache: 'no-cache'
-                });
-                if (response.ok) {
-                    window.location.reload();
-                }
-            } catch (error) {
-                console.log('Still offline');
+        // شروع
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // پاکسازی interval هنگام خروج
+        window.addEventListener('beforeunload', () => {
+            if (connectionCheckInterval) {
+                clearInterval(connectionCheckInterval);
             }
-        }
-        
-        // تلاش مجدد هر 10 ثانیه
-        setInterval(tryReconnect, 10000);
+        });
     </script>
 </body>
 </html>

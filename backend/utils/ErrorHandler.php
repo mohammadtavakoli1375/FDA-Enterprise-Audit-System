@@ -8,7 +8,9 @@ class ErrorHandler {
     private static $errorReportingEmail;
     
     public static function init() {
-        self::$logPath = $_ENV['LOG_PATH'] ?? './logs/';
+        // استفاده از مسیر مطلق
+        $baseDir = dirname(__DIR__); // D:\FDA\backend
+        self::$logPath = $baseDir . DIRECTORY_SEPARATOR . 'logs' . DIRECTORY_SEPARATOR;
         self::$environment = $_ENV['ENVIRONMENT'] ?? 'development';
         self::$errorReportingEmail = $_ENV['ERROR_REPORTING_EMAIL'] ?? null;
         
@@ -190,6 +192,36 @@ class ErrorHandler {
                 unlink($file);
             }
         }
+    }
+    
+    /**
+     * لاگ درخواست‌های API
+     */
+    public static function logApiRequest(string $method, string $endpoint, array $data = []): void {
+        $logDir = self::ensureLogDir();
+        $file = $logDir . 'api_' . date('Y-m-d') . '.log';
+        $timestamp = '[' . date('H:i:s') . ']';
+        $ip = self::getClientIP();
+        $logMessage = $timestamp . " {$method} {$endpoint} from {$ip}" . PHP_EOL;
+        if (!empty($data)) {
+            $logMessage .= '  Data: ' . json_encode($data, JSON_UNESCAPED_UNICODE) . PHP_EOL;
+        }
+        file_put_contents($file, $logMessage, FILE_APPEND | LOCK_EX);
+    }
+    
+    /**
+     * اطمینان از وجود دایرکتوری لاگ‌ها
+     */
+    private static function ensureLogDir(): string {
+        if (!isset(self::$logPath)) {
+            $baseDir = dirname(__DIR__);
+            self::$logPath = $baseDir . DIRECTORY_SEPARATOR . 'logs' . DIRECTORY_SEPARATOR;
+        }
+        
+        if (!is_dir(self::$logPath)) {
+            mkdir(self::$logPath, 0755, true);
+        }
+        return self::$logPath;
     }
     
     /**

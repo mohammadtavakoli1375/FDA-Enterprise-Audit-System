@@ -1,0 +1,9 @@
+[2025-09-08 23:28:40] User authenticated successfully: admin
+[2025-09-08 23:35:34] User authenticated successfully: admin
+[2025-09-09 00:30:27] User authenticated successfully: citizen
+[2025-09-09 00:30:40] User authenticated successfully: citizen
+[2025-09-09 00:30:40] User authenticated successfully: citizen
+[2025-09-09 00:30:52] User authenticated successfully: citizen
+[2025-09-09 00:32:04] User authenticated successfully: citizen
+[2025-09-09 00:32:04] User authenticated successfully: citizen
+[2025-09-09 00:41:52] Invalid JWT token: null

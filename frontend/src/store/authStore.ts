@@ -8,7 +8,7 @@ interface AuthState {
   isAuthenticated: boolean
   isLoading: boolean
   error: string | null
-  login: (cred: { username: string; password: string }) => Promise<boolean>
+  login: (cred: { login: string; password: string }) => Promise<boolean>
   logout: () => void
   initializeAuth: () => void
   clearError: () => void     // ← اضافه شد
@@ -27,7 +27,9 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true, error: null })   // ← ابتدا خطا را پاک کن
         try {
           const { token, user } = await authService.login(cred)
-          localStorage.setItem('auth_token', token)
+          if (token) {
+            localStorage.setItem('auth_token', token)
+          }
           set({ token, user, isAuthenticated: true })
           return true
         } catch (e: any) {
@@ -46,33 +48,25 @@ export const useAuthStore = create<AuthState>()(
       },
 
       initializeAuth() {
-        const token = localStorage.getItem('auth_token')
+        // بررسی وجود اطلاعات کاربر در localStorage
+        const storedAuth = localStorage.getItem('auth')
         
-        if (token) {
+        if (storedAuth) {
           try {
-            // بررسی انقضای توکن
-            const payload = JSON.parse(atob(token.split('.')[1]))
-            const isExpired = payload.exp && Date.now() >= payload.exp * 1000
-            
-            if (isExpired) {
-              // توکن منقضی شده - پاک کردن
-              localStorage.removeItem('auth_token')
-              set({ token: null, user: null, isAuthenticated: false })
+            const authData = JSON.parse(storedAuth)
+            if (authData.state && authData.state.user && authData.state.isAuthenticated) {
+              // بازیابی اطلاعات کاربر از localStorage
+              set({ 
+                user: authData.state.user, 
+                token: authData.state.token, 
+                isAuthenticated: true 
+              })
             } else {
-              // توکن معتبر - بازیابی اطلاعات کاربر
-              const user = {
-                id: payload.user_id,
-                username: payload.username,
-                email: payload.email,
-                role: payload.role,
-                first_name: payload.first_name,
-                last_name: payload.last_name
-              }
-              set({ token, user, isAuthenticated: true })
+              set({ token: null, user: null, isAuthenticated: false })
             }
           } catch (error) {
-            // توکن نامعتبر - پاک کردن
-            localStorage.removeItem('auth_token')
+            // داده نامعتبر - پاک کردن
+            localStorage.removeItem('auth')
             set({ token: null, user: null, isAuthenticated: false })
           }
         } else {

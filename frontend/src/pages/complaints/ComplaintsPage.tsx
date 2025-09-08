@@ -50,10 +50,10 @@ const ComplaintsPage: React.FC = () => {
     // برای کاربران عادی فقط شکایات خودشان را نمایش بده
     const matchesUser = user?.role === 'user' ? complaint.user_id === user.user_id : true
     
-    const matchesSearch = complaint.complainant_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         complaint.complaint_code.includes(searchTerm) ||
-                         complaint.subject.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         complaint.pharmacy_name.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesSearch = (complaint.complainant_name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+                         (complaint.complaint_code || '').includes(searchTerm) ||
+                         (complaint.subject?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+                         (complaint.pharmacy_name?.toLowerCase() || '').includes(searchTerm.toLowerCase())
     const matchesStatus = statusFilter === 'all' || complaint.status === statusFilter
     const matchesPriority = priorityFilter === 'all' || complaint.priority === priorityFilter
     return matchesUser && matchesSearch && matchesStatus && matchesPriority
