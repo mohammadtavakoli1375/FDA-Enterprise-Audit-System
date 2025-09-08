@@ -13,23 +13,17 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import {
   Calendar,
-  Clock,
-  MapPin,
-  Upload,
   User,
   Phone,
   Mail,
-  AlertTriangle,
   Save,
   Send,
   Eye,
   EyeOff,
   Building,
-  Pill,
   FileText,
   Bell
 } from 'lucide-react';
-import { useAuthStore } from '@/store/authStore';
 import { getCitizenAPIVersion } from '@/utils/featureFlags';
 
 // Form data interface
@@ -56,9 +50,9 @@ interface ComplaintFormData {
   location_lng?: number;
   
   // Contact information
-  contact_name?: string;
-  contact_phone?: string;
-  contact_email?: string;
+  contact_name?: string | undefined;
+  contact_phone?: string | undefined;
+  contact_email?: string | undefined;
   is_anonymous: boolean;
   
   // Submission details
@@ -89,13 +83,13 @@ const validationSchema = yup.object({
   priority: yup.string().oneOf(['normal', 'urgent', 'critical']).required(),
   contact_name: yup.string().when('is_anonymous', {
     is: false,
-    then: (schema) => schema.required('نام تماس الزامی است'),
-    otherwise: (schema) => schema.optional()
+    then: (schema: yup.StringSchema) => schema.required('نام تماس الزامی است'),
+    otherwise: (schema: yup.StringSchema) => schema.optional()
   }),
   contact_phone: yup.string().when('is_anonymous', {
     is: false,
-    then: (schema) => schema.matches(/^[0-9+\-\s()]+$/, 'فرمت شماره تماس صحیح نیست'),
-    otherwise: (schema) => schema.optional()
+    then: (schema: yup.StringSchema) => schema.matches(/^[0-9+\-\s()]+$/, 'فرمت شماره تماس صحیح نیست'),
+    otherwise: (schema: yup.StringSchema) => schema.optional()
   }),
   contact_email: yup.string().email('فرمت ایمیل صحیح نیست').optional(),
   is_anonymous: yup.boolean().required(),
@@ -121,12 +115,12 @@ const severityLevels = [
   { value: 'high', label: 'بالا', color: 'text-red-600' }
 ];
 
-// Priority levels
-const priorityLevels = [
-  { value: 'normal', label: 'عادی' },
-  { value: 'urgent', label: 'فوری' },
-  { value: 'critical', label: 'بحرانی' }
-];
+// Priority levels (unused but kept for future use)
+// const priorityLevels = [
+//   { value: 'normal', label: 'عادی' },
+//   { value: 'urgent', label: 'فوری' },
+//   { value: 'critical', label: 'بحرانی' }
+// ];
 
 // Notification methods
 const notificationMethods = [
@@ -146,9 +140,8 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
   loading = false,
   initialData
 }) => {
-  const { user } = useAuthStore();
   const [showPreview, setShowPreview] = useState(false);
-  const [autoSaveEnabled, setAutoSaveEnabled] = useState(true);
+  const [autoSaveEnabled] = useState(true);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
   const [apiVersion, setApiVersion] = useState('v1');
   
@@ -160,7 +153,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
     getValues,
     formState: { errors, isDirty }
   } = useForm<ComplaintFormData>({
-    resolver: yupResolver(validationSchema),
+    resolver: yupResolver(validationSchema) as any,
     defaultValues: {
       severity: 'medium',
       priority: 'normal',
@@ -191,6 +184,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
       
       return () => clearTimeout(timer);
     }
+    return () => {}; // Always return cleanup function
   }, [watchedValues, autoSaveEnabled, isDirty, getValues]);
   
   // Load draft on mount
@@ -206,6 +200,11 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         console.error('Failed to load draft:', error);
       }
     }
+    
+    // Return cleanup function (optional)
+    return () => {
+      // Cleanup if needed
+    };
   }, [setValue, initialData]);
   
   const handleFormSubmit = async (data: ComplaintFormData, isDraft: boolean = false) => {
@@ -250,7 +249,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         )}
       </div>
       
-      <form onSubmit={handleSubmit((data) => handleFormSubmit(data, false))} className="space-y-8">
+      <form onSubmit={handleSubmit((data) => handleFormSubmit(data as ComplaintFormData, false))} className="space-y-8">
         {/* Basic Information */}
         <div className="bg-gray-50 p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">

@@ -15,7 +15,7 @@ import ComplaintFormV2 from '@/components/forms/ComplaintFormV2';
 import { useAuthStore } from '@/store/authStore';
 import { getCitizenAPIVersion } from '@/utils/featureFlags';
 
-interface ComplaintFormData {
+interface ComplaintFormDataV2 {
   title: string;
   category: string;
   description: string;
@@ -27,9 +27,9 @@ interface ComplaintFormData {
   priority: 'normal' | 'urgent' | 'critical';
   location_lat?: number;
   location_lng?: number;
-  contact_name?: string;
-  contact_phone?: string;
-  contact_email?: string;
+  contact_name?: string | undefined;
+  contact_phone?: string | undefined;
+  contact_email?: string | undefined;
   is_anonymous: boolean;
   submit_type: 'normal' | 'urgent';
   drug_name?: string;
@@ -55,7 +55,7 @@ const ComplaintNewV2: React.FC = () => {
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
   const [isDraftSaved, setIsDraftSaved] = useState(false);
   
-  const handleSubmit = async (data: ComplaintFormData, isDraft: boolean = false) => {
+  const handleSubmit = async (data: ComplaintFormDataV2, isDraft: boolean = false) => {
     setLoading(true);
     
     try {

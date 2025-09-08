@@ -50,6 +50,154 @@ class FileForensics {
             // Perform forensic analysis
             $forensicData = $this->performForensicAnalysis($filePath, $file);
             
+            // Store file metadata
+            $metadata = [
+                'original_name' => $file['name'],
+                'stored_name' => $fileInfo['filename'],
+                'file_path' => 'uploads/' . $fileInfo['filename'],
+                'file_size' => $file['size'],
+                'file_type' => $file['type'],
+                'upload_date' => date('c'),
+                'user_id' => $userId,
+                'related_type' => $relatedType,
+                'related_id' => $relatedId,
+                'forensic_data' => $forensicData
+            ];
+            
+            return [
+                'success' => true,
+                'data' => $metadata
+            ];
+            
+        } catch (Exception $e) {
+            error_log('FileForensics upload error: ' . $e->getMessage());
+            return ['success' => false, 'errors' => ['system' => 'خطای سیستم در آپلود فایل']];
+        }
+    }
+    
+    /**
+     * Process file with forensic analysis (for API v2)
+     */
+    public function processFile($tmpPath, $originalName, $context = []) {
+        try {
+            // Generate file hash
+            $hash = hash_file('sha256', $tmpPath);
+            
+            // Get file info
+            $fileInfo = [
+                'size' => filesize($tmpPath),
+                'type' => mime_content_type($tmpPath),
+                'hash' => $hash,
+                'original_name' => $originalName
+            ];
+            
+            // Perform security checks
+            $securityCheck = $this->performSecurityCheck($tmpPath, $fileInfo);
+            
+            // Generate forensic signature
+            $signature = $this->generateForensicSignature($fileInfo, $context);
+            
+            return [
+                'hash' => $hash,
+                'signature' => $signature,
+                'security_check' => $securityCheck,
+                'file_info' => $fileInfo,
+                'qr_code' => $this->generateQRCode($hash),
+                'watermark' => $this->generateWatermark($context)
+            ];
+            
+        } catch (Exception $e) {
+            error_log('FileForensics process error: ' . $e->getMessage());
+            throw new Exception('File processing failed: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Perform security check on file
+     */
+    private function performSecurityCheck($filePath, $fileInfo) {
+        $checks = [
+            'virus_scan' => $this->performVirusScan($filePath),
+            'content_validation' => $this->validateFileContent($filePath, $fileInfo['type']),
+            'size_check' => $fileInfo['size'] <= $this->maxFileSize,
+            'type_check' => in_array($fileInfo['type'], $this->allowedTypes)
+        ];
+        
+        $checks['passed'] = array_reduce($checks, function($carry, $check) {
+            return $carry && $check;
+        }, true);
+        
+        return $checks;
+    }
+    
+    /**
+     * Generate forensic signature
+     */
+    private function generateForensicSignature($fileInfo, $context) {
+        $data = [
+            'hash' => $fileInfo['hash'],
+            'size' => $fileInfo['size'],
+            'type' => $fileInfo['type'],
+            'timestamp' => time(),
+            'context' => $context
+        ];
+        
+        return hash('sha256', json_encode($data));
+    }
+    
+    /**
+     * Generate QR code for file tracking
+     */
+    private function generateQRCode($hash) {
+        // Simple QR code data - in production, use proper QR library
+        return 'QR:' . substr($hash, 0, 16);
+    }
+    
+    /**
+     * Generate watermark data
+     */
+    private function generateWatermark($context) {
+        return [
+            'timestamp' => date('c'),
+            'source' => 'FDA-System-v2',
+            'context' => $context['complaint_id'] ?? 'unknown'
+        ];
+    }
+    
+    /**
+     * Perform virus scan (placeholder)
+     */
+    private function performVirusScan($filePath) {
+        // In production, integrate with actual antivirus
+        return true;
+    }
+    
+    /**
+     * Validate file content
+     */
+    private function validateFileContent($filePath, $mimeType) {
+        // Basic content validation
+        if (strpos($mimeType, 'image/') === 0) {
+            return $this->validateImageFile($filePath);
+        }
+        
+        return true;
+    }
+    
+    /**
+     * Validate image file
+     */
+    private function validateImageFile($filePath) {
+        $imageInfo = getimagesize($filePath);
+        return $imageInfo !== false;
+    }
+    
+    /**
+     * Perform forensic analysis
+     */
+    private function performForensicAnalysis($filePath, $fileData) {
+            $forensicData = $this->performForensicAnalysis($filePath, $file);
+            
             // Generate digital signature
             $signature = $this->generateDigitalSignature($filePath, $userId);
             

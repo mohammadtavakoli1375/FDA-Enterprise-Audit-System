@@ -16,7 +16,7 @@
     "coverage": "vitest --coverage"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.3.2",
+    "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-alert-dialog": "^1.0.5",
     "@radix-ui/react-avatar": "^1.0.4",
     "@radix-ui/react-checkbox": "^1.0.4",
@@ -52,6 +52,7 @@
     "tailwind-merge": "^2.0.0",
     "tailwindcss-animate": "^1.0.7",
     "workbox-window": "^7.0.0",
+    "yup": "^1.7.0",
     "zod": "^3.22.4",
     "zustand": "^4.4.7"
   },
