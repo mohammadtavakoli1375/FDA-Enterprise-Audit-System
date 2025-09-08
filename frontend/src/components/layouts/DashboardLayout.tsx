@@ -1,5 +1,5 @@
 import React from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { Home, Building, ClipboardList, MessageSquare, Plus, Users, BarChart3, LogOut, User } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 
@@ -23,6 +23,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
   // تعریف منوها بر اساس نقش کاربر
   const getNavigationItems = () => {
+    // اگر کاربر citizen است، به پنل citizen هدایت شود
+    if (user?.role === 'citizen') {
+      return [
+        { path: '/citizen/complaints/new', label: 'ثبت شکایت', icon: Plus, roles: ['citizen'] },
+        { path: '/citizen/complaints/track', label: 'رهگیری شکایات', icon: MessageSquare, roles: ['citizen'] },
+      ]
+    }
+
     const baseItems = [
       { path: '/dashboard', label: 'داشبورد', icon: Home, roles: ['admin', 'inspector', 'user'] },
     ]
@@ -39,8 +47,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       { path: '/complaints', label: 'شکایات', icon: MessageSquare, roles: ['admin', 'inspector', 'user'] },
     ]
 
+    // اگر user وجود ندارد یا role نامعتبر است، تمام منوها را نمایش بده
+    if (!user || !user.role) {
+      return [...baseItems, ...roleBasedItems]
+    }
+
     return [...baseItems, ...roleBasedItems].filter(item => 
-      item.roles.includes(user?.role || '')
+      item.roles.includes(user.role)
     )
   }
 
@@ -50,15 +63,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
     <div className="min-h-screen bg-background">
       <div className="flex">
         {/* Desktop Sidebar */}
-        <div className="hidden lg:block w-64 bg-card border-r border-border p-4">
+        <div className="w-64 bg-card border-r border-border p-4">
           <h2 className="text-lg font-semibold mb-4">منوی اصلی</h2>
           <nav className="space-y-2">
             {navigationItems.map((item) => {
               const Icon = item.icon
               return (
-                <a
+                <Link
                   key={item.path}
-                  href={item.path}
+                  to={item.path}
                   className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
                     isActive(item.path)
                       ? 'bg-primary text-primary-foreground'
@@ -67,7 +80,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                 >
                   <Icon className="h-5 w-5" />
                   <span>{item.label}</span>
-                </a>
+                </Link>
               )
             })}
           </nav>
@@ -106,14 +119,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       </div>
 
       {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border">
+      <div className="hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border">
         <nav className="flex justify-around items-center py-2">
           {navigationItems.slice(0, 4).map((item) => {
             const Icon = item.icon
             return (
-              <a
+              <Link
                 key={item.path}
-                href={item.path}
+                to={item.path}
                 className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-0 flex-1 ${
                   isActive(item.path)
                     ? 'text-primary'
@@ -122,7 +135,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               >
                 <Icon className="h-5 w-5" />
                 <span className="text-xs font-medium truncate">{item.label}</span>
-              </a>
+              </Link>
             )
           })}
         </nav>

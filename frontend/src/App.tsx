@@ -66,6 +66,28 @@ const queryClient = new QueryClient({
   },
 })
 
+// Citizen Redirect Component
+const CitizenRedirect: React.FC = () => {
+  const { user, isAuthenticated } = useAuthStore()
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
+  
+  if (user?.role === 'citizen') {
+    return <Navigate to="/citizen/complaints/new" replace />
+  }
+  
+  // For other roles, show dashboard
+  return (
+    <DashboardLayout>
+      <PageTransition>
+        <DashboardPage />
+      </PageTransition>
+    </DashboardLayout>
+  )
+}
+
 
 
 // Page Transition Component
@@ -125,6 +147,9 @@ function App() {
                   {/* Public Routes */}
                   <Route path="/" element={<Navigate to="/dashboard" replace />} />
                   
+                  {/* Redirect citizen users to their panel */}
+                  <Route path="/dashboard" element={<CitizenRedirect />} />
+                  
                   <Route element={<PublicRoute />}>
                     <Route path="/login" element={
                       <AuthLayout>
@@ -152,16 +177,7 @@ function App() {
                     </AuthLayout>
                   } />
                   
-                  {/* Protected Routes */}
-                  <Route element={<ProtectedRoute />}>
-                    <Route path="/dashboard" element={
-                      <DashboardLayout>
-                        <PageTransition>
-                          <DashboardPage />
-                        </PageTransition>
-                      </DashboardLayout>
-                    } />
-                  </Route>
+                  {/* Protected Routes - Dashboard handled by CitizenRedirect */}
                   
                   {/* Pharmacies - View access for admin and inspector only */}
                   <Route element={<ProtectedRoute roles={['admin', 'inspector']} />}>
