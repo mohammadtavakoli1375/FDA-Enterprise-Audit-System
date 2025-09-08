@@ -11,6 +11,7 @@
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/JsonDatabase.php';
 require_once __DIR__ . '/../utils/Tracking.php';
+require_once __DIR__ . '/../utils/NotificationSystemV2.php';
 
 class ComplaintV2 {
     private $db;
@@ -109,6 +110,14 @@ class ComplaintV2 {
         $complaints[] = $complaint;
         $this->db->write('complaints_v2', $complaints);
         
+        // Send notification
+        try {
+            $notificationSystem = new NotificationSystemV2();
+            $notificationSystem->sendComplaintNotification($complaint, 'created');
+        } catch (Exception $e) {
+            error_log('Failed to send complaint notification: ' . $e->getMessage());
+        }
+        
         return [
             'id' => $complaintId,
             'tracking_code' => $trackingCode,
@@ -184,6 +193,14 @@ class ComplaintV2 {
         
         // Save changes
         $this->db->write('complaints_v2', $complaints);
+        
+        // Send notification
+        try {
+            $notificationSystem = new NotificationSystemV2();
+            $notificationSystem->sendComplaintNotification($complaint, 'updated');
+        } catch (Exception $e) {
+            error_log('Failed to send complaint update notification: ' . $e->getMessage());
+        }
         
         return true;
     }
