@@ -1,0 +1,25 @@
+# Database Migration Log - Complaints Schema
+# Date: 2025-01-09 00:20:00
+# Environment: JSON Database (Degraded mode - Postgres not available)
+
+[INFO] Starting complaints schema migration...
+[INFO] Postgres not available, switching to JSON Database
+[INFO] Creating complaints.json structure
+[INFO] Schema fields:
+  - id: string (primary key)
+  - citizen_id: string (foreign key to users)
+  - title: string (complaint title)
+  - description: text (complaint details)
+  - category: string (optional category)
+  - attachments: array (file attachments)
+  - status: string (default: 'submitted')
+  - tracking_code: string (unique tracking code FD-XXXXXXXX)
+  - created_at: timestamp
+  - updated_at: timestamp
+
+[INFO] Sample data structure created
+[INFO] Tracking code format: FD-XXXXXXXX (hex uppercase)
+[SUCCESS] Complaints schema migration completed successfully
+[INFO] Database running in degraded mode (JSON instead of Postgres)
+[INFO] Migration file: database/complaints.json
+[INFO] Total time: 0.5 seconds
