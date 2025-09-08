@@ -8,6 +8,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuthStore } from '@/store/authStore'
 import { useThemeStore } from '@/store/themeStore'
 
+// Utils
+import { useCitizenFormV2 } from '@/utils/featureFlags'
+
 // Components
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
@@ -47,6 +50,7 @@ const ForbiddenPage = React.lazy(() => import('@/pages/ForbiddenPage'))
 // Citizen Components
 const CitizenLayout = React.lazy(() => import('@/views/citizen/Layout'))
 const ComplaintNew = React.lazy(() => import('@/views/citizen/ComplaintNew'))
+const ComplaintNewV2 = React.lazy(() => import('@/views/citizen/ComplaintNewV2'))
 const ComplaintTrack = React.lazy(() => import('@/views/citizen/ComplaintTrack'))
 
 // Create React Query client
@@ -69,13 +73,21 @@ const queryClient = new QueryClient({
 // Citizen Redirect Component
 const CitizenRedirect: React.FC = () => {
   const { user, isAuthenticated } = useAuthStore()
+  const { enabled: useV2Form, loading: featureFlagLoading } = useCitizenFormV2(user?.id || '')
   
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />
   }
   
   if (user?.role === 'citizen') {
-    return <Navigate to="/citizen/complaints/new" replace />
+    // Show loading while checking feature flags
+    if (featureFlagLoading) {
+      return <LoadingSpinner />
+    }
+    
+    // Redirect to appropriate form version
+    const targetPath = useV2Form ? '/citizen/complaints/new-v2' : '/citizen/complaints/new'
+    return <Navigate to={targetPath} replace />
   }
   
   // For other roles, show dashboard
@@ -308,6 +320,11 @@ function App() {
                       <Route path="complaints/new" element={
                         <PageTransition>
                           <ComplaintNew />
+                        </PageTransition>
+                      } />
+                      <Route path="complaints/new-v2" element={
+                        <PageTransition>
+                          <ComplaintNewV2 />
                         </PageTransition>
                       } />
                       <Route path="complaints/track" element={
