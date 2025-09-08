@@ -13,7 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 require_once '../../backend/config.php';
 require_once '../../backend/models/User.php';
-require_once '../../backend/middleware/Auth.php';
+require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../../backend/utils/RBACManager.php';
 require_once '../../backend/utils/ErrorHandler.php';
 
 /**
@@ -22,8 +23,15 @@ require_once '../../backend/utils/ErrorHandler.php';
 
 try {
     // بررسی احراز هویت
-    $auth = new Auth();
-    $user = $auth->authenticate();
+    $user = AuthMiddleware::authenticate();
+    
+    // RBAC check: only admin can access users
+    $rbac = new RBACManager();
+    if (!$rbac->checkUserPermission($user, 'users.view')) {
+        http_response_code(403);
+        echo json_encode(['ok' => false, 'error' => 'ACCESS_DENIED']);
+        exit;
+    }
     
     if (!$user) {
         http_response_code(401);
