@@ -30,14 +30,7 @@ ini_set('upload_max_filesize', $_ENV['PHP_UPLOAD_MAX_FILESIZE'] ?? '50M');
 ini_set('post_max_size', $_ENV['PHP_POST_MAX_SIZE'] ?? '50M');
 ini_set('max_file_uploads', $_ENV['PHP_MAX_FILE_UPLOADS'] ?? '20');
 
-// Session configuration
-ini_set('session.cookie_httponly', 1);
-ini_set('session.cookie_secure', $_ENV['APP_ENV'] === 'production' ? 1 : 0);
-ini_set('session.cookie_samesite', 'Strict');
-ini_set('session.use_strict_mode', 1);
-ini_set('session.gc_maxlifetime', $_ENV['SESSION_LIFETIME'] ?? 7200);
-
-// Load environment variables
+// Load environment variables first
 if (file_exists(__DIR__ . '/../.env')) {
     $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
@@ -50,12 +43,6 @@ if (file_exists(__DIR__ . '/../.env')) {
             $name = trim($name);
             $value = trim($value);
             
-            // Remove quotes if present
-            if ((substr($value, 0, 1) === '"' && substr($value, -1) === '"') ||
-                (substr($value, 0, 1) === "'" && substr($value, -1) === "'")) {
-                $value = substr($value, 1, -1);
-            }
-            
             if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
                 putenv(sprintf('%s=%s', $name, $value));
                 $_ENV[$name] = $value;
@@ -64,6 +51,15 @@ if (file_exists(__DIR__ . '/../.env')) {
         }
     }
 }
+
+// Session configuration
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', ($_ENV['APP_ENV'] ?? 'development') === 'production' ? 1 : 0);
+ini_set('session.cookie_samesite', 'Strict');
+ini_set('session.use_strict_mode', 1);
+ini_set('session.gc_maxlifetime', $_ENV['SESSION_LIFETIME'] ?? 7200);
+
+// Environment variables already loaded above
 
 // Application constants
 define('APP_NAME', $_ENV['APP_NAME'] ?? 'FDA Audit System');
@@ -80,9 +76,13 @@ if (!defined('JWT_ALGORITHM')) { define('JWT_ALGORITHM', $_ENV['JWT_ALGORITHM'] 
 if (!defined('JWT_EXPIRE')) { define('JWT_EXPIRE', $_ENV['JWT_EXPIRE'] ?? 3600); } // 1 hour
 if (!defined('JWT_EXPIRY')) { define('JWT_EXPIRY', $_ENV['JWT_EXPIRY'] ?? 3600); } // 1 hour (legacy)
 if (!defined('JWT_REFRESH_EXPIRY')) { define('JWT_REFRESH_EXPIRY', $_ENV['JWT_REFRESH_EXPIRY'] ?? 604800); } // 7 days
+if (!defined('ACCESS_TTL')) { define('ACCESS_TTL', $_ENV['ACCESS_TTL'] ?? 900); } // 15 minutes
+if (!defined('REFRESH_TTL')) { define('REFRESH_TTL', $_ENV['REFRESH_TTL'] ?? 1209600); } // 14 days
 
 define('ENCRYPTION_KEY', $_ENV['ENCRYPTION_KEY'] ?? 'your-32-character-encryption-key!');
 define('HASH_ALGORITHM', $_ENV['HASH_ALGORITHM'] ?? 'sha256');
+if (!defined('DEBUG_MODE')) { define('DEBUG_MODE', $_ENV['DEBUG_MODE'] ?? false); }
+if (!defined('DEV_RBAC_RELAX')) { define('DEV_RBAC_RELAX', $_ENV['DEV_RBAC_RELAX'] ?? false); }
 define('PASSWORD_PEPPER', $_ENV['PASSWORD_PEPPER'] ?? 'your-password-pepper-string');
 
 // Rate limiting
@@ -96,14 +96,16 @@ define('UPLOAD_PATH', $_ENV['UPLOAD_PATH'] ?? __DIR__ . '/../uploads');
 define('UPLOAD_MAX_SIZE', $_ENV['UPLOAD_MAX_SIZE'] ?? 52428800); // 50MB
 define('UPLOAD_ALLOWED_TYPES', $_ENV['UPLOAD_ALLOWED_TYPES'] ?? 'jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,txt,csv');
 
-// Database path for JSON files
-$dbPath = $_ENV['DB_PATH'] ?? dirname(__DIR__) . '/database/';
+// Database path for JSON files (moved outside public for security)
+$dbPath = $_ENV['DB_PATH'] ?? dirname(dirname(__DIR__)) . '/database_secure/';
 // Ensure the path uses forward slashes and ends with a slash
 $dbPath = str_replace('\\', '/', $dbPath);
 if (substr($dbPath, -1) !== '/') {
     $dbPath .= '/';
 }
-define('DB_PATH', $dbPath);
+if (!defined('DB_PATH')) {
+    define('DB_PATH', $dbPath);
+}
 
 // Email configuration
 define('MAIL_HOST', $_ENV['MAIL_HOST'] ?? 'localhost');
@@ -114,11 +116,11 @@ define('MAIL_ENCRYPTION', $_ENV['MAIL_ENCRYPTION'] ?? 'tls');
 define('MAIL_FROM_ADDRESS', $_ENV['MAIL_FROM_ADDRESS'] ?? 'noreply@fda.gov.ir');
 define('MAIL_FROM_NAME', $_ENV['MAIL_FROM_NAME'] ?? 'FDA Audit System');
 
-// Load database configuration
-require_once __DIR__ . '/config/database.php';
-
-// Include legacy database connection for backward compatibility
-require_once __DIR__ . '/utils/db.php';
+// Load database configuration only if using PostgreSQL
+if (($_ENV['DB_TYPE'] ?? 'json') === 'postgresql') {
+    require_once __DIR__ . '/config/database.php';
+    require_once __DIR__ . '/utils/db.php';
+}
 
 // Initialize Error Handler
 require_once __DIR__ . '/utils/ErrorHandler.php';
@@ -131,7 +133,7 @@ header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-W
 header('Content-Type: application/json; charset=utf-8');
 
 // پاسخ به درخواست‌های OPTIONS
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }

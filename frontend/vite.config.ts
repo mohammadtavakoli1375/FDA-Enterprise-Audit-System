@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { visualizer } from 'rollup-plugin-visualizer'
 import path from 'path'
+import http from 'http'
 /// <reference types="vitest" />
 
 // https://vitejs.dev/config/
@@ -97,7 +98,26 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
-        secure: false
+        secure: false,
+        ws: false, // SSE, نه WebSocket
+        agent: new http.Agent({ keepAlive: true }),
+        timeout: 0, // هرگز timeout نکن (Node proxy)
+        proxyTimeout: 0, // idem
+        configure: (proxy) => {
+          // اتصال‌های طولانی را قطع نکند
+          proxy.on('proxyRes', (proxyRes) => {
+            // برای اطمینان از بدون-بافر بودن در برخی پروکسی‌ها
+            proxyRes.headers['x-accel-buffering'] = 'no';
+            proxyRes.headers['cache-control'] = 'no-cache, no-transform';
+            proxyRes.headers['connection'] = 'keep-alive';
+            
+            // حذف CORS wildcard برای جلوگیری از تداخل
+            const acao = proxyRes.headers['access-control-allow-origin'];
+            if (acao === '*') {
+              delete proxyRes.headers['access-control-allow-origin'];
+            }
+          });
+        }
       }
     }
   },

@@ -237,6 +237,14 @@ class RBACManager {
             return false;
         }
         
+        // Development RBAC Relaxation
+        if ($this->isDevRbacRelaxed() && $user['role'] === 'admin') {
+            // در محیط development، admin می‌تواند به مسیرهای citizen دسترسی داشته باشد
+            if (strpos($permission, 'citizen.') === 0 || $permission === 'notifications.sse') {
+                return true;
+            }
+        }
+        
         // Get user role permissions
         $rolePermissions = $this->getRolePermissions($user['role']);
         
@@ -253,6 +261,15 @@ class RBACManager {
         }
         
         return false;
+    }
+    
+    /**
+     * Check if development RBAC relaxation is enabled
+     */
+    private function isDevRbacRelaxed() {
+        return (defined('DEV_RBAC_RELAX') && DEV_RBAC_RELAX) || 
+               ($_ENV['DEV_RBAC_RELAX'] ?? false) === '1' || 
+               ($_ENV['DEV_RBAC_RELAX'] ?? false) === true;
     }
     
     /**

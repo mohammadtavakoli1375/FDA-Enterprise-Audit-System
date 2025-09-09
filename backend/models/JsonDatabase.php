@@ -108,9 +108,20 @@ class JsonDatabase {
      * پیدا کردن کاربر بر اساس login (email یا username)
      */
     public function getUserByLogin(string $login): ?array {
-        $users = $this->read('users');
         $login = strtolower($login);
         
+        // استفاده از index برای جستجوی سریع
+        $indexPath = $this->basePath . '/_index_users.json';
+        if (file_exists($indexPath)) {
+            $index = json_decode(file_get_contents($indexPath), true);
+            if (isset($index[$login])) {
+                $userId = $index[$login];
+                return $this->readWithLock('users', $userId);
+            }
+        }
+        
+        // Fallback: جستجوی کامل
+        $users = $this->read('users');
         foreach ($users as $user) {
             if (strtolower($user['email'] ?? '') === $login || 
                 strtolower($user['username'] ?? '') === $login) {
@@ -118,6 +129,33 @@ class JsonDatabase {
             }
         }
         
+        return null;
+    }
+    
+    /**
+     * خواندن با قفل فایل برای عملکرد بهتر
+     */
+    private function readWithLock($table, $id) {
+        $filePath = $this->getFilePath($table);
+        
+        if (!file_exists($filePath)) {
+            return null;
+        }
+        
+        $handle = fopen($filePath, 'r');
+        if (!$handle) {
+            return null;
+        }
+        
+        if (flock($handle, LOCK_SH)) {
+            $data = json_decode(fread($handle, filesize($filePath)), true);
+            flock($handle, LOCK_UN);
+            fclose($handle);
+            
+            return isset($data[$id]) ? $data[$id] : null;
+        }
+        
+        fclose($handle);
         return null;
     }
     

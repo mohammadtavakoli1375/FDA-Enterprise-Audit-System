@@ -3,3 +3,85 @@ Api Performance (FDA\Tests\Performance\ApiPerformance)
  [x] Database query performance
  [x] Memory usage
 
+Auth
+ [x] Login with valid credentials
+ [x] Login with invalid credentials
+ [ ] J w t token generation
+ [x] Password hashing
+ [x] User role validation
+ [x] Session security
+
+Auth Api (FDA\Tests\Integration\AuthApi)
+ [x] Login endpoint
+ [x] Login with invalid credentials
+ [x] Register endpoint
+ [x] Logout endpoint
+ [x] Refresh token endpoint
+ [ ] Rate limiting
+
+CAPAWorkflow (FDA\Tests\Feature\CAPAWorkflow)
+ [x] Complete capa workflow
+ [x] Capa rejection workflow
+ [x] Capa overdue notification
+ [x] Capa reporting
+
+Handshake
+ [ ] S s e handshake with valid token
+
+Pharmacy Api (FDA\Tests\Integration\PharmacyApi)
+ [x] Get all pharmacies
+ [x] Get pharmacy by id
+ [x] Get non existent pharmacy
+
+Poll
+ [ ] Polling endpoint basic flow
+ [x] Polling without authentication
+ [x] Polling with expired token
+
+RBAC
+ [x] Citizen has only complaint permissions
+ [x] Citizen cannot access other routes
+ [x] Inspector has complaint update status
+ [x] Admin has all permissions
+
+Rate Limit
+ [x] Basic rate limit logic
+ [x] Rate limit exceeded
+ [x] Window expiration
+ [x] Login rate limit key
+ [x] Api rate limit key
+ [x] Rate limit headers
+ [x] Rate limit response
+ [ ] A p cu fallback
+ [x] Rate limit configuration
+ [x] Rate limit integration
+
+Refresh Token
+ [ ] Login refresh rotation logout
+
+User
+ [x] Basic assertion
+ [x] User login
+ [x] Array operations
+ [x] String operations
+ [x] Password validation
+ [x] User roles
+ [x] Email validation
+ [x] Phone validation
+
+User Scenarios
+ [x] Create complaint scenario
+ [x] View complaints list scenario
+ [x] Track complaint scenario
+ [x] Complete user journey
+
+Validation
+ [x] Email validation
+ [x] Phone validation
+ [ ] Password strength validation
+ [ ] Input sanitization
+ [x] Required field validation
+ [x] String length validation
+ [x] Complaint validation
+ [x] Input validator integration
+

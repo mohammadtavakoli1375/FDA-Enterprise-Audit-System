@@ -1,5 +1,16 @@
 {
   "dependencies": {
     "moment-jalaali": "^0.10.4"
+  },
+  "scripts": {
+    "artifacts": "if not exist artifacts mkdir artifacts && if not exist logs mkdir logs",
+    "wait:http": "node scripts/wait-for-http.js",
+    "puppeteer:login": "node tests/login.puppeteer.js",
+    "puppeteer:test": "jest tests/puppeteer-login.test.js",
+    "dev:sse-test": "node scripts/sse-test.js"
+  },
+  "devDependencies": {
+    "cross-fetch": "^4.1.0",
+    "puppeteer": "^24.19.0"
   }
 }

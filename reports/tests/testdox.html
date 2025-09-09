@@ -57,5 +57,99 @@
             <li class="success">Database query performance</li>
             <li class="success">Memory usage</li>
         </ul>
+        <h2>Auth</h2>
+        <ul>
+            <li class="success">Login with valid credentials</li>
+            <li class="success">Login with invalid credentials</li>
+            <li class="defect">J w t token generation</li>
+            <li class="success">Password hashing</li>
+            <li class="success">User role validation</li>
+            <li class="success">Session security</li>
+        </ul>
+        <h2>Auth Api (FDA\Tests\Integration\AuthApi)</h2>
+        <ul>
+            <li class="success">Login endpoint</li>
+            <li class="success">Login with invalid credentials</li>
+            <li class="success">Register endpoint</li>
+            <li class="success">Logout endpoint</li>
+            <li class="success">Refresh token endpoint</li>
+            <li class="defect">Rate limiting</li>
+        </ul>
+        <h2>CAPAWorkflow (FDA\Tests\Feature\CAPAWorkflow)</h2>
+        <ul>
+            <li class="success">Complete capa workflow</li>
+            <li class="success">Capa rejection workflow</li>
+            <li class="success">Capa overdue notification</li>
+            <li class="success">Capa reporting</li>
+        </ul>
+        <h2>Handshake</h2>
+        <ul>
+            <li class="defect">S s e handshake with valid token</li>
+        </ul>
+        <h2>Pharmacy Api (FDA\Tests\Integration\PharmacyApi)</h2>
+        <ul>
+            <li class="success">Get all pharmacies</li>
+            <li class="success">Get pharmacy by id</li>
+            <li class="success">Get non existent pharmacy</li>
+        </ul>
+        <h2>Poll</h2>
+        <ul>
+            <li class="defect">Polling endpoint basic flow</li>
+            <li class="success">Polling without authentication</li>
+            <li class="success">Polling with expired token</li>
+        </ul>
+        <h2>RBAC</h2>
+        <ul>
+            <li class="success">Citizen has only complaint permissions</li>
+            <li class="success">Citizen cannot access other routes</li>
+            <li class="success">Inspector has complaint update status</li>
+            <li class="success">Admin has all permissions</li>
+        </ul>
+        <h2>Rate Limit</h2>
+        <ul>
+            <li class="success">Basic rate limit logic</li>
+            <li class="success">Rate limit exceeded</li>
+            <li class="success">Window expiration</li>
+            <li class="success">Login rate limit key</li>
+            <li class="success">Api rate limit key</li>
+            <li class="success">Rate limit headers</li>
+            <li class="success">Rate limit response</li>
+            <li class="defect">A p cu fallback</li>
+            <li class="success">Rate limit configuration</li>
+            <li class="success">Rate limit integration</li>
+        </ul>
+        <h2>Refresh Token</h2>
+        <ul>
+            <li class="defect">Login refresh rotation logout</li>
+        </ul>
+        <h2>User</h2>
+        <ul>
+            <li class="success">Basic assertion</li>
+            <li class="success">User login</li>
+            <li class="success">Array operations</li>
+            <li class="success">String operations</li>
+            <li class="success">Password validation</li>
+            <li class="success">User roles</li>
+            <li class="success">Email validation</li>
+            <li class="success">Phone validation</li>
+        </ul>
+        <h2>User Scenarios</h2>
+        <ul>
+            <li class="success">Create complaint scenario</li>
+            <li class="success">View complaints list scenario</li>
+            <li class="success">Track complaint scenario</li>
+            <li class="success">Complete user journey</li>
+        </ul>
+        <h2>Validation</h2>
+        <ul>
+            <li class="success">Email validation</li>
+            <li class="success">Phone validation</li>
+            <li class="defect">Password strength validation</li>
+            <li class="defect">Input sanitization</li>
+            <li class="success">Required field validation</li>
+            <li class="success">String length validation</li>
+            <li class="success">Complaint validation</li>
+            <li class="success">Input validator integration</li>
+        </ul>
     </body>
 </html>

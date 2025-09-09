@@ -43,9 +43,11 @@
 
 #### 🔐 **امنیت پیشرفته**
 - احراز هویت دو مرحله‌ای (MFA)
-- مدیریت جلسات امن
+- مدیریت جلسات امن با JWT + Cookie
 - سیاست رمز عبور قوی
 - لاگ‌گیری کامل فعالیت‌ها
+- Rate Limiting و CSRF Protection
+- Cookie Security: HttpOnly + Secure + SameSite
 
 #### ⚡ **عملکرد و مقیاس‌پذیری**
 - معماری مایکروسرویس
@@ -532,6 +534,87 @@ php build.php
 ## لایسنس
 
 MIT License - جزئیات در فایل [LICENSE](LICENSE)
+
+## 🔐 Authentication & Security
+
+### Cookie-Based Authentication
+
+سیستم از ترکیب JWT و Cookie برای احراز هویت استفاده می‌کند:
+
+#### Development Environment:
+```php
+$cookieOptions = [
+    'httponly' => true,     // جلوگیری از دسترسی JavaScript
+    'secure' => false,      // HTTP در development
+    'samesite' => 'Lax',    // CSRF protection سطح متوسط
+    'path' => '/',
+    'domain' => ''
+];
+```
+
+#### Production Environment:
+```php
+$cookieOptions = [
+    'httponly' => true,     // جلوگیری از دسترسی JavaScript
+    'secure' => true,       // HTTPS اجباری
+    'samesite' => 'Strict', // CSRF protection سطح بالا
+    'path' => '/',
+    'domain' => 'fda.gov.ir'
+];
+```
+
+### Bearer Token Alternative
+
+برای API clients که نمی‌توانند از Cookie استفاده کنند:
+
+```javascript
+// Frontend API calls
+axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+// یا در header درخواست
+fetch('/api/endpoint', {
+    headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+    }
+});
+```
+
+### Security Headers
+
+تمام endpoints دارای security headers زیر هستند:
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `X-XSS-Protection: 1; mode=block`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Content-Security-Policy: ...`
+- `Strict-Transport-Security: ...` (فقط HTTPS)
+
+### Rate Limiting
+
+- **Login attempts:** 10 درخواست در 15 دقیقه
+- **API requests:** 100 درخواست در ساعت
+- **Password reset:** 5 درخواست در 5 دقیقه
+
+### CSRF Protection
+
+تمام state-changing requests (POST, PUT, DELETE) نیاز به CSRF token دارند:
+
+```javascript
+// دریافت CSRF token
+const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+// ارسال در header
+fetch('/api/endpoint', {
+    method: 'POST',
+    headers: {
+        'X-CSRF-Token': csrfToken,
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+});
+```
 
 ## پشتیبانی
 

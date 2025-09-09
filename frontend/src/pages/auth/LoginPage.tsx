@@ -19,11 +19,12 @@ const LoginPage: React.FC = () => {
   const location = useLocation()
   const from = (location.state as any)?.from?.pathname || '/dashboard'
 
-  const { login, isLoading, error, clearError } = useAuthStore(s => ({
+  const { login, isLoading, error, clearError, user } = useAuthStore(s => ({
     login: s.login,
     isLoading: s.isLoading,
     error: s.error,
     clearError: s.clearError,
+    user: s.user,
   }))
   
   const [showPassword, setShowPassword] = useState(false)
@@ -46,7 +47,31 @@ const LoginPage: React.FC = () => {
     const ok = await login(values)
     if (ok) {
       toast.success('ورود موفقیت‌آمیز')
-      navigate(from, { replace: true })
+      
+      // هدایت بر اساس نقش کاربر
+      const userRole = useAuthStore.getState().user?.role
+      let redirectPath = from
+      
+      if (from === '/dashboard') { // اگر redirect پیش‌فرض است
+        switch (userRole) {
+          case 'admin':
+            redirectPath = '/dashboard'
+            break
+          case 'citizen':
+            redirectPath = '/citizen/complaints/new-v2'
+            break
+          case 'inspector':
+            redirectPath = '/inspections'
+            break
+          case 'pharmacy_operator':
+            redirectPath = '/pharmacies'
+            break
+          default:
+            redirectPath = '/dashboard'
+        }
+      }
+      
+      navigate(redirectPath, { replace: true })
     } else {
       // نمایش خطا با toast
       toast.error(error ?? 'خطا در ورود به سیستم')

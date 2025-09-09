@@ -1,29 +1,33 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api', // یکدست با بک‌اند
+  baseURL: 'http://127.0.0.1:8000/api',
+  withCredentials: true, // استفاده از cookies
 })
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('auth_token')
-  if (token) {
-    config.headers = config.headers || {}
-    config.headers.Authorization = `Bearer ${token}`
-  }
-  return config
-})
-
-// Response interceptor برای مدیریت 401
+// Response interceptor برای مدیریت 401 و auto refresh
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (error.response?.status === 401) {
-      // پاک کردن token و redirect به لاگین
-      localStorage.removeItem('auth_token')
-      localStorage.removeItem('auth')
+    const originalRequest = error.config
+    
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true
       
-      if (!window.location.pathname.includes('/login')) {
-        window.location.href = '/login'
+      try {
+        // تلاش برای refresh token
+        await axios.post('http://127.0.0.1:8000/api/auth/refresh.php', {}, {
+          withCredentials: true
+        })
+        
+        // retry original request
+        return api(originalRequest)
+      } catch (refreshError) {
+        // refresh failed, redirect to login
+        if (!window.location.pathname.includes('/login')) {
+          window.location.href = '/auth/login'
+        }
+        return Promise.reject(refreshError)
       }
     }
     

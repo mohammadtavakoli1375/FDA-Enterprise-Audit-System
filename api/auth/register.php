@@ -1,185 +1,128 @@
 <?php
-require_once '../../backend/config.php';
-require_once '../../backend/models/User.php';
-require_once '../../backend/utils/JWT.php';
-require_once __DIR__ . '/../../backend/middleware/AuthMiddleware.php';
+declare(strict_types=1);
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: http://localhost:3000');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
 
-/**
- * API ثبت نام کاربر
- */
+require_once __DIR__ . '/../../backend/config.php';
+require_once __DIR__ . '/../../backend/models/JsonDatabase.php';
 
 // فقط درخواست POST مجاز است
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'متد درخواست مجاز نیست']);
+    echo json_encode(['ok' => false, 'message' => 'متد درخواست مجاز نیست']);
     exit;
 }
 
 try {
-    // محدودیت نرخ درخواست
-    AuthMiddleware::rateLimit(5, 300); // 5 درخواست در 5 دقیقه
-    
-    // دریافت داده‌های ورودی
-    $input = json_decode(file_get_contents('php://input'), true);
-    
-    if (!$input) {
-        $input = $_POST;
-    }
-    
-    // اعتبارسنجی ورودی‌ها
-    $rules = [
-        'first_name' => ['required' => true, 'type' => 'string', 'max_length' => 50],
-        'last_name' => ['required' => true, 'type' => 'string', 'max_length' => 50],
-        'username' => ['required' => true, 'type' => 'string', 'min_length' => 3, 'max_length' => 30],
-        'email' => ['required' => true, 'type' => 'email', 'max_length' => 100],
-        'password' => ['required' => true, 'type' => 'string', 'min_length' => 6],
-        'role' => ['required' => true, 'type' => 'string'],
-        'phone' => ['type' => 'string', 'max_length' => 15],
-        'national_id' => ['type' => 'string', 'max_length' => 10]
-    ];
-    
-    $errors = AuthMiddleware::validateInput($input, $rules);
-    
-    if (!empty($errors)) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'داده‌های ورودی نامعتبر',
-            'errors' => $errors
-        ]);
-        exit;
-    }
-    
-    // پاکسازی ورودی‌ها
-    $userData = [
-        'first_name' => AuthMiddleware::sanitizeInput($input['first_name']),
-        'last_name' => AuthMiddleware::sanitizeInput($input['last_name']),
-        'username' => AuthMiddleware::sanitizeInput($input['username']),
-        'email' => AuthMiddleware::sanitizeInput($input['email']),
-        'password' => $input['password'], // پسورد را پاکسازی نمی‌کنیم
-        'role' => AuthMiddleware::sanitizeInput($input['role']),
-        'phone' => isset($input['phone']) ? AuthMiddleware::sanitizeInput($input['phone']) : null,
-        'national_id' => isset($input['national_id']) ? AuthMiddleware::sanitizeInput($input['national_id']) : null
-    ];
-    
-    // بررسی نقش کاربری (فقط شهروند می‌تواند خودش ثبت نام کند)
-    if ($userData['role'] !== User::ROLE_CITIZEN) {
-        // بررسی دسترسی مدیر برای ایجاد سایر نقش‌ها
-        $currentUser = JWT::getCurrentUser();
-        if (!$currentUser || $currentUser['role'] !== User::ROLE_ADMIN) {
-            http_response_code(403);
-            echo json_encode([
-                'success' => false,
-                'message' => 'فقط مدیر می‌تواند کاربران با نقش‌های خاص ایجاد کند'
-            ]);
+    $raw = file_get_contents('php://input') ?: '';
+    // حذف BOM/NBSP/Whitespace نامرئی
+    $raw = preg_replace('/^\xEF\xBB\xBF/', '', $raw);
+    $raw = preg_replace('/\xC2\xA0/u', ' ', $raw); // NBSP → space
+    $json = json_decode(trim($raw), true, 512, JSON_THROW_ON_ERROR);
+
+    // اعتبارسنجی فیلدهای الزامی
+    $required_fields = ['first_name', 'last_name', 'username', 'email', 'password', 'phone', 'national_id'];
+    foreach ($required_fields as $field) {
+        if (empty($json[$field])) {
+            http_response_code(422);
+            echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => "فیلد {$field} الزامی است"]);
             exit;
         }
     }
-    
-    // اعتبارسنجی کد ملی (در صورت وجود)
-    if (!empty($userData['national_id']) && !validateNationalId($userData['national_id'])) {
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'کد ملی نامعتبر است'
-        ]);
+
+    $first_name = trim($json['first_name']);
+    $last_name = trim($json['last_name']);
+    $username = strtolower(trim($json['username']));
+    $email = strtolower(trim($json['email']));
+    $password = $json['password'];
+    $phone = trim($json['phone']);
+    $national_id = trim($json['national_id']);
+    $role = $json['role'] ?? 'citizen';
+
+    // اعتبارسنجی بیشتر
+    if (strlen($password) < 6) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'رمز عبور باید حداقل 6 کاراکتر باشد']);
+        exit;
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'فرمت ایمیل صحیح نیست']);
+        exit;
+    }
+
+    if (!preg_match('/^[a-zA-Z0-9_]+$/', $username)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'نام کاربری فقط می‌تواند شامل حروف انگلیسی، اعداد و _ باشد']);
+        exit;
+    }
+
+    if (!preg_match('/^[0-9]{10}$/', $national_id)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'کد ملی باید 10 رقم باشد']);
         exit;
     }
     
-    // ثبت کاربر
-    $userModel = new User();
-    $result = $userModel->register($userData);
+    $db = new JsonDatabase(DB_PATH);
     
-    if ($result['success']) {
-        // لاگ ثبت نام موفق
-        AuthMiddleware::logSecurityEvent('REGISTER_SUCCESS', [
-            'user_id' => $result['user']['id'],
-            'username' => $userData['username'],
-            'role' => $userData['role']
-        ]);
-        
-        // تولید JWT Token برای کاربر جدید
-        $tokenPayload = [
-            'user_id' => $result['user']['id'],
-            'username' => $result['user']['username'],
-            'email' => $result['user']['email'],
-            'role' => $result['user']['role'],
-            'first_name' => $result['user']['first_name'],
-            'last_name' => $result['user']['last_name']
-        ];
-        
-        $token = JWT::generate($tokenPayload);
-        
-        http_response_code(201);
-        echo json_encode([
-            'success' => true,
-            'message' => 'ثبت نام موفقیت‌آمیز',
-            'token' => $token,
-            'user' => $result['user'],
-            'expires_in' => JWT_EXPIRE
-        ]);
-        
-    } else {
-        // لاگ ثبت نام ناموفق
-        AuthMiddleware::logSecurityEvent('REGISTER_FAILED', [
-            'username' => $userData['username'],
-            'errors' => $result['errors']
-        ]);
-        
-        http_response_code(400);
-        echo json_encode([
-            'success' => false,
-            'message' => 'خطا در ثبت نام',
-            'errors' => $result['errors']
-        ]);
+    // بررسی تکراری بودن نام کاربری
+    $existing_user = $db->getUserByLogin($username);
+    if ($existing_user) {
+        http_response_code(409);
+        echo json_encode(['ok' => false, 'error' => 'USER_EXISTS', 'message' => 'نام کاربری قبلاً استفاده شده است']);
+        exit;
     }
-    
-} catch (Exception $e) {
-    // لاگ خطا
-    AuthMiddleware::logSecurityEvent('REGISTER_ERROR', [
-        'error' => $e->getMessage(),
-        'trace' => $e->getTraceAsString()
-    ]);
-    
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'خطای داخلی سرور'
-    ]);
-}
 
-/**
- * اعتبارسنجی کد ملی ایرانی
- */
-function validateNationalId($nationalId) {
-    if (!preg_match('/^[0-9]{10}$/', $nationalId)) {
-        return false;
+    // بررسی تکراری بودن ایمیل
+    $existing_email = $db->getUserByLogin($email);
+    if ($existing_email) {
+        http_response_code(409);
+        echo json_encode(['ok' => false, 'error' => 'EMAIL_EXISTS', 'message' => 'ایمیل قبلاً استفاده شده است']);
+        exit;
     }
-    
-    // بررسی کدهای نامعتبر
-    $invalidIds = [
-        '0000000000', '1111111111', '2222222222', '3333333333', '4444444444',
-        '5555555555', '6666666666', '7777777777', '8888888888', '9999999999'
+
+    // تولید ID یکتا
+    $user_id = $role . '_' . time() . '_' . rand(100, 999);
+
+    // ایجاد کاربر جدید
+    $new_user = [
+        'id' => $user_id,
+        'first_name' => $first_name,
+        'last_name' => $last_name,
+        'username' => $username,
+        'email' => $email,
+        'password' => password_hash($password, PASSWORD_DEFAULT),
+        'role' => $role,
+        'status' => 'active',
+        'phone' => $phone,
+        'national_id' => $national_id,
+        'last_login' => null,
+        'login_attempts' => 0,
+        'created_at' => date('Y-m-d H:i:s'),
+        'updated_at' => date('Y-m-d H:i:s')
     ];
-    
-    if (in_array($nationalId, $invalidIds)) {
-        return false;
-    }
-    
-    // محاسبه رقم کنترل
-    $sum = 0;
-    for ($i = 0; $i < 9; $i++) {
-        $sum += intval($nationalId[$i]) * (10 - $i);
-    }
-    
-    $remainder = $sum % 11;
-    $checkDigit = intval($nationalId[9]);
-    
-    if ($remainder < 2) {
-        return $checkDigit === $remainder;
-    } else {
-        return $checkDigit === (11 - $remainder);
-    }
-}
 
+    // ذخیره کاربر در دیتابیس
+    $users = $db->read('users');
+    $users[$user_id] = $new_user;
+    $db->write('users', $users);
+
+    echo json_encode([
+        'ok' => true,
+        'message' => 'ثبت نام با موفقیت انجام شد',
+        'user_id' => $user_id
+    ]);
+
+} catch (JsonException $e) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'INVALID_JSON', 'message' => 'فرمت JSON نامعتبر است']);
+} catch (Exception $e) {
+    error_log('Register error: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'SERVER_ERROR', 'message' => 'خطای سرور']);
+}
 ?>

@@ -157,9 +157,9 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
     defaultValues: {
       severity: 'medium',
       priority: 'normal',
+      impact_type: 'individual',
       is_anonymous: false,
       submit_type: 'normal',
-      impact_type: 'individual',
       notify_via: ['inapp'],
       ...initialData
     }
@@ -235,7 +235,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
       {/* Header */}
       <div className="mb-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          فرم ثبت شکایت جدید (نسخه {apiVersion.toUpperCase()})
+          فرم ثبت شکایت جدید
         </h2>
         <p className="text-gray-600">
           لطفاً اطلاعات شکایت خود را با دقت تکمیل کنید
@@ -251,15 +251,15 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
       
       <form onSubmit={handleSubmit((data) => handleFormSubmit(data as ComplaintFormData, false))} className="space-y-8">
         {/* Basic Information */}
-        <div className="bg-gray-50 p-6 rounded-lg">
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">
             <FileText className="w-5 h-5 ml-2" />
             اطلاعات پایه
           </h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Title */}
-            <div className="md:col-span-2">
+            <div className="lg:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 عنوان شکایت *
               </label>
@@ -355,13 +355,13 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         </div>
         
         {/* Event Details */}
-        <div className="bg-gray-50 p-6 rounded-lg">
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">
             <Calendar className="w-5 h-5 ml-2" />
             جزئیات رویداد
           </h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Event Date */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -405,7 +405,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         </div>
         
         {/* Pharmacy Information */}
-        <div className="bg-gray-50 p-6 rounded-lg">
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">
             <Building className="w-5 h-5 ml-2" />
             اطلاعات داروخانه
@@ -431,7 +431,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         </div>
         
         {/* Contact Information */}
-        <div className="bg-gray-50 p-6 rounded-lg">
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">
             <User className="w-5 h-5 ml-2" />
             اطلاعات تماس
@@ -459,7 +459,7 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
           </div>
           
           {!isAnonymous && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {/* Contact Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -529,8 +529,100 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
           )}
         </div>
         
+        {/* Priority and Impact */}
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+          <h3 className="text-lg font-semibold mb-4 flex items-center">
+            <FileText className="w-5 h-5 ml-2" />
+            اولویت و تأثیر
+          </h3>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            {/* Priority */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                اولویت شکایت
+              </label>
+              <Controller
+                name="priority"
+                control={control}
+                render={({ field }) => (
+                  <select
+                    {...field}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="normal">عادی</option>
+                    <option value="urgent">فوری</option>
+                    <option value="critical">بحرانی</option>
+                  </select>
+                )}
+              />
+            </div>
+            
+            {/* Impact Type */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                نوع تأثیر
+              </label>
+              <Controller
+                name="impact_type"
+                control={control}
+                render={({ field }) => (
+                  <select
+                    {...field}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="individual">فردی</option>
+                    <option value="public">عمومی</option>
+                  </select>
+                )}
+              />
+            </div>
+          </div>
+        </div>
+        
+        {/* File Upload */}
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
+          <h3 className="text-lg font-semibold mb-4 flex items-center">
+            <FileText className="w-5 h-5 ml-2" />
+            آپلود مدارک و تصاویر
+          </h3>
+          
+          <div className="space-y-4">
+            <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+              <input
+                type="file"
+                multiple
+                accept="image/*,.pdf,.doc,.docx,.txt"
+                className="hidden"
+                id="file-upload"
+                onChange={(e) => {
+                  // Handle file upload logic here
+                  console.log('Files selected:', e.target.files);
+                }}
+              />
+              <label
+                htmlFor="file-upload"
+                className="cursor-pointer flex flex-col items-center space-y-2"
+              >
+                <FileText className="w-8 h-8 text-gray-400" />
+                <span className="text-sm text-gray-600">
+                  کلیک کنید یا فایل‌ها را اینجا بکشید
+                </span>
+                <span className="text-xs text-gray-500">
+                  حداکثر 5 فایل، هر کدام تا 5MB (تصاویر، PDF، Word، متن)
+                </span>
+              </label>
+            </div>
+            
+            {/* File preview area */}
+            <div className="space-y-2">
+              {/* This would show uploaded files */}
+            </div>
+          </div>
+        </div>
+
         {/* Notification Preferences */}
-        <div className="bg-gray-50 p-6 rounded-lg">
+        <div className="bg-gray-50 p-4 sm:p-6 rounded-lg">
           <h3 className="text-lg font-semibold mb-4 flex items-center">
             <Bell className="w-5 h-5 ml-2" />
             تنظیمات اطلاع‌رسانی
@@ -608,14 +700,22 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
         </div>
         
         {/* Draft management */}
-        <div className="flex justify-between items-center pt-4 text-sm text-gray-500">
-          <div>
-            {autoSaveEnabled ? 'ذخیره خودکار فعال' : 'ذخیره خودکار غیرفعال'}
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-4 text-sm text-gray-500 space-y-2 sm:space-y-0">
+          <div className="flex flex-col sm:flex-row sm:items-center space-y-1 sm:space-y-0 sm:space-x-4 sm:space-x-reverse">
+            <div className="flex items-center">
+              <div className={`w-2 h-2 rounded-full ml-2 ${autoSaveEnabled ? 'bg-green-500' : 'bg-gray-400'}`}></div>
+              <span className="text-xs sm:text-sm">{autoSaveEnabled ? 'ذخیره خودکار فعال' : 'ذخیره خودکار غیرفعال'}</span>
+            </div>
+            {lastSaved && (
+              <div className="text-xs text-gray-400">
+                آخرین ذخیره: {lastSaved.toLocaleTimeString('fa-IR')}
+              </div>
+            )}
           </div>
           <button
             type="button"
             onClick={clearDraft}
-            className="text-red-600 hover:text-red-800"
+            className="text-red-600 hover:text-red-800 text-xs sm:text-sm self-start sm:self-auto"
           >
             پاک کردن پیش‌نویس
           </button>
@@ -624,8 +724,8 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
       
       {/* Preview Modal */}
       {showPreview && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50">
+          <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] sm:max-h-[80vh] overflow-y-auto p-4 sm:p-6">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-semibold">پیش‌نمایش شکایت</h3>
               <button
@@ -644,6 +744,8 @@ const ComplaintFormV2: React.FC<ComplaintFormV2Props> = ({
               {watchedValues.event_time && <div><strong>زمان رویداد:</strong> {watchedValues.event_time}</div>}
               {watchedValues.pharmacy_name && <div><strong>داروخانه:</strong> {watchedValues.pharmacy_name}</div>}
               <div><strong>شدت:</strong> {severityLevels.find(s => s.value === watchedValues.severity)?.label}</div>
+              <div><strong>اولویت:</strong> {watchedValues.priority === 'normal' ? 'عادی' : watchedValues.priority === 'urgent' ? 'فوری' : 'بحرانی'}</div>
+              <div><strong>نوع تأثیر:</strong> {watchedValues.impact_type === 'individual' ? 'فردی' : 'عمومی'}</div>
               <div><strong>نوع ثبت:</strong> {watchedValues.is_anonymous ? 'ناشناس' : 'با هویت'}</div>
               {!watchedValues.is_anonymous && watchedValues.contact_name && (
                 <div><strong>نام تماس:</strong> {watchedValues.contact_name}</div>

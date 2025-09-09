@@ -1,0 +1,10 @@
+{
+    "admin": "admin_001",
+    "inspector": "inspector_001",
+    "pharmacy": "pharmacy_001",
+    "citizen": "citizen_001",
+    "admin@fda.gov.ir": "admin_001",
+    "inspector@fda.gov.ir": "inspector_001",
+    "pharmacy@example.com": "pharmacy_001",
+    "citizen@example.com": "citizen_001"
+}

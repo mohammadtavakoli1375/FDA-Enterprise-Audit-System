@@ -16,6 +16,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { PWAInstallPrompt } from '@/components/PWAInstallPrompt'
 import { OfflineIndicator } from '@/components/OfflineIndicator'
+import NotificationManager from '@/components/shared/NotificationManager'
 
 // Routes
 import PublicRoute from '@/components/routes/PublicRoute'
@@ -49,7 +50,6 @@ const ForbiddenPage = React.lazy(() => import('@/pages/ForbiddenPage'))
 
 // Citizen Components
 const CitizenLayout = React.lazy(() => import('@/views/citizen/Layout'))
-const ComplaintNew = React.lazy(() => import('@/views/citizen/ComplaintNew'))
 const ComplaintNewV2 = React.lazy(() => import('@/views/citizen/ComplaintNewV2'))
 const ComplaintTrack = React.lazy(() => import('@/views/citizen/ComplaintTrack'))
 
@@ -316,12 +316,8 @@ function App() {
                   {/* Citizen Panel - Only for citizen role */}
                   <Route element={<ProtectedRoute roles={['citizen']} />}>
                     <Route path="/citizen" element={<CitizenLayout />}>
-                      <Route index element={<Navigate to="/citizen/complaints/new" replace />} />
-                      <Route path="complaints/new" element={
-                        <PageTransition>
-                          <ComplaintNew />
-                        </PageTransition>
-                      } />
+                      <Route index element={<Navigate to="/citizen/complaints/new-v2" replace />} />
+                      <Route path="complaints/new" element={<Navigate to="/citizen/complaints/new-v2" replace />} />
                       <Route path="complaints/new-v2" element={
                         <PageTransition>
                           <ComplaintNewV2 />
@@ -403,6 +399,7 @@ function App() {
           
           <PWAInstallPrompt />
           <OfflineIndicator />
+          <NotificationManager />
         </div>
       </QueryClientProvider>
     </ErrorBoundary>

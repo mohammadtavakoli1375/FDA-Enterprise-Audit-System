@@ -132,4 +132,40 @@ class AuthMiddleware {
         
         return JWT::encode($payload);
     }
+    
+    /**
+     * اعتبارسنجی JWT token و بازگردان کاربر
+     * برای استفاده در SSE و سایر endpoints
+     */
+    public static function validateToken($token) {
+        try {
+            // حذف Bearer prefix در صورت وجود
+            if (strpos($token, 'Bearer ') === 0) {
+                $token = substr($token, 7);
+            }
+            
+            // رمزگشایی JWT
+            $payload = JWT::decode($token);
+            
+            if (!$payload || !isset($payload['user_id'])) {
+                throw new Exception('Invalid token payload');
+            }
+            
+            // بررسی انقضا
+            if (isset($payload['exp']) && $payload['exp'] < time()) {
+                throw new Exception('Token expired');
+            }
+            
+            // بازگردان اطلاعات کاربر از payload
+            return [
+                'id' => $payload['user_id'],
+                'username' => $payload['username'] ?? '',
+                'role' => $payload['role'] ?? 'citizen'
+            ];
+            
+        } catch (Exception $e) {
+            self::logAuthDebug('Token validation failed: ' . $e->getMessage());
+            throw new Exception('Invalid or expired token');
+        }
+    }
 }

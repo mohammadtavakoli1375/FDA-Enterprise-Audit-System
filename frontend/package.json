@@ -57,9 +57,9 @@
     "zustand": "^4.4.7"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.1.4",
+    "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^14.5.1",
+    "@testing-library/user-event": "^14.6.1",
     "@types/moment-jalaali": "^0.7.9",
     "@types/react": "^18.2.37",
     "@types/react-dom": "^18.2.15",
@@ -72,7 +72,7 @@
     "eslint": "^8.53.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.4",
-    "jsdom": "^23.0.1",
+    "jsdom": "^23.2.0",
     "postcss": "^8.4.31",
     "prettier": "^3.1.0",
     "rollup-plugin-visualizer": "^6.0.3",

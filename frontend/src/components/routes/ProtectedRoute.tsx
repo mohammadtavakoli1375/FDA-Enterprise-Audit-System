@@ -15,12 +15,7 @@ export default function ProtectedRoute({ roles }: ProtectedRouteProps) {
 
   // بررسی نقش کاربر
   if (roles && user?.role) {
-    // مدیر کل به همه چیز دسترسی دارد
-    if (user.role === 'admin') {
-      return <Outlet />
-    }
-    
-    // بررسی نقش‌های مجاز
+    // بررسی نقش‌های مجاز - هر کاربر فقط به بخش خود دسترسی دارد
     if (!roles.includes(user.role)) {
       return <Navigate to="/403" replace />
     }

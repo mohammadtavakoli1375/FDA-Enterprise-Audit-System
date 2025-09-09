@@ -1,10 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="CLI Arguments" tests="3" assertions="63" errors="0" failures="0" skipped="0" time="0.158833">
-    <testsuite name="FDA\Tests\Performance\ApiPerformanceTest" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" tests="3" assertions="63" errors="0" failures="0" skipped="0" time="0.158833">
-      <testcase name="testLoginApiPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="9" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="11" time="0.154308"/>
-      <testcase name="testDatabaseQueryPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="25" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="51" time="0.004206"/>
-      <testcase name="testMemoryUsage" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="50" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="1" time="0.000320"/>
+  <testsuite name="CLI Arguments" tests="61" assertions="335" errors="2" failures="4" skipped="2" time="1.215828">
+    <testsuite name="UserTest" file="D:\FDA\tests\Unit\UserTest.php" tests="8" assertions="32" errors="0" failures="0" skipped="0" time="0.051194">
+      <testcase name="testStringOperations" file="D:\FDA\tests\Unit\UserTest.php" line="44" class="UserTest" classname="UserTest" assertions="3" time="0.006593"/>
+      <testcase name="testPhoneValidation" file="D:\FDA\tests\Unit\UserTest.php" line="98" class="UserTest" classname="UserTest" assertions="6" time="0.000712"/>
+      <testcase name="testBasicAssertion" file="D:\FDA\tests\Unit\UserTest.php" line="9" class="UserTest" classname="UserTest" assertions="3" time="0.000479"/>
+      <testcase name="testPasswordValidation" file="D:\FDA\tests\Unit\UserTest.php" line="53" class="UserTest" classname="UserTest" assertions="2" time="0.000181"/>
+      <testcase name="testUserRoles" file="D:\FDA\tests\Unit\UserTest.php" line="63" class="UserTest" classname="UserTest" assertions="5" time="0.000125"/>
+      <testcase name="testArrayOperations" file="D:\FDA\tests\Unit\UserTest.php" line="35" class="UserTest" classname="UserTest" assertions="3" time="0.001860"/>
+      <testcase name="testEmailValidation" file="D:\FDA\tests\Unit\UserTest.php" line="74" class="UserTest" classname="UserTest" assertions="7" time="0.000812"/>
+      <testcase name="testUserLogin" file="D:\FDA\tests\Unit\UserTest.php" line="16" class="UserTest" classname="UserTest" assertions="3" time="0.040433"/>
+    </testsuite>
+    <testsuite name="FDA\Tests\Feature\CAPAWorkflowTest" file="D:\FDA\tests\Feature\CAPAWorkflowTest.php" tests="4" assertions="26" errors="0" failures="0" skipped="0" time="0.003201">
+      <testcase name="testCompleteCapaWorkflow" file="D:\FDA\tests\Feature\CAPAWorkflowTest.php" line="18" class="FDA\Tests\Feature\CAPAWorkflowTest" classname="FDA.Tests.Feature.CAPAWorkflowTest" assertions="13" time="0.001595"/>
+      <testcase name="testCapaRejectionWorkflow" file="D:\FDA\tests\Feature\CAPAWorkflowTest.php" line="82" class="FDA\Tests\Feature\CAPAWorkflowTest" classname="FDA.Tests.Feature.CAPAWorkflowTest" assertions="3" time="0.000368"/>
+      <testcase name="testCapaOverdueNotification" file="D:\FDA\tests\Feature\CAPAWorkflowTest.php" line="115" class="FDA\Tests\Feature\CAPAWorkflowTest" classname="FDA.Tests.Feature.CAPAWorkflowTest" assertions="3" time="0.000374"/>
+      <testcase name="testCapaReporting" file="D:\FDA\tests\Feature\CAPAWorkflowTest.php" line="149" class="FDA\Tests\Feature\CAPAWorkflowTest" classname="FDA.Tests.Feature.CAPAWorkflowTest" assertions="7" time="0.000864"/>
+    </testsuite>
+    <testsuite name="FDA\Tests\Integration\AuthApiTest" file="D:\FDA\tests\Integration\AuthApiTest.php" tests="6" assertions="14" errors="1" failures="0" skipped="0" time="0.016521">
+      <testcase name="testLoginEndpoint" file="D:\FDA\tests\Integration\AuthApiTest.php" line="20" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="4" time="0.001129"/>
+      <testcase name="testLoginWithInvalidCredentials" file="D:\FDA\tests\Integration\AuthApiTest.php" line="35" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="3" time="0.000830"/>
+      <testcase name="testRegisterEndpoint" file="D:\FDA\tests\Integration\AuthApiTest.php" line="49" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="2" time="0.000583"/>
+      <testcase name="testLogoutEndpoint" file="D:\FDA\tests\Integration\AuthApiTest.php" line="68" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="2" time="0.001757"/>
+      <testcase name="testRefreshTokenEndpoint" file="D:\FDA\tests\Integration\AuthApiTest.php" line="87" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="3" time="0.001594"/>
+      <testcase name="testRateLimiting" file="D:\FDA\tests\Integration\AuthApiTest.php" line="107" class="FDA\Tests\Integration\AuthApiTest" classname="FDA.Tests.Integration.AuthApiTest" assertions="0" time="0.010628">
+        <error type="Error">FDA\Tests\Integration\AuthApiTest::testRateLimiting&#13;
+Error: Call to undefined method RateLimiter::key()
+&#13;
+D:\FDA\tests\Integration\AuthApiTest.php:154
+D:\FDA\tests\Integration\AuthApiTest.php:128</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="AuthTest" file="D:\FDA\tests\Auth\AuthTest.php" tests="6" assertions="15" errors="0" failures="0" skipped="1" time="0.646893">
+      <testcase name="testLoginWithValidCredentials" file="D:\FDA\tests\Auth\AuthTest.php" line="23" class="AuthTest" classname="AuthTest" assertions="3" time="0.202388"/>
+      <testcase name="testLoginWithInvalidCredentials" file="D:\FDA\tests\Auth\AuthTest.php" line="57" class="AuthTest" classname="AuthTest" assertions="1" time="0.172344"/>
+      <testcase name="testJWTTokenGeneration" file="D:\FDA\tests\Auth\AuthTest.php" line="89" class="AuthTest" classname="AuthTest" assertions="0" time="0.001265">
+        <skipped/>
+      </testcase>
+      <testcase name="testPasswordHashing" file="D:\FDA\tests\Auth\AuthTest.php" line="112" class="AuthTest" classname="AuthTest" assertions="3" time="0.270343"/>
+      <testcase name="testUserRoleValidation" file="D:\FDA\tests\Auth\AuthTest.php" line="122" class="AuthTest" classname="AuthTest" assertions="5" time="0.000354"/>
+      <testcase name="testSessionSecurity" file="D:\FDA\tests\Auth\AuthTest.php" line="133" class="AuthTest" classname="AuthTest" assertions="3" time="0.000199"/>
+    </testsuite>
+    <testsuite name="RefreshTokenTest" file="D:\FDA\tests\Auth\RefreshTokenTest.php" tests="1" assertions="2" errors="0" failures="1" skipped="0" time="0.024509">
+      <testcase name="testLoginRefreshRotationLogout" file="D:\FDA\tests\Auth\RefreshTokenTest.php" line="19" class="RefreshTokenTest" classname="RefreshTokenTest" assertions="2" time="0.024509">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">RefreshTokenTest::testLoginRefreshRotationLogout&#13;
+Failed asserting that null is true.
+&#13;
+D:\FDA\tests\Auth\RefreshTokenTest.php:25
+D:\FDA\vendor\bin\phpunit:122</failure>
+      </testcase>
+    </testsuite>
+    <testsuite name="FDA\Tests\Integration\PharmacyApiTest" file="D:\FDA\tests\Integration\PharmacyApiTest.php" tests="3" assertions="11" errors="0" failures="0" skipped="0" time="0.001499">
+      <testcase name="testGetAllPharmacies" file="D:\FDA\tests\Integration\PharmacyApiTest.php" line="12" class="FDA\Tests\Integration\PharmacyApiTest" classname="FDA.Tests.Integration.PharmacyApiTest" assertions="4" time="0.000542"/>
+      <testcase name="testGetPharmacyById" file="D:\FDA\tests\Integration\PharmacyApiTest.php" line="22" class="FDA\Tests\Integration\PharmacyApiTest" classname="FDA.Tests.Integration.PharmacyApiTest" assertions="4" time="0.000430"/>
+      <testcase name="testGetNonExistentPharmacy" file="D:\FDA\tests\Integration\PharmacyApiTest.php" line="32" class="FDA\Tests\Integration\PharmacyApiTest" classname="FDA.Tests.Integration.PharmacyApiTest" assertions="3" time="0.000527"/>
+    </testsuite>
+    <testsuite name="PollTest" file="D:\FDA\tests\Notifications\PollTest.php" tests="3" assertions="8" errors="0" failures="1" skipped="0" time="0.210750">
+      <testcase name="testPollingEndpointBasicFlow" file="D:\FDA\tests\Notifications\PollTest.php" line="14" class="PollTest" classname="PollTest" assertions="2" time="0.010480">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">PollTest::testPollingEndpointBasicFlow&#13;
+Failed asserting that null is true.
+&#13;
+D:\FDA\tests\Notifications\PollTest.php:20
+D:\FDA\vendor\bin\phpunit:122</failure>
+      </testcase>
+      <testcase name="testPollingWithoutAuthentication" file="D:\FDA\tests\Notifications\PollTest.php" line="52" class="PollTest" classname="PollTest" assertions="3" time="0.114322"/>
+      <testcase name="testPollingWithExpiredToken" file="D:\FDA\tests\Notifications\PollTest.php" line="62" class="PollTest" classname="PollTest" assertions="3" time="0.085948"/>
+    </testsuite>
+    <testsuite name="FDA\Tests\Performance\ApiPerformanceTest" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" tests="3" assertions="63" errors="0" failures="0" skipped="0" time="0.179968">
+      <testcase name="testMemoryUsage" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="50" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="1" time="0.001148"/>
+      <testcase name="testDatabaseQueryPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="25" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="51" time="0.009026"/>
+      <testcase name="testLoginApiPerformance" file="D:\FDA\tests\Performance\ApiPerformanceTest.php" line="9" class="FDA\Tests\Performance\ApiPerformanceTest" classname="FDA.Tests.Performance.ApiPerformanceTest" assertions="11" time="0.169793"/>
+    </testsuite>
+    <testsuite name="RateLimitTest" file="D:\FDA\tests\RateLimit\RateLimitTest.php" tests="10" assertions="48" errors="0" failures="0" skipped="1" time="0.006267">
+      <testcase name="testBasicRateLimitLogic" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="28" class="RateLimitTest" classname="RateLimitTest" assertions="3" time="0.001057"/>
+      <testcase name="testRateLimitExceeded" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="55" class="RateLimitTest" classname="RateLimitTest" assertions="3" time="0.000559"/>
+      <testcase name="testWindowExpiration" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="81" class="RateLimitTest" classname="RateLimitTest" assertions="2" time="0.000443"/>
+      <testcase name="testLoginRateLimitKey" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="108" class="RateLimitTest" classname="RateLimitTest" assertions="4" time="0.000583"/>
+      <testcase name="testApiRateLimitKey" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="130" class="RateLimitTest" classname="RateLimitTest" assertions="5" time="0.000447"/>
+      <testcase name="testRateLimitHeaders" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="154" class="RateLimitTest" classname="RateLimitTest" assertions="6" time="0.000377"/>
+      <testcase name="testRateLimitResponse" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="173" class="RateLimitTest" classname="RateLimitTest" assertions="7" time="0.000596"/>
+      <testcase name="testAPCuFallback" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="193" class="RateLimitTest" classname="RateLimitTest" assertions="0" time="0.000311">
+        <skipped/>
+      </testcase>
+      <testcase name="testRateLimitConfiguration" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="217" class="RateLimitTest" classname="RateLimitTest" assertions="15" time="0.001440"/>
+      <testcase name="testRateLimitIntegration" file="D:\FDA\tests\RateLimit\RateLimitTest.php" line="235" class="RateLimitTest" classname="RateLimitTest" assertions="3" time="0.000454"/>
+    </testsuite>
+    <testsuite name="HandshakeTest" file="D:\FDA\tests\SSE\HandshakeTest.php" tests="1" assertions="0" errors="1" failures="0" skipped="0" time="0.036803">
+      <testcase name="testSSEHandshakeWithValidToken" file="D:\FDA\tests\SSE\HandshakeTest.php" line="14" class="HandshakeTest" classname="HandshakeTest" assertions="0" time="0.036803">
+        <error type="Error">HandshakeTest::testSSEHandshakeWithValidToken&#13;
+Error: Call to undefined method HandshakeTest::addWarning()
+&#13;
+D:\FDA\tests\SSE\HandshakeTest.php:41
+D:\FDA\vendor\bin\phpunit:122</error>
+        <system-out>
+⚠️  SSE handshake failed: HTTP 404
+Status: 404
+</system-out>
+      </testcase>
+    </testsuite>
+    <testsuite name="UserScenariosTest" file="D:\FDA\tests\Scenarios\UserScenariosTest.php" tests="4" assertions="55" errors="0" failures="0" skipped="0" time="0.027819">
+      <testcase name="testCreateComplaintScenario" file="D:\FDA\tests\Scenarios\UserScenariosTest.php" line="35" class="UserScenariosTest" classname="UserScenariosTest" assertions="20" time="0.008054"/>
+      <testcase name="testViewComplaintsListScenario" file="D:\FDA\tests\Scenarios\UserScenariosTest.php" line="122" class="UserScenariosTest" classname="UserScenariosTest" assertions="9" time="0.016568"/>
+      <testcase name="testTrackComplaintScenario" file="D:\FDA\tests\Scenarios\UserScenariosTest.php" line="212" class="UserScenariosTest" classname="UserScenariosTest" assertions="17" time="0.002244"/>
+      <testcase name="testCompleteUserJourney" file="D:\FDA\tests\Scenarios\UserScenariosTest.php" line="332" class="UserScenariosTest" classname="UserScenariosTest" assertions="9" time="0.000953"/>
+    </testsuite>
+    <testsuite name="RBACTest" file="D:\FDA\tests\Unit\RBACTest.php" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.001982">
+      <testcase name="testCitizenHasOnlyComplaintPermissions" file="D:\FDA\tests\Unit\RBACTest.php" line="18" class="RBACTest" classname="RBACTest" assertions="1" time="0.000746"/>
+      <testcase name="testCitizenCannotAccessOtherRoutes" file="D:\FDA\tests\Unit\RBACTest.php" line="35" class="RBACTest" classname="RBACTest" assertions="10" time="0.000482"/>
+      <testcase name="testInspectorHasComplaintUpdateStatus" file="D:\FDA\tests\Unit\RBACTest.php" line="67" class="RBACTest" classname="RBACTest" assertions="1" time="0.000395"/>
+      <testcase name="testAdminHasAllPermissions" file="D:\FDA\tests\Unit\RBACTest.php" line="76" class="RBACTest" classname="RBACTest" assertions="2" time="0.000358"/>
+    </testsuite>
+    <testsuite name="ValidationTest" file="D:\FDA\tests\Validation\ValidationTest.php" tests="8" assertions="47" errors="0" failures="2" skipped="0" time="0.008423">
+      <testcase name="testEmailValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="16" class="ValidationTest" classname="ValidationTest" assertions="7" time="0.001775"/>
+      <testcase name="testPhoneValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="40" class="ValidationTest" classname="ValidationTest" assertions="8" time="0.000392"/>
+      <testcase name="testPasswordStrengthValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="67" class="ValidationTest" classname="ValidationTest" assertions="1" time="0.000881">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">ValidationTest::testPasswordStrengthValidation&#13;
+Password Admin123!@# should be strong
+Failed asserting that false is true.
+&#13;
+D:\FDA\tests\Validation\ValidationTest.php:88
+D:\FDA\vendor\bin\phpunit:122</failure>
+      </testcase>
+      <testcase name="testInputSanitization" file="D:\FDA\tests\Validation\ValidationTest.php" line="96" class="ValidationTest" classname="ValidationTest" assertions="4" time="0.002157">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">ValidationTest::testInputSanitization&#13;
+Input should be sanitized
+Failed asserting that 'javascript:alert(1)' is not equal to 'javascript:alert(1)'.
+&#13;
+D:\FDA\tests\Validation\ValidationTest.php:110
+D:\FDA\vendor\bin\phpunit:122</failure>
+      </testcase>
+      <testcase name="testRequiredFieldValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="116" class="ValidationTest" classname="ValidationTest" assertions="7" time="0.001237"/>
+      <testcase name="testStringLengthValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="139" class="ValidationTest" classname="ValidationTest" assertions="5" time="0.000449"/>
+      <testcase name="testComplaintValidation" file="D:\FDA\tests\Validation\ValidationTest.php" line="158" class="ValidationTest" classname="ValidationTest" assertions="13" time="0.000945"/>
+      <testcase name="testInputValidatorIntegration" file="D:\FDA\tests\Validation\ValidationTest.php" line="201" class="ValidationTest" classname="ValidationTest" assertions="2" time="0.000587"/>
     </testsuite>
   </testsuite>
 </testsuites>

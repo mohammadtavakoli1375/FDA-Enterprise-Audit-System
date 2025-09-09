@@ -48,14 +48,22 @@ try {
             $users = $userModel->getAllUsers();
             
             http_response_code(200);
-            echo json_encode($users);
+            echo json_encode([
+                'ok' => true,
+                'data' => $users,
+                'count' => count($users)
+            ]);
             break;
             
         case 'POST':
             // ایجاد کاربر جدید (فقط برای ادمین)
             if ($user['role'] !== 'admin') {
                 http_response_code(403);
-                echo json_encode(['error' => 'دسترسی غیرمجاز']);
+                echo json_encode([
+                    'ok' => false,
+                    'error' => 'ACCESS_DENIED',
+                    'message' => 'دسترسی غیرمجاز'
+                ]);
                 exit;
             }
             
@@ -64,13 +72,21 @@ try {
             // بررسی صحت JSON
             if (json_last_error() !== JSON_ERROR_NONE) {
                 http_response_code(400);
-                echo json_encode(['error' => 'فرمت JSON نامعتبر است']);
+                echo json_encode([
+                    'ok' => false,
+                    'error' => 'INVALID_JSON',
+                    'message' => 'فرمت JSON نامعتبر است'
+                ]);
                 exit;
             }
             
             if (!$input) {
                 http_response_code(400);
-                echo json_encode(['error' => 'داده‌های ورودی الزامی است']);
+                echo json_encode([
+                    'ok' => false,
+                    'error' => 'MISSING_DATA',
+                    'message' => 'داده‌های ورودی الزامی است'
+                ]);
                 exit;
             }
             
@@ -340,13 +356,42 @@ try {
             
         default:
             http_response_code(405);
-            echo json_encode(['error' => 'متد غیرمجاز']);
+            echo json_encode([
+                'ok' => false,
+                'error' => 'METHOD_NOT_ALLOWED',
+                'message' => 'متد غیرمجاز'
+            ]);
             break;
     }
     
 } catch (Exception $e) {
-    ErrorHandler::logError($e);
-    http_response_code(500);
-    echo json_encode(['error' => 'خطای داخلی سرور']);
+    // لاگ‌گیری دقیق خطا
+    error_log('Users API Error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    error_log('Stack trace: ' . $e->getTraceAsString());
+    
+    // بررسی نوع خطا برای پاسخ مناسب
+    if (strpos($e->getMessage(), 'Authentication') !== false) {
+        http_response_code(401);
+        echo json_encode([
+            'ok' => false,
+            'error' => 'AUTHENTICATION_FAILED',
+            'message' => 'احراز هویت ناموفق'
+        ]);
+    } elseif (strpos($e->getMessage(), 'Permission') !== false || strpos($e->getMessage(), 'Access') !== false) {
+        http_response_code(403);
+        echo json_encode([
+            'ok' => false,
+            'error' => 'ACCESS_DENIED',
+            'message' => 'دسترسی مجاز نیست'
+        ]);
+    } else {
+        http_response_code(500);
+        echo json_encode([
+            'ok' => false,
+            'error' => 'SERVER_ERROR',
+            'message' => 'خطای داخلی سرور',
+            'debug' => DEBUG_MODE ? $e->getMessage() : null
+        ]);
+    }
 }
 ?>

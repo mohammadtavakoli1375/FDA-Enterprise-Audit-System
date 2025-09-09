@@ -9,7 +9,7 @@
  */
 
 require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/JsonDatabase.php';
+require_once __DIR__ . '/../models/JsonDatabase.php';
 
 class NotificationSystemV2 {
     private $db;
@@ -118,6 +118,12 @@ class NotificationSystemV2 {
     public function sendComplaintNotification($complaint, $action, $additionalRecipients = []) {
         $recipients = [$complaint['user_id']];
         
+        // Add admins and inspectors for new complaints
+        if ($action === 'created') {
+            $adminInspectorUsers = $this->getUsersByRole(['admin', 'inspector']);
+            $recipients = array_merge($recipients, $adminInspectorUsers);
+        }
+        
         // Add additional recipients (inspectors, admins)
         if (!empty($additionalRecipients)) {
             $recipients = array_merge($recipients, $additionalRecipients);
@@ -165,6 +171,25 @@ class NotificationSystemV2 {
     }
     
     /**
+     * Get users by role
+     * 
+     * @param array $roles Array of roles to search for
+     * @return array Array of user IDs
+     */
+    private function getUsersByRole($roles) {
+        $users = $this->db->read('users');
+        $userIds = [];
+        
+        foreach ($users as $user) {
+            if (in_array($user['role'], $roles)) {
+                $userIds[] = $user['id'];
+            }
+        }
+        
+        return $userIds;
+    }
+    
+    /**
      * Get notifications for user
      * 
      * @param string $userId User ID
@@ -199,6 +224,50 @@ class NotificationSystemV2 {
         
         // Apply limit
         return array_slice($userNotifications, 0, $limit);
+    }
+    
+    /**
+     * Get SSE events for user
+     * 
+     * @param string $userId User ID
+     * @param int $lastEventId Last event ID received
+     * @return array SSE events
+     */
+    public function getSSEEvents($userId, $lastEventId = 0) {
+        $notifications = $this->db->read('notifications_v2');
+        $events = [];
+        
+        foreach ($notifications as $notification) {
+            // Check if notification is for this user
+            if ($notification['broadcast'] || 
+                (is_array($notification['recipients']) && in_array($userId, $notification['recipients']))) {
+                
+                // Convert notification to SSE event format
+                $eventId = intval(str_replace('notif_v2_', '', explode('_', $notification['id'])[2]));
+                
+                if ($eventId > $lastEventId) {
+                    $events[] = [
+                        'id' => $eventId,
+                        'event' => 'notification',
+                        'data' => json_encode([
+                            'id' => $notification['id'],
+                            'type' => $notification['type'],
+                            'title' => $notification['title'],
+                            'message' => $notification['message'],
+                            'data' => $notification['data'],
+                            'created_at' => $notification['created_at']
+                        ])
+                    ];
+                }
+            }
+        }
+        
+        // Sort by event ID
+        usort($events, function($a, $b) {
+            return $a['id'] - $b['id'];
+        });
+        
+        return $events;
     }
     
     /**
@@ -377,36 +446,4 @@ class NotificationSystemV2 {
         return $labels[$status] ?? $status;
     }
     
-    /**
-     * Get SSE events for user
-     * 
-     * @param string $userId User ID
-     * @param int $lastEventId Last received event ID
-     * @return array SSE events
-     */
-    public function getSSEEvents($userId, $lastEventId = 0) {
-        $sseQueue = $this->db->read('sse_queue');
-        $events = [];
-        
-        foreach ($sseQueue as $index => $item) {
-            if ($index <= $lastEventId) {
-                continue;
-            }
-            
-            $notification = $item['notification'];
-            
-            // Check if event is for this user
-            if ($notification['broadcast'] || 
-                (is_array($notification['recipients']) && in_array($userId, $notification['recipients']))) {
-                
-                $events[] = [
-                    'id' => $index,
-                    'event' => 'notification',
-                    'data' => json_encode($notification)
-                ];
-            }
-        }
-        
-        return $events;
-    }
 }

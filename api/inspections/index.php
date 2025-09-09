@@ -64,11 +64,16 @@ try {
  * مدیریت درخواست‌های GET
  */
 function handleGetRequest($inspectionModel) {
-    // بررسی دسترسی - موقتاً غیرفعال برای تست
-    // $user = AuthMiddleware::authenticate();
+    // بررسی دسترسی
+    try {
+        $user = AuthMiddleware::authenticate();
+    } catch (Exception $e) {
+        // اگر احراز هویت ناموفق بود، کاربر مهمان در نظر گرفته شود
+        $user = ['role' => 'guest', 'user_id' => null];
+    }
     
     // اگر کاربر عادی است، فقط بازرسی‌های تکمیل شده را نشان بده
-    $showAll = true; // موقتاً همه را نشان بده
+    $showAll = in_array($user['role'], ['admin', 'inspector']); // فقط ادمین و بازرس همه را ببینند
     
     $id = $_GET['id'] ?? null;
     

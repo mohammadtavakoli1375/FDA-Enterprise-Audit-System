@@ -3,7 +3,7 @@
         'name' => 'fda/enterprise-audit-system',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '1790512b73ce105cc98b63f55aefd7827840893c',
+        'reference' => '2fdc54333b8032eb0085bc80ca6a21f48d685781',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -115,7 +115,7 @@
         'fda/enterprise-audit-system' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '1790512b73ce105cc98b63f55aefd7827840893c',
+            'reference' => '2fdc54333b8032eb0085bc80ca6a21f48d685781',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -225,6 +225,15 @@
             'replaced' => array(
                 0 => '*',
             ),
+        ),
+        'mockery/mockery' => array(
+            'pretty_version' => '1.6.12',
+            'version' => '1.6.12.0',
+            'reference' => '1f4efdd7d3beafe9807b08156dfcb176d18f1699',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../mockery/mockery',
+            'aliases' => array(),
+            'dev_requirement' => true,
         ),
         'myclabs/deep-copy' => array(
             'pretty_version' => '1.13.4',

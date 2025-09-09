@@ -1,0 +1,5 @@
+﻿[2025-09-10 00:08:46] Starting dev health check
+[2025-09-10 00:08:46] Login Status: 200
+[2025-09-10 00:08:46] SSE Status: 200
+[2025-09-10 00:08:46] SSE Content-Type: text/event-stream;charset=UTF-8
+[2025-09-10 00:08:46] All tests passed successfully
